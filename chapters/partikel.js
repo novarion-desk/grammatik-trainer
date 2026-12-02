@@ -144,7 +144,7 @@ const WE=[
 ['Wir spielen ___ Garten.','im',['in den','ins','in die'],1,'Wo? Dativ: im Garten (in dem Garten).'],
 ['Er hängt das Bild ___ Wand.','an die',['an der','an dem','an das'],2,'Wohin? Akkusativ: an die Wand.'],
 ['Das Bild hängt ___ Wand.','an der',['an die','an den','an das'],2,'Wo? Dativ: an der Wand.'],
-['Der Hund springt ___ Sofa.','aufs',['auf dem','auf der','auf den'],2,'Wohin? Akkusativ: aufs Sofa (auf das Sofa).'],
+['Der Hund springt vom Boden ___ Sofa.','aufs',['auf dem','auf der','auf den'],2,'Wohin? Akkusativ: aufs Sofa (auf das Sofa).'],
 ['Die Katze schläft ___ Sofa.','auf dem',['aufs','auf den','auf die'],2,'Wo? Dativ: auf dem Sofa.'],
 ['Sie stellt das Fahrrad ___ Haus.','vor das',['vor dem','vor der','vor den'],3,'Wohin? Akkusativ: vor das Haus.'],
 ['Das Fahrrad steht ___ Haus.','vor dem',['vor das','vor den','vor die'],3,'Wo? Dativ: vor dem Haus.']
