@@ -2,6 +2,7 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
+<script src="schreibcoach.js?v=20261204n"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grammatik Trainer</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -598,13 +599,13 @@ function stufeOk(t,s){return s==='mix'?true:t.stufe===Number(s);}
 function wanted(cfg){return cfg.count==='custom'?Math.max(1,Math.min(100,parseInt(cfg.custom,10)||10)):parseInt(cfg.count,10);}
 
 /* ================= Rendering ================= */
-const BACK={teach:'start',lernen:'start',config:'start',round:'config',summary:'config',sheet:'config',test:'start'};
+const BACK={teach:'start',lernen:'start',config:'start',round:'config',summary:'config',sheet:'config',test:'start',schreib:'start'};
 function backOf(){if(isErr()&&(S.screen==='round'||S.screen==='summary'))return 'start';if(S.screen==='sheet'&&S.sheetFrom==='test')return 'test';if(S.R&&S.R.test&&(S.screen==='round'||S.screen==='summary'))return 'test';return BACK[S.screen]||'start';}
 function crumb(){
   if((isErr()||isCheck())&&(S.screen==='round'||S.screen==='summary'))return S.R.title;
   const t=S.teil==='wort'?'Wortlehre':'Satzlehre',c=t+' › '+C().title;
   if(S.screen==='test'||(S.screen==='sheet'&&S.sheetFrom==='test')||(S.R&&S.R.test&&(S.screen==='round'||S.screen==='summary')))return 'Testvorbereitung'+(S.screen==='round'?' › Test':S.screen==='summary'?' › Auswertung':S.screen==='sheet'?' › Übungsprüfung':'');
-  const m={start:'',teach:c+' › Folien',lernen:c+' › Theorie',config:c+' › Üben',round:c+' › Runde',summary:c+' › Auswertung',sheet:c+' › Übungsblatt'};
+  const m={start:'',teach:c+' › Folien',lernen:c+' › Theorie',config:c+' › Üben',round:c+' › Runde',summary:c+' › Auswertung',sheet:c+' › Übungsblatt',schreib:'Schreiben › Schreibcoach'};
   return m[S.screen];
 }
 function renderHead(){
@@ -646,8 +647,8 @@ function screenStart(){
   return '<div class="hero2"><div class="hleft"><div class="htitle">'+LOGOSM+'Grammatik Trainer</div><p>Wörter knacken. Sätze bauen. Fehler finden.</p></div>'+
    '<div class="hr"><div class="heroniv"><span class="lblniv">Dein Niveau</span><div class="seg big" role="group" aria-label="Niveau">'+['A','B','C'].map(n=>'<button data-a="niv" data-v="'+n+'" class="'+(S.niv===n?'on':'')+'">'+n+'</button>').join('')+'</div><span class="nd">'+D[S.niv]+'</span></div><div class="auth">'+authBtns()+'</div></div></div>'+cont+
    '<div class="cont"><div class="ci">📝</div><div class="cb"><b>Testvorbereitung</b><div class="muted" style="font-size:.9rem">Mehrere Kapitel mischen, Punkte sammeln, Übungsprüfung ausdrucken</div></div><button class="btn primary" data-a="testopen">Starten →</button></div>'+errCard()+progHTML(P)+
-   '<div class="jumpbar" role="navigation" aria-label="Zum Bereich springen"><button class="btn" data-a="jump" data-v="wort">🔤 Wortlehre</button><button class="btn" data-a="jump" data-v="satz">🧩 Satzlehre</button></div>'+
-   '<div class="grid2" style="align-items:start;gap:1.4rem">'+col('wort','🔤 Wortlehre','Wörter und ihre Formen',GT.WORT)+col('satz','🧩 Satzlehre','Sätze und ihre Teile',GT.SATZ)+'</div>'+
+   '<div class="jumpbar" role="navigation" aria-label="Zum Bereich springen"><button class="btn" data-a="jump" data-v="wort">🔤 Wortlehre</button><button class="btn" data-a="jump" data-v="satz">🧩 Satzlehre</button><button class="btn" data-a="jump" data-v="schreiben">✍️ Schreiben</button></div>'+
+   '<div class="grid2" style="align-items:start;gap:1.4rem">'+col('wort','🔤 Wortlehre','Wörter und ihre Formen',GT.WORT)+col('satz','🧩 Satzlehre','Sätze und ihre Teile',GT.SATZ)+'</div>'+(window.SC?window.SC.startSection():'')+
    (Object.keys(P).length||errList().length?'<div class="resetbar">'+(S.resetAsk?'<span>Wirklich den ganzen Fortschritt auf diesem Gerät löschen?</span> <button class="btn sm" data-a="resetyes" style="border-color:var(--bad);color:var(--bad)">Ja, löschen</button> <button class="btn sm" data-a="resetno">Abbrechen</button>':'<button class="btn sm" data-a="resetask">Fortschritt zurücksetzen</button>')+'</div>':'');
 }
 const PAL=[['#4f46e5','#eef2ff','#312e81'],['#2563eb','#dbeafe','#1e3a8a'],['#16a34a','#dcfce7','#14532d'],['#d97706','#fef3c7','#78350f'],['#db2777','#fce7f3','#831843'],['#0891b2','#cffafe','#164e63'],['#7c3aed','#ede9fe','#4c1d95'],['#dc2626','#fee2e2','#7f1d1d']];
@@ -876,11 +877,12 @@ function fbX(t,ok,mine,right){
   if(h)o+=(o?'<br>':'')+'💡 <b>Merke:</b> '+h;
   return o?'<div class="fbx">'+o+'</div>':'';
 }
+window.GTB={S:S,render:function(){render();}};
 function render(){
   const keepKey=S.screen+'|'+S.ch+'|'+(S.screen==='round'&&S.R?S.R.i+':'+(S.R.tasks||[]).length:'');
   const keep=(S.screen!=='teach')&&keepKey===_rk;_ry=window.scrollY||0;_rk=keepKey;
   renderHead();
-  $app.innerHTML=({start:screenStart,teach:screenTeach,lernen:screenLernen,config:screenConfig,round:screenRound,summary:screenSummary,sheet:screenSheet,test:screenTest})[S.screen]();
+  $app.innerHTML=({start:screenStart,teach:screenTeach,lernen:screenLernen,config:screenConfig,round:screenRound,summary:screenSummary,sheet:screenSheet,test:screenTest,schreib:()=>window.SC?window.SC.screen():''})[S.screen]();
   initTry(document);mountWidgets(document);window.scrollTo(0,keep?_ry:0);renderLogin();
   const pr=!!(S.screen==='teach'&&S.t.pres&&S.t.mode==='slides');document.body.classList.toggle('presing',pr);if(pr){fitPres();presWake();}else if(S.t.pres&&S.screen!=='teach'){S.t.pres=false;}
   saveView();
@@ -1340,6 +1342,7 @@ const isCheck=()=>!!(S.R&&S.R.title==='Einstiegscheck'),isErr=()=>!!(S.R&&S.R.ti
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b||!b.dataset.a)return;
   const a=b.dataset.a,v=b.dataset.v;
+  if(a.indexOf('sc-')===0){if(window.SC)window.SC.click(a,b,v);return;}
   switch(a){
    case 'home':clearInterval(window._tclk);S.screen='start';S.sheet=false;S.sheetFrom='';render();break;
    case 'back':if(S.screen==='round')clearInterval(window._tclk);S.screen=backOf();render();break;
@@ -1348,11 +1351,12 @@ document.addEventListener('click',e=>{
    case 'teach':if(!teacherAccess())break;setCh(b.dataset.t,v);S.screen='teach';S.t.cur=0;render();break;
    case 'config':setCh(b.dataset.t,v);S.sheet=false;S.screen='config';render();break;
    case 'sheet':if(!teacherAccess())break;S.sheetFrom='';setCh(b.dataset.t,v);S.sheet=true;S.sheetOut=null;S.sheetErr='';S.screen='config';render();break;
-   case 'jump':{const el=document.getElementById('sec-'+v);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});break;}
+   case 'jump':{if(v==='schreiben'){S.screen='schreib';render();window.scrollTo(0,0);break;}const el=document.getElementById('sec-'+v);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});break;}
    case 'errstart':errStart();break;
    case 'report':reportTask();break;
    case 'cstart':{const tk=checkBuild();if(!tk.length){const el=document.getElementById('tinfo');if(el)el.innerHTML='<div class="avail none">Wähle mindestens ein Kapitel.</div>';return;}startRound(tk,'Einstiegscheck');break;}
    case 'secall':{const L=[...document.querySelectorAll('details.fold')],o=L.some(d=>!d.open);L.forEach(d=>d.open=o);b.textContent=o?'Alle Details schliessen':'Alle Details öffnen';break;}
+   case 'schreib':S.screen='schreib';render();break;
    case 'testopen':testInit();S.screen='test';S.sheetFrom='';render();break;
    case 'tch':{testInit();const k=b.dataset.v;if(S.test.chs.has(k))S.test.chs.delete(k);else S.test.chs.add(k);b.classList.toggle('on',S.test.chs.has(k));b.setAttribute('aria-pressed',S.test.chs.has(k));testInfo();break;}
    case 'tgrp':{testInit();const ids=v.split(',');const all=ids.every(k=>S.test.chs.has(k));ids.forEach(k=>all?S.test.chs.delete(k):S.test.chs.add(k));document.querySelectorAll('.tchips [data-a="tch"]').forEach(x=>{const on=S.test.chs.has(x.dataset.v);x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});testInfo();break;}

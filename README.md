@@ -10,6 +10,10 @@ Kapitel (18): Wortarten, Nomen, Fälle, Verb, Adjektiv, Pronomen, Partikel · Wo
 Niveaus: A = alles, B = mittlerer Umfang, C = Kern.
 
 
+## Neu (Dezember 2026)
+
+- **Schreibcoach (4.12.):** Neuer Bereich «Schreiben» auf der Startseite. Schüler tippen oder fotografieren einen Text und bekommen Feedback von Marty (KI): Rechtschreibung und Grammatik direkt im Text markiert, dazu Rückmeldung zu Inhalt, Satzbau, Wortwahl, Stil und Textsorte (13 Textsorten, Niveau A/B/C, «Kurz» oder «Ausführlich»). Die KI schreibt einen korrigierten Text, die App markiert die Unterschiede im Original. Die Anfragen gehen an den Cloudflare-Worker `tc-ki-proxy` (Endpunkt `/text`, Mistral, Key nur dort). Limit: 10 Texte pro Gerät und Tag (Worker-Variable `TEXT_DAILY_DEVICE`), 300 pro Netzwerk (`TEXT_DAILY_IP`). Code in `schreibcoach.js`; die Vorschau im Website-Repo (`grammatik-trainer-vorschau/`) hat zusätzlich einen Testbereich.
+
 ## Neu (November 2026)
 - **Niveau A (26.11.):** eigene schwierige Aufgaben für 11 weitere Kapitel in `chapters/niveau-a.js` (nur in A sichtbar).
 - **Komma Niveau A (26.11.):** 10 anspruchsvolle Antipp-Sätze und der Typ «Sätze verbinden» (5 Aufgaben, nur selber schreiben, weil Wortkarten die Kommas verraten würden).
