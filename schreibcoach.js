@@ -384,7 +384,7 @@ function schritteOhneFehlerstellen(fb) {
 }
 function cleanFeedback(fb, text, niveau, modus, bereiche) {
   const L = limits(niveau, modus);
-  if (L.kurz) { L.maxFehler = 999; L.maxKorr = 999; } /* Kurz zeigt alle Fehler, nur weniger Rückmeldung */
+  L.maxFehler = 999; L.maxKorr = 999; /* Keine Fehlerlimits: Kurz und Ausführlich markieren und zeigen alle gefundenen Fehler, nur das Feedback ist unterschiedlich lang */
   const out = { kurzfazit: str(fb && fb.kurzfazit), gelingt: [], textsorte: [], verbessern: [], bereiche: [], rechtschreibung: [], korrekturen: [], limitRs: false, limitK: false, umform: [], wortalt: [], schritte: [], verworfen: 0 };
   arr(fb && fb.gelingt).slice(0, L.maxGelingt).forEach(g => {
     if (g && str(g.punkt)) { const st2 = stellenVon(g, text, 2); out.gelingt.push({ punkt: str(g.punkt), stellen: st2, stelle: st2[0] || '' }); }
