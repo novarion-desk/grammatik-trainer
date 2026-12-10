@@ -599,12 +599,13 @@ function stufeOk(t,s){return s==='mix'?true:t.stufe===Number(s);}
 function wanted(cfg){return cfg.count==='custom'?Math.max(1,Math.min(100,parseInt(cfg.custom,10)||10)):parseInt(cfg.count,10);}
 
 /* ================= Rendering ================= */
-const BACK={teach:'start',lernen:'start',config:'start',round:'config',summary:'config',sheet:'config',test:'start',schreib:'start'};
-function backOf(){if(isErr()&&(S.screen==='round'||S.screen==='summary'))return 'start';if(S.screen==='sheet'&&S.sheetFrom==='test')return 'test';if(S.R&&S.R.test&&(S.screen==='round'||S.screen==='summary'))return 'test';return BACK[S.screen]||'start';}
+const BACK={teach:'start',lernen:'start',config:'start',round:'config',summary:'config',sheet:'config',test:'start',schreib:'start',werk:'start'};
+function backOf(){if(S.screen==='sheet'&&S.sheetFrom==='werk')return 'werk';if(isErr()&&(S.screen==='round'||S.screen==='summary'))return 'start';if(S.screen==='sheet'&&S.sheetFrom==='test')return 'test';if(S.R&&S.R.test&&(S.screen==='round'||S.screen==='summary'))return 'test';return BACK[S.screen]||'start';}
 function crumb(){
   if((isErr()||isCheck())&&(S.screen==='round'||S.screen==='summary'))return S.R.title;
   const t=S.teil==='wort'?'Wortlehre':'Satzlehre',c=t+' › '+C().title;
   if(S.screen==='test'||(S.screen==='sheet'&&S.sheetFrom==='test')||(S.R&&S.R.test&&(S.screen==='round'||S.screen==='summary')))return 'Testvorbereitung'+(S.screen==='round'?' › Test':S.screen==='summary'?' › Auswertung':S.screen==='sheet'?' › Übungsprüfung':'');
+  if(S.screen==='werk'||(S.screen==='sheet'&&S.sheetFrom==='werk'))return 'Test-Werkstatt'+(S.screen==='sheet'?' › Drucken':'');
   const m={start:'',teach:c+' › Folien',lernen:c+' › Theorie',config:c+' › Üben',round:c+' › Runde',summary:c+' › Auswertung',sheet:c+' › Übungsblatt',schreib:'Schreiben › Schreibcoach'};
   return m[S.screen];
 }
@@ -646,7 +647,7 @@ function screenStart(){
   const cont=lc?'<div class="cont"><div class="ci">🚀</div><div class="cb"><b>Weiter mit '+lc.title+'</b><div class="pbar big"><i style="width:'+lp+'%;background:var(--primary)"></i></div></div><button class="btn primary" data-a="config" data-t="'+lc.teil+'" data-v="'+last+'">Weiter →</button></div>':'';
   return '<div class="hero2"><div class="hleft"><div class="htitle">'+LOGOSM+'Grammatik Trainer</div><p>Wörter knacken. Sätze bauen. Fehler finden.</p></div>'+
    '<div class="hr"><div class="heroniv"><span class="lblniv">Dein Niveau</span><div class="seg big" role="group" aria-label="Niveau">'+['A','B','C'].map(n=>'<button data-a="niv" data-v="'+n+'" class="'+(S.niv===n?'on':'')+'">'+n+'</button>').join('')+'</div><span class="nd">'+D[S.niv]+'</span></div><div class="auth">'+authBtns()+'</div></div></div>'+cont+
-   '<div class="cont"><div class="ci">📝</div><div class="cb"><b>Testvorbereitung</b><div class="muted" style="font-size:.9rem">Mehrere Kapitel mischen, Punkte sammeln, Übungsprüfung ausdrucken</div></div><button class="btn primary" data-a="testopen">Starten →</button></div>'+errCard()+progHTML(P)+
+   '<div class="cont"><div class="ci">📝</div><div class="cb"><b>Testvorbereitung</b><div class="muted" style="font-size:.9rem">Mehrere Kapitel mischen, Punkte sammeln, Übungsprüfung ausdrucken</div></div><button class="btn primary" data-a="testopen">Starten →</button></div>'+(teacherAccess()?'<div class="cont"><div class="ci">🛠</div><div class="cb"><b>Test-Werkstatt</b><div class="muted" style="font-size:.9rem">Eigene Abläufe zusammenstellen, beamen, drucken</div></div><button class="btn primary" data-a="ws-open">Öffnen →</button></div>':'')+errCard()+progHTML(P)+
    '<div class="jumpbar" role="navigation" aria-label="Zum Bereich springen"><button class="btn" data-a="jump" data-v="wort">🔤 Wortlehre</button><button class="btn" data-a="jump" data-v="satz">🧩 Satzlehre</button><button class="btn" data-a="jump" data-v="schreiben">✍️ Schreiben</button></div>'+
    '<div class="grid2" style="align-items:start;gap:1.4rem">'+col('wort','🔤 Wortlehre','Wörter und ihre Formen',GT.WORT)+col('satz','🧩 Satzlehre','Sätze und ihre Teile',GT.SATZ)+'</div>'+(window.SC?window.SC.startSection():'')+
    (Object.keys(P).length||errList().length?'<div class="resetbar">'+(S.resetAsk?'<span>Wirklich den ganzen Fortschritt auf diesem Gerät löschen?</span> <button class="btn sm" data-a="resetyes" style="border-color:var(--bad);color:var(--bad)">Ja, löschen</button> <button class="btn sm" data-a="resetno">Abbrechen</button>':'<button class="btn sm" data-a="resetask">Fortschritt zurücksetzen</button>')+'</div>':'');
@@ -884,7 +885,7 @@ function render(){
   const keepKey=S.screen+'|'+S.ch+'|'+(S.screen==='round'&&S.R?S.R.i+':'+(S.R.tasks||[]).length:'');
   const keep=(S.screen!=='teach')&&keepKey===_rk;_ry=window.scrollY||0;_rk=keepKey;
   renderHead();
-  $app.innerHTML=({start:screenStart,teach:screenTeach,lernen:screenLernen,config:screenConfig,round:screenRound,summary:screenSummary,sheet:screenSheet,test:screenTest,schreib:()=>window.SC?window.SC.screen():''})[S.screen]();
+  $app.innerHTML=({start:screenStart,teach:screenTeach,lernen:screenLernen,config:screenConfig,round:screenRound,summary:screenSummary,sheet:screenSheet,test:screenTest,schreib:()=>window.SC?window.SC.screen():'',werk:()=>GT.WS.screen()})[S.screen]();
   initTry(document);mountWidgets(document);window.scrollTo(0,keep?_ry:0);renderLogin();
   const pr=!!(S.screen==='teach'&&S.t.pres&&S.t.mode==='slides');document.body.classList.toggle('presing',pr);if(pr){fitPres();presWake();}else if(S.t.pres&&S.screen!=='teach'){S.t.pres=false;}
   saveView();
@@ -957,7 +958,7 @@ function openRef(sec){
 /* ================= Merkblatt (Druck) ================= */
 const LOGOSM='<svg viewBox="0 0 120 120" width="34" height="34" aria-hidden="true"><rect width="120" height="120" rx="28" fill="#4f46e5"/><path d="M60 30C46 22 28 22 12 28V84C28 78 46 78 60 86Z" fill="#fff"/><path d="M60 30C74 22 92 22 108 28V84C92 78 74 78 60 86Z" fill="#e0e7ff"/><rect x="22" y="40" width="28" height="6" rx="3" fill="#2563eb"/><rect x="22" y="52" width="22" height="6" rx="3" fill="#d97706"/><rect x="22" y="64" width="26" height="6" rx="3" fill="#16a34a"/><rect x="70" y="40" width="28" height="6" rx="3" fill="#7c3aed"/><rect x="70" y="52" width="22" height="6" rx="3" fill="#2563eb"/><rect x="70" y="64" width="26" height="6" rx="3" fill="#d97706"/></svg>';
 function wrapPrint(kind,title,inner){
-  return '<table class="pg"><thead><tr><td><div class="sp"></div></td></tr></thead><tbody><tr><td><div class="phead">'+LOGOSM+'<div><b>'+title+'</b><span>'+kind+' · '+(S.sheetFrom==='test'&&S.screen==='sheet'?'Grammatik':S.teil==='wort'?'Wortlehre':'Satzlehre')+' · Niveau '+S.niv+(getSet().school?' · '+esc(getSet().school):'')+'</span></div></div><div class="pbody">'+inner+'</div></td></tr></tbody><tfoot><tr><td><div class="sp"></div></td></tr></tfoot></table>';
+  return '<table class="pg"><thead><tr><td><div class="sp"></div></td></tr></thead><tbody><tr><td><div class="phead">'+LOGOSM+'<div><b>'+title+'</b><span>'+kind+' · '+((S.sheetFrom==='test'||S.sheetFrom==='werk')&&S.screen==='sheet'?'Grammatik':S.teil==='wort'?'Wortlehre':'Satzlehre')+' · Niveau '+S.niv+(getSet().school?' · '+esc(getSet().school):'')+'</span></div></div><div class="pbody">'+inner+'</div></td></tr></tbody><tfoot><tr><td><div class="sp"></div></td></tr></tfoot></table>';
 }
 function printMerk(){
   document.getElementById('merk').innerHTML=wrapPrint('Merkblatt',C().title,C().merk());document.body.classList.add('pm');
@@ -1130,7 +1131,7 @@ async function makeSheet(mode){
 }
 function screenSheet(){
   const o=S.sheetOut;if(!o)return screenConfig();
-  return '<div class="topbar"><h2 class="page" style="margin:0">'+(S.sheetFrom==='test'?'Übungsprüfung':'Übungsblatt')+': '+esc(o.title)+'</h2><div class="btnrow" style="margin:0"><button class="btn sm" data-a="back">‹ '+(S.sheetFrom==='test'?'Testvorbereitung':'Einstellungen')+'</button><button class="btn sm" data-a="mksheet" data-v="preview">'+(o.src==='ai'?'Neu erstellen':'Neu mischen')+'</button></div></div>'+
+  return '<div class="topbar"><h2 class="page" style="margin:0">'+(S.sheetFrom==='test'?'Übungsprüfung':'Übungsblatt')+': '+esc(o.title)+'</h2><div class="btnrow" style="margin:0"><button class="btn sm" data-a="back">‹ '+(S.sheetFrom==='test'?'Testvorbereitung':S.sheetFrom==='werk'?'Test-Werkstatt':'Einstellungen')+'</button>'+(S.sheetFrom==='werk'?'':'<button class="btn sm" data-a="mksheet" data-v="preview">'+(o.src==='ai'?'Neu erstellen':'Neu mischen')+'</button>')+'</div></div>'+
    (o.src==='ai'?'<div class="callout noprint">Von der KI erstellt. Bitte die Aufgaben und Lösungen vor dem Einsatz kurz prüfen.</div>':'')+
    '<div class="card"><b>🖨️ Drucken oder als PDF speichern</b><div class="btnrow" style="margin:.5rem 0 .2rem"><button class="btn primary" data-a="psheet" data-v="ws">Arbeitsblatt (PDF / Druck)</button><button class="btn" data-a="psheet" data-v="sol">Lösungsblatt (PDF / Druck)</button><button class="btn" data-a="psheet" data-v="both">Beides (PDF / Druck)</button></div><div class="muted" style="font-size:.85rem">Im Druckdialog bei «Drucker» die Option «Als PDF speichern» wählen.</div>'+
    '<b style="display:block;margin-top:.8rem">📝 Als Word-Datei (.docx) zum Anpassen</b><div class="btnrow" style="margin:.5rem 0 0"><button class="btn" data-a="dsheet" data-v="ws">Arbeitsblatt (.docx)</button><button class="btn" data-a="dsheet" data-v="sol">Lösungsblatt (.docx)</button><button class="btn" data-a="dsheet" data-v="both">Beides (.docx)</button></div></div>'+
@@ -1344,6 +1345,7 @@ const isCheck=()=>!!(S.R&&S.R.title==='Einstiegscheck'),isErr=()=>!!(S.R&&S.R.ti
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b||!b.dataset.a)return;
   const a=b.dataset.a,v=b.dataset.v;
+  if(a.indexOf('ws-')===0){GT.WS.click(a,b,v);return;}
   if(a.indexOf('sc-')===0){if(window.SC)window.SC.click(a,b,v);return;}
   switch(a){
    case 'home':clearInterval(window._tclk);S.screen='start';S.sheet=false;S.sheetFrom='';render();break;
@@ -1559,7 +1561,7 @@ function openHo(){
 }
 function printTeach(mode){const [name,inner]=teachInner(mode);doPrint(wrapPrint(name,C().title,inner));}
 /* ---- Word-Export (.docx) ---- */
-function docxSub(kind){return kind+' · '+(S.sheetFrom==='test'&&S.screen==='sheet'?'Grammatik':S.teil==='wort'?'Wortlehre':'Satzlehre')+' · Niveau '+S.niv+(getSet().school?' · '+getSet().school:'');}
+function docxSub(kind){return kind+' · '+((S.sheetFrom==='test'||S.sheetFrom==='werk')&&S.screen==='sheet'?'Grammatik':S.teil==='wort'?'Wortlehre':'Satzlehre')+' · Niveau '+S.niv+(getSet().school?' · '+getSet().school:'');}
 function docxName(kind,title){return (kind+'_'+title).replace(/[^A-Za-z0-9äöüÄÖÜéèàß]+/g,'_').replace(/^_|_$/g,'')+'.docx';}
 async function exportDocx(secs,file){
   document.body.style.cursor='progress';
@@ -1764,6 +1766,7 @@ GT.start=function(){
   const l=document.getElementById('login');if(l)l.addEventListener('close',()=>{S.loginOpen=false;});
   initAuth();render();
 };
+GT.api={esc,teacherAccess,withCh,sheetItem,render,askAI,stripH,mount:el=>{initTry(el);mountWidgets(el);}};
 GT.__test={askKI,KI_ON,S,poolFor,render,visibleTasks,slidesVis,C,altFor,pickMode,canW,canC,writeOk,startRound};
 
 /* ===== Zurück-Geste (Handy): ein Schritt zurück statt App schliessen ===== */
@@ -1810,11 +1813,12 @@ GT.__test={askKI,KI_ON,S,poolFor,render,visibleTasks,slidesVis,C,altFor,pickMode
 <script src="chapters/niveau-a.js"></script>
 <script src="chapters/glossar.js"></script>
 <script src="chapters/langtext.js"></script>
+<script src="werkstatt.js"></script>
 <script>if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&!/[?&]demo/.test(location.search)){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 GT.start();</script>
 <script>
 /* Feedback: öffnet das anonyme Tally-Formular (App, Version und Gerät werden mitgegeben, keine Personendaten) */
-function openAppFeedback(info){var q=new URLSearchParams({app:'grammatik-trainer',version:'2026-12-02b'+(typeof info==='string'?' | '+info:''),geraet:(navigator.userAgent||'').slice(0,120)});window.open('https://tally.so/r/GeR9re?'+q.toString(),'_blank','noopener');}
+function openAppFeedback(info){var q=new URLSearchParams({app:'grammatik-trainer',version:'2026-12-10'+(typeof info==='string'?' | '+info:''),geraet:(navigator.userAgent||'').slice(0,120)});window.open('https://tally.so/r/GeR9re?'+q.toString(),'_blank','noopener');}
 </script>
 <script id="update-notice">
 /* Update-Hinweis: meldet unten eine Leiste, sobald die Seite auf dem Server neuer ist. Lädt nie von selbst neu. */
