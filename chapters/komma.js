@@ -285,7 +285,13 @@ task.push=_p0;
 ['Verbinde mit «weil». Der Nebensatz steht am Schluss.','Mia lernt viel. Sie will die Prüfung bestehen.','Mia lernt viel, weil sie die Prüfung bestehen will.','sg2','Vor dem Nebensatz mit «weil» steht ein Komma.'],
 ['Füge den zweiten Satz als Relativsatz mit «der» in den ersten ein.','Der Hund bellt laut. Er gehört unserem Nachbarn.','Der Hund, der unserem Nachbarn gehört, bellt laut.','sg3','Der eingeschobene Relativsatz steht zwischen zwei Kommas.'],
 ['Verbinde mit «nachdem». Der Nebensatz steht vorne.','Wir hatten gegessen. Wir gingen spazieren.','Nachdem wir gegessen hatten, gingen wir spazieren.','sg2','Nach dem vorangestellten Nebensatz steht ein Komma.'],
-['Verbinde mit «damit». Der Nebensatz steht am Schluss.','Ich stelle den Wecker. Ich verschlafe nicht.','Ich stelle den Wecker, damit ich nicht verschlafe.','sg2','Vor dem Nebensatz mit «damit» steht ein Komma.']
+['Verbinde mit «damit». Der Nebensatz steht am Schluss.','Ich stelle den Wecker. Ich verschlafe nicht.','Ich stelle den Wecker, damit ich nicht verschlafe.','sg2','Vor dem Nebensatz mit «damit» steht ein Komma.'],
+["Verbinde mit «weil». Der Nebensatz steht am Schluss.", "Tim bleibt im Bett. Er hat Fieber.", "Tim bleibt im Bett, weil er Fieber hat.", "sg2", "Vor dem Nebensatz mit «weil» steht ein Komma."],
+["Verbinde mit «wenn». Der Nebensatz steht vorne.", "Die Sonne scheint. Wir essen draussen.", "Wenn die Sonne scheint, essen wir draussen.", "sg2", "Nach dem vorangestellten Nebensatz steht ein Komma."],
+["Verbinde mit «bevor». Der Nebensatz steht am Schluss.", "Lea packt die Tasche. Sie geht los.", "Lea packt die Tasche, bevor sie losgeht.", "sg2", "Vor dem Nebensatz mit «bevor» steht ein Komma."],
+["Verbinde mit «obwohl». Der Nebensatz steht am Schluss.", "Er geht joggen. Es regnet.", "Er geht joggen, obwohl es regnet.", "sg2", "Vor dem Nebensatz mit «obwohl» steht ein Komma."],
+["Füge den zweiten Satz als Relativsatz mit «das» in den ersten ein.", "Das Velo ist neu. Es steht vor der Tür.", "Das Velo, das vor der Tür steht, ist neu.", "sg3", "Der eingeschobene Relativsatz steht zwischen zwei Kommas."],
+["Verbinde mit «dass». Der Nebensatz steht am Schluss.", "Ich hoffe. Du kommst mit.", "Ich hoffe, dass du mitkommst.", "sg2", "Vor dem Nebensatz mit «dass» steht ein Komma."]
 ].forEach(a=>task.push({typ:'schreiben',stufe:3,lv:3,cats:[a[3]],input:true,noCards:true,prompt:a[0],sent:a[1],answer:a[2],accept:[],why:'<b>'+a[2]+'</b> '+a[4]}));
 
 GT.chapter({id:'komma',teil:'satz',nr:10,title:'Kommasetzung',big:'Ich weiss, dass er kommt',desc:'Kommaregeln anwenden',

@@ -7,10 +7,31 @@
 'use strict';
 const GT=window.GT,A=GT.api,S=GT.S,esc=A.esc,shuffle=GT.shuffle;
 const LVN={C:1,B:2,A:3};
+/* «Worum geht’s?» je Kapitel (Titelfolie), von der Lehrperson geprüft am 10.12.2026 */
+window.WS_INTRO={
+ "wortarten": "Jedes Wort gehört zu einer Wortart: Nomen, Verb, Adjektiv, Pronomen oder Partikel. Mit Proben (Artikel, Konjugation, Steigerung) findest du heraus, wozu es gehört.",
+ "nomen": "Nomen bezeichnen Lebewesen, Dinge und Gedachtes. Sie haben ein Geschlecht, meist Einzahl und Mehrzahl, und werden grossgeschrieben.",
+ "verb": "Verben sagen, was jemand tut oder was geschieht. Sie passen sich der Person an und zeigen die Zeit.",
+ "adjektiv": "Adjektive beschreiben, wie jemand oder etwas ist. Viele kann man steigern, und vor einem Nomen bekommen sie eine Endung.",
+ "pronomen": "Pronomen stehen für ein Nomen oder begleiten es. Auch die Artikel gehören dazu.",
+ "partikel": "Partikel verändern ihre Form nicht. Dazu gehören Präpositionen, Konjunktionen, Adverbien und Interjektionen.",
+ "wl-sl": "Die Wortlehre fragt: Was für ein Wort ist das? Die Satzlehre fragt: Welche Aufgabe hat es im Satz?",
+ "verbale": "Alle Teile des Verbs im Satz gehören zusammen. In der Rohform stehen sie am Schluss, zum Beispiel «am Morgen früh aufstehen».",
+ "verschiebe": "Was beim Umstellen zusammenbleibt, ist ein Satzglied.",
+ "satzglieder": "Ein Satz besteht aus Bausteinen: Prädikat, Subjekt, Objekte und weitere Angaben. Mit Fragen findest du heraus, welcher Baustein welcher ist.",
+ "satzarten": "Wir unterscheiden Aussage-, Frage-, Aufforderungs- und Ausrufesätze. Sätze können einfach oder zusammengesetzt sein.",
+ "feld": "Die verbalen Teile bilden die Satzklammer. Davor liegt das Vorfeld, dazwischen das Mittelfeld, danach das Nachfeld.",
+ "hs-ns": "Der Hauptsatz kann allein stehen. Der Nebensatz hängt von einem anderen Satz ab, und seine Personalform steht meist am Schluss.",
+ "zgs": "Haben zwei Sätze einen gleichen Teil, nennt man ihn nur einmal: «Anna kocht und deckt den Tisch.»",
+ "nsarten": "Nebensätze unterscheidet man nach ihrer Form (z. B. Relativsatz) und nach ihrer Bedeutung (z. B. Grund oder Zeit).",
+ "komma": "Das Komma gliedert den Satz: bei Aufzählungen, zwischen Haupt- und Nebensatz, bei Einschüben und Anreden.",
+ "faelle": "Nominativ (Wer oder was?), Genitiv (Wessen?), Dativ (Wem?), Akkusativ (Wen oder was?).",
+ "rede": "Die direkte Rede gibt Gesagtes wörtlich in Anführungszeichen wieder. Die indirekte Rede berichtet es, meist im Konjunktiv I."
+};
 const ZEITEN=['Präsens','Präteritum','Perfekt','Plusquamperfekt','Futur I','Futur II','Passiv'];
 const ZTYPES=['umformen','einsetzen'];
 const KEY='gt-flows',DEL='gt-flows-del',OWN='gt-flows-owner';
-const W={flows:null,cur:null,view:'edit',open:new Set(),adding:false,confirmDel:null,slOpen:new Set(),ki:{open:false,text:'',busy:false,err:'',note:''}};
+const W={flows:null,cur:null,view:'edit',open:new Set(),adding:false,confirmDel:null,slOpen:new Set(),ki:{open:false,text:'',busy:false,err:'',note:'',mode:''}};
 
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){return d;}};
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
@@ -169,17 +190,48 @@ function blockHTML(b,i){
   const sl='<div class="btnrow">'+btn('ws-slides',(slo?'▾':'▸')+' 📖 Theorie-Folien'+(nsl?' ('+nsl+' gewählt)':''),'data-v="'+b.bid+'"')+'</div>'+
     (slo?'<div class="tchips">'+th.map(s=>'<button data-a="ws-sl" data-b="'+i+'" data-v="'+s.id+'" class="'+((b.sl||[]).indexOf(s.id)>=0?'on':'')+'">'+s.title+'</button>').join('')+'</div>':'');
   const open=W.open.has(b.bid);
-  const list=open?'<div class="wslist">'+b.items.map((it,j)=>{const t=task(b,it),s=sheetOf(b,t);return '<div class="wsit"><div class="wsq">'+(j+1)+'. '+qShort(t)+'</div><div class="wsa">'+s.a+'</div><div class="wsacts"><button data-a="ws-swap" data-b="'+i+'" data-v="'+j+'" aria-label="Andere Aufgabe" title="Andere Aufgabe">🔄</button><button data-a="ws-del" data-b="'+i+'" data-v="'+j+'" aria-label="Entfernen" title="Entfernen">✕</button></div></div>';}).join('')+'</div>':'';
+  const list=open?'<div class="wslist">'+b.items.map((it,j)=>{const t=task(b,it),s=sheetOf(b,t);return '<div class="wsit"><div class="wsq">'+(j+1)+'. '+(t.ki?'✨ ':'')+qShort(t)+'</div><div class="wsa">'+s.a+'</div><div class="wsacts">'+(t.ki?'':'<button data-a="ws-swap" data-b="'+i+'" data-v="'+j+'" aria-label="Andere Aufgabe" title="Andere Aufgabe">🔄</button>')+'<button data-a="ws-del" data-b="'+i+'" data-v="'+j+'" aria-label="Entfernen" title="Entfernen">✕</button></div></div>';}).join('')+'</div>':'';
   return '<div class="card wsblock"><div class="wshead"><h3>'+icon(b.ch)+' '+chTitle(b.ch)+' <span class="pill gray">'+b.items.length+' Aufgaben</span></h3><span>'+
     (i>0?'<button class="btn sm" data-a="ws-up" data-v="'+i+'" aria-label="Nach oben">↑</button> ':'')+(i<f.blocks.length-1?'<button class="btn sm" data-a="ws-down" data-v="'+i+'" aria-label="Nach unten">↓</button> ':'')+
     '<button class="btn sm" data-a="ws-rmblock" data-v="'+i+'" aria-label="Thema entfernen">✕</button></span></div>'+
     '<label class="wschk"><input type="checkbox" data-wsf="intro" data-b="'+i+'" '+(b.intro?'checked':'')+'> Titelfolie mit «Worum geht’s?»</label>'+sl+zf+
     '<div class="wsrows">'+rows+'</div><div class="btnrow">'+btn('ws-mix','＋ 5 gemischt','data-v="'+i+'"')+btn('ws-list',(open?'▾ Aufgaben ausblenden':'▸ Aufgaben mit Lösungen ansehen'),'data-v="'+b.bid+'"')+'</div>'+list+'</div>';
 }
+const KIMODES=[['pruef','Nur geprüfte','Die KI wählt nur aus den vorhandenen Aufgaben und Folien aus.'],
+  ['beides','Beides','Zuerst geprüfte Aufgaben. Was fehlt, schreibt die KI selbst (✨). ✨-Aufgaben bitte vor dem Unterricht kontrollieren.'],
+  ['ki','Nur KI','Alle Aufgaben schreibt die KI selbst (✨), höchstens 20. Bitte alle kontrollieren. Theorie-Folien bleiben die geprüften.']];
+const kiMode=()=>{if(!W.ki.mode){const m=get('gt-ki-modus','beides');W.ki.mode=KIMODES.some(x=>x[0]===m)?m:'beides';}return W.ki.mode;};
+/* selbst geschriebene Aufgabe der KI prüfen und ins Format der App bringen (null = unbrauchbar) */
+const KILABEL={'ki-schreiben':'Schreiben','ki-auswahl':'Auswählen','ki-antippen':'Antippen',ktap:'Kommas setzen'};
+const clean=(x,n)=>String(x==null?'':x).replace(/<\/?[a-z][^>]*>/gi,'').replace(/[<>&]/g,'').trim().slice(0,n||300);
+function kiTask(a){
+  if(!a)return null;
+  const art=a.art,prompt=clean(a.auftrag),satz=clean(a.satz,500),sol=clean(a.loesung),why=clean(a.erklaerung,400);
+  const t={ki:true,lv:1,stufe:1,cats:[],why:why};
+  if(art==='schreiben'){
+    if(!prompt||!sol)return null;
+    Object.assign(t,{typ:'ki-schreiben',input:true,prompt,sent:satz,answer:sol,accept:(Array.isArray(a.auch)?a.auch:[]).map(x=>clean(x)).filter(Boolean)});
+  }else if(art==='auswahl'){
+    const opts=[...new Set((Array.isArray(a.optionen)?a.optionen:[]).map(x=>clean(x)).filter(Boolean))];
+    if(!prompt||opts.length<2||opts.length>6||opts.indexOf(sol)<0)return null;
+    Object.assign(t,{typ:'ki-auswahl',prompt,sent:satz,opts,answer:sol});
+  }else if(art==='antippen'){
+    const targets=[],tokens=satz.split(/\s+/).filter(Boolean).map((w,i)=>{if(w.indexOf('*')>=0){targets.push(i);return w.replace(/\*/g,'');}return w;});
+    if(!prompt||!targets.length||targets.length>=tokens.length)return null;
+    Object.assign(t,{typ:'ki-antippen',instr:prompt,tokens,targets});
+  }else if(art==='komma'){
+    const cuts=[],tokens=satz.replace(/\s*,\s*/g,', ').split(/\s+/).filter(Boolean).map((w,i)=>{if(w.endsWith(',')){cuts.push(i);return w.slice(0,-1);}return w;});
+    if(!cuts.length)return null;
+    Object.assign(t,{typ:'ktap',tokens,cuts});
+  }else return null;
+  return t;
+}
 function kiHTML(){
   const k=W.ki;
   if(!k.open)return '<div class="btnrow">'+btn('ws-kiopen','✨ Mit KI zusammenstellen','','')+'</div>'+(k.note?'<div class="callout info">'+k.note+'</div>':'');
-  return '<div class="card"><b>✨ Mit KI zusammenstellen</b><p class="muted" style="margin:.2rem 0 .5rem">Beschreibe dein Ziel und was du möchtest. Die KI wählt nur aus den vorhandenen Aufgaben und Folien aus, sie schreibt nichts Neues. Bitte keine Namen von Schülerinnen und Schülern eingeben.</p>'+
+  return '<div class="card"><b>✨ Mit KI zusammenstellen</b><p class="muted" style="margin:.2rem 0 .5rem">Beschreibe dein Ziel und was du möchtest. Bitte keine Namen von Schülerinnen und Schülern eingeben.</p>'+
+    '<div class="wsopts" style="margin:0 0 .3rem"><span>Aufgaben <span class="seg">'+KIMODES.map(m=>'<button data-a="ws-kimode" data-v="'+m[0]+'" class="'+(kiMode()===m[0]?'on':'')+'" '+(k.busy?'disabled':'')+'>'+m[1]+'</button>').join('')+'</span></span></div>'+
+    '<p class="muted" style="margin:0 0 .5rem;font-size:.85rem">'+KIMODES.find(m=>m[0]===kiMode())[2]+'</p>'+
     '<textarea class="wfield" data-wsf="ki" rows="4" placeholder="z. B. Einstieg: Wortlehre und Satzlehre unterscheiden. Zuerst ein paar Folien, dann 5 Sätze Umformen ins Perfekt und 3 Satzglieder-Aufgaben.">'+esc(k.text)+'</textarea>'+
     (k.err?'<div class="avail none">'+k.err+'</div>':'')+
     '<div class="btnrow">'+btn('ws-kigo',k.busy?'Wird zusammengestellt …':'Ablauf erstellen →',k.busy?'disabled':'','primary')+btn('ws-kiclose','Schliessen')+'</div></div>';
@@ -218,41 +270,51 @@ function catalog(niv){
     return '## '+c[1]+' | '+c[0]+' ('+(ch.teil==='wort'?'Wortlehre':'Satzlehre')+'): '+c[2]+'\n Aufgaben: '+types+z+'\n Folien: '+theory(c[1],niv).map(s=>s.id+'='+plain(s.title)).join('; ');
   }).join('\n');
 }
+const KINEU=' Eigene Aufgaben stehen je Block im Feld "neu": [{"art":"schreiben","auftrag":"…","satz":"…","loesung":"…","auch":["…"],"erklaerung":"…"},{"art":"auswahl","auftrag":"…","satz":"…","optionen":["…","…"],"loesung":"…","erklaerung":"…"},{"art":"antippen","auftrag":"Tippe … an.","satz":"Der *Hund bellt.","erklaerung":"…"},{"art":"komma","satz":"Ich bleibe, weil es regnet.","erklaerung":"…"}]. '+
+  'Bei "antippen" steht ein * vor jedem gesuchten Wort. Bei "komma" ist "satz" der richtig geschriebene Satz mit allen Kommas. Bei "auswahl" ist genau eine Option richtig und "loesung" steht wörtlich in "optionen". '+
+  'Höchstens 20 eigene Aufgaben. Schweizer Rechtschreibung (ss statt ß), Anführungszeichen «…», passend zum Niveau, grammatisch einwandfrei und eindeutig lösbar. Begriffe wie im Katalog.';
+const kiSys=mode=>mode==='pruef'?KISYS:KISYS.replace(' und schreibst selbst keine Aufgaben','')
+  .replace('Du darfst NUR Kapitel, Aufgabentypen und Folien aus dem Katalog verwenden',mode==='ki'?'Verwende nur Kapitel und Folien aus dem Katalog. Lass "aufgaben" leer und schreibe alle Aufgaben selbst':'Verwende nur Kapitel und Folien aus dem Katalog. Nimm für "aufgaben" zuerst die Aufgabentypen aus dem Katalog; nur was dort fehlt (Art, Thema oder Anzahl), schreibst du selbst')+KINEU;
 const KISYS='Du stellst für eine Lehrperson (Sekundarschule, Deutsch-Grammatik) einen Unterrichtsablauf zusammen. Du darfst NUR Kapitel, Aufgabentypen und Folien aus dem Katalog verwenden und schreibst selbst keine Aufgaben. Antworte NUR mit JSON, ohne Text davor oder danach: '+
   '{"titel":"…","bloecke":[{"kapitel":"id","titelfolie":true,"folien":["folien-id"],"aufgaben":[{"typ":"typ-schlüssel","anzahl":3,"zeiten":["Perfekt"]}]}],"hinweis":"…"}. '+
   'Die Blöcke stehen in der Reihenfolge der Lektion. "zeiten" nur beim Kapitel verb. Wenn die Lehrperson Folien oder eine Einführung wünscht, wähle wenige passende Folien. Nennt sie Anzahlen, halte sie genau ein. In "hinweis" schreibst du kurz auf Hochdeutsch (ss statt ß), was sich mit dem Katalog nicht erfüllen liess, sonst leer.';
-function fromPlan(p,niv){
+function fromPlan(p,niv,mode){
   const f=flNew();f.niv=niv;f.title=String(p.titel||'').slice(0,90);
-  const miss=[];
+  const miss=[];let own=0,bad=0;
   (p.bloecke||[]).slice(0,12).forEach(x=>{
     const ch=GT.chapters[x.kapitel];if(!ch||!chapters().some(c=>c[1]===x.kapitel))return;
     const b={bid:uid(),ch:x.kapitel,intro:x.titelfolie!==false,zf:[],sl:[],items:[]};
     const th=theory(b.ch,niv).map(s=>s.id);
     b.sl=(x.folien||[]).filter(id=>th.indexOf(id)>=0);
     const zall=new Set();
-    (x.aufgaben||[]).forEach(a=>{
+    (mode==='ki'?[]:x.aufgaben||[]).forEach(a=>{
       const want=Math.max(0,Math.min(40,parseInt(a.anzahl,10)||0));if(!ch.TYPES[a.typ]||!want)return;
       b.zf=ZTYPES.indexOf(a.typ)>=0?(a.zeiten||[]).filter(z=>ZEITEN.indexOf(z)>=0):[];b.zf.forEach(z=>zall.add(z));
       let n=0;while(n<want&&addTask(f,b,a.typ))n++;
       if(n<want)miss.push(chTitle(b.ch)+' · '+ch.TYPES[a.typ].label+': '+n+' statt '+want);
     });
     b.zf=[...zall];
+    if(mode!=='pruef')(Array.isArray(x.neu)?x.neu:[]).forEach(a=>{
+      if(own>=20)return;const t=kiTask(a);
+      if(!t){bad++;return;}
+      const it=item(t);if(b.items.some(y=>y.k===it.k))return;b.items.push(it);own++;
+    });
     if(b.items.length||b.sl.length||b.intro)f.blocks.push(b);
   });
-  return {f,miss};
+  return {f,miss,own,bad};
 }
 async function kiRun(){
   const k=W.ki;if(k.busy)return;
   const wish=k.text.trim();if(!wish){k.err='Schreibe zuerst, was du möchtest.';A.render();return;}
-  const niv=W.cur.niv;k.busy=true;k.err='';k.note='';A.render();
+  const niv=W.cur.niv,mode=kiMode();k.busy=true;k.err='';k.note='';A.render();
   try{
-    const out=await A.askAI(KISYS,'Niveau '+niv+' (A ist das höchste).\n\nKATALOG:\n'+catalog(niv)+'\n\nAUFTRAG DER LEHRPERSON:\n'+wish.slice(0,1200));
+    const out=await A.askAI(kiSys(mode),'Niveau '+niv+' (A ist das höchste).\n\nKATALOG:\n'+catalog(niv)+'\n\nAUFTRAG DER LEHRPERSON:\n'+wish.slice(0,1200));
     let p;try{p=JSON.parse(String(out).slice(String(out).indexOf('{'),String(out).lastIndexOf('}')+1));}catch(e){throw new Error('Die KI-Antwort war nicht lesbar. Bitte nochmals versuchen.');}
-    const r=fromPlan(p,niv);if(!r.f.blocks.length)throw new Error('Daraus liess sich kein Ablauf bilden. Beschreibe Thema und Aufgaben genauer.');
+    const r=fromPlan(p,niv,mode);if(!r.f.blocks.length)throw new Error('Daraus liess sich kein Ablauf bilden. Beschreibe Thema und Aufgaben genauer.');
     if(real(W.cur))W.flows.unshift(r.f);else W.flows[W.flows.indexOf(W.cur)]=r.f;
     W.cur=r.f;W.view='edit';W.adding=false;k.open=false;
     const hin=String(p.hinweis||'').trim();
-    k.note='✨ Neuer Ablauf erstellt. Bitte kurz kontrollieren.'+(r.miss.length?'<br>Nicht genug passende Aufgaben: '+r.miss.map(esc).join(', '):'')+(hin?'<br>KI: '+esc(hin):'');
+    k.note='✨ Neuer Ablauf erstellt. Bitte kurz kontrollieren.'+(r.own?'<br><b>'+r.own+' Aufgaben hat die KI selbst geschrieben (✨). Bitte Lösungen prüfen.</b>':'')+(r.bad?'<br>'+r.bad+' unbrauchbare KI-Aufgaben weggelassen.':'')+(r.miss.length?'<br>Nicht genug passende Aufgaben: '+r.miss.map(esc).join(', '):'')+(hin?'<br>KI: '+esc(hin):'');
     save();
   }catch(e){k.err=esc(e.message||e);}
   k.busy=false;if(S.screen==='werk')A.render();
@@ -266,10 +328,10 @@ function printFlow(){
     const tasks=b.items.map(it=>task(b,it));
     if(b.ch==='faelle'||b.ch==='wortarten')ws+='<p class="leg">Bezeichnungen: '+c.cats.map(k=>esc(c.catName[k])).join(' · ')+'</p>';
     else{const bt=tasks.find(t=>t.brushNames);if(bt)ws+='<p class="leg">Bezeichnungen: '+bt.brushKeys.map(k=>esc(bt.brushNames[k])).join(' · ')+'</p>';}
-    const groups=[];tasks.forEach(t=>{const s=A.sheetItem(t);let g=groups.find(y=>y.typ===s.typ&&y.instr===s.instr);if(!g)groups.push(g={typ:s.typ,instr:s.instr,list:[]});g.list.push(s);});
+    const groups=[];tasks.forEach(t=>{const s=A.sheetItem(t);s.ki=t.ki;let g=groups.find(y=>y.typ===s.typ&&y.instr===s.instr);if(!g)groups.push(g={typ:s.typ,instr:s.instr,list:[]});g.list.push(s);});
     groups.forEach(g=>{
-      ws+='<p class="wi"><b>'+esc((c.TYPES[g.typ]||{label:g.typ}).label)+':</b> '+g.instr+'</p><ol start="'+(n+1)+'">';so+='<ol class="sol" start="'+(n+1)+'">';
-      g.list.forEach(s=>{ws+='<li>'+s.q+(s.opts?'<div class="wo">'+s.opts.map(o=>'<span>'+esc(o)+'</span>').join('')+'</div>':'<div class="wl"></div>')+'</li>';so+='<li><b>'+s.a+'</b></li>';n++;});
+      ws+='<p class="wi"><b>'+esc((c.TYPES[g.typ]||{label:KILABEL[g.typ]||g.typ}).label)+':</b> '+g.instr+'</p><ol start="'+(n+1)+'">';so+='<ol class="sol" start="'+(n+1)+'">';
+      g.list.forEach(s=>{ws+='<li>'+s.q+(s.opts?'<div class="wo">'+s.opts.map(o=>'<span>'+esc(o)+'</span>').join('')+'</div>':'<div class="wl"></div>')+'</li>';so+='<li>'+(s.ki?'✨ ':'')+'<b>'+s.a+'</b></li>';n++;});
       ws+='</ol>';so+='</ol>';
     });
   }));
@@ -305,7 +367,7 @@ function taskHTML(b,t,no,idx){
   /* Antwort nicht doppelt zeigen, wenn die Erklärung schon damit beginnt */
   const norm=x=>plain(x).toLowerCase().replace(/[^a-zäöü0-9]/g,'');
   const dup=t.why&&norm(t.why).indexOf(norm(s.a.replace(/&[a-z]+;/g,'')))===0;
-  return '<div class="wstask" data-t="'+idx+'"><div class="wsno">'+(no?no+'.':'')+'</div><div class="wsmain"><div class="wsinstr">'+instr+'</div>'+body+
+  return '<div class="wstask" data-t="'+idx+'"><div class="wsno">'+(no?no+'.':'')+'</div><div class="wsmain"><div class="wsinstr">'+(t.ki?'✨ ':'')+instr+'</div>'+body+
     '<button class="btn sm wsrev" data-ws="rev">💡 Lösung zeigen</button><div class="wssol" hidden>'+(dup?'':'<b>'+s.a+'</b>')+more+(t.why?'<div>'+t.why+'</div>':'')+'</div></div></div>';
 }
 function slides(f){
@@ -454,6 +516,7 @@ function click(a,el,v){
     case 'ws-sl':{b.sl=b.sl||[];const k=b.sl.indexOf(v);if(k>=0)b.sl.splice(k,1);else b.sl.push(v);break;}
     case 'ws-kiopen':W.ki.open=true;W.ki.err='';W.ki.note='';break;
     case 'ws-kiclose':W.ki.open=false;break;
+    case 'ws-kimode':W.ki.mode=v;put('gt-ki-modus',v);break;
     case 'ws-kigo':kiRun();return;
     case 'ws-mix':mixed(f,f.blocks[i],5);break;
     case 'ws-plus':addTask(f,b,v);break;

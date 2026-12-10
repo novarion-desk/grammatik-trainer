@@ -132,7 +132,11 @@ IJ.forEach(a=>task.push({typ:'interj',stufe:a[4],lv:1,cats:['sg5'],prompt:a[0],o
 const IJI=[
 ['Du verbrennst dich am Herd. Schreibe eine passende Interjektion.','___!','aua',['au','autsch'],'Schmerz: «Aua!» oder «Autsch!»',1],
 ['Du hast gewonnen. Schreibe eine passende Interjektion.','___!','hurra',['juhu','yes'],'Freude: «Hurra!» oder «Juhu!»',1],
-['Du siehst etwas Ekliges. Schreibe eine passende Interjektion.','___!','igitt',['bäh','pfui'],'Ekel: «Igitt!», «Bäh!» oder «Pfui!»',2]
+['Du siehst etwas Ekliges. Schreibe eine passende Interjektion.','___!','igitt',['bäh','pfui'],'Ekel: «Igitt!», «Bäh!» oder «Pfui!»',2],
+["Du erschrickst. Schreibe eine passende Interjektion.", "___!", "huch", ["huh", "uh", "oh"], "Schreck: «Huch!»", 1],
+["Du findest etwas wunderschön. Schreibe eine passende Interjektion.", "___!", "wow", ["oh", "ah"], "Staunen: «Wow!»", 1],
+["Du willst, dass alle still sind. Schreibe eine passende Interjektion.", "___!", "pst", ["psst", "scht"], "Aufforderung zur Ruhe: «Pst!»", 1],
+["Dir ist sehr kalt. Schreibe eine passende Interjektion.", "___!", "brr", ["brrr"], "Kälte: «Brr!»", 1]
 ];
 IJI.forEach(a=>task.push({typ:'interjein',stufe:a[5],lv:1,cats:['sg5'],input:true,prompt:a[0],sent:a[1],answer:a[2],accept:a[3],strict:false,why:'<b>'+a[2]+'.</b> '+a[4]}));
 
