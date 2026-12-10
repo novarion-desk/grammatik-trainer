@@ -342,6 +342,8 @@ function printFlow(){
 
 /* ---------- Beamen ---------- */
 const COLORS=[['c1','Gelb'],['c2','Blau'],['c3','Rot'],['c4','Grün'],['c5','Lila']];
+/* Wo es um Satzglieder geht (Verschiebeprobe, Satzglieder benennen): beschriftete Stifte in den Farben der Satzglied-Folien [Farbe, Name, ab Niveau (LVN)] */
+const SGPENS=[['verb','Prädikat',1],['nom','Subjekt',1],['akk','Akkusativobjekt',1],['dat','Dativobjekt',1],['gen','Genitivobjekt',2],['art','Präpositionalgefüge',1],['adv','Adverbiale',1],['att','Attribut',1],['pn','Gleichsetzungsnominativ',3]];
 const SH={brush:'c1',i:0,size:1};
 const longTask=t=>!!(t.lang||t.parts&&t.parts.length>14||t.tokens&&t.tokens.length>24||plain((t.prompt||'')+(t.sent||'')).length>220);
 function taskHTML(b,t,no,idx){
@@ -389,7 +391,7 @@ function slides(f){
     });
     if(page.length)pages.push(page);
     const first=no+1;
-    pages.forEach(p=>{L.push('<div class="wskick">'+icon(b.ch)+' '+chTitle(b.ch)+'</div>'+p.map(t=>{no++;return taskHTML(b,t,no,no);}).join(''));});
+    pages.forEach(p=>{L.push((b.ch==='verschiebe'||b.ch==='satzglieder'?'<i class="wssg" hidden></i>':'')+'<div class="wskick">'+icon(b.ch)+' '+chTitle(b.ch)+'</div>'+p.map(t=>{no++;return taskHTML(b,t,no,no);}).join(''));});
     L.push('<div class="wskick">'+icon(b.ch)+' '+chTitle(b.ch)+' · Lösungen</div><ol class="wssols" start="'+first+'">'+tasks.map(t=>'<li>'+sheetOf(b,t).a+'</li>').join('')+'</ol>');
   });
   return L;
@@ -445,7 +447,7 @@ function show(){
   const old=document.getElementById('wsShow');if(old)old.remove();
   const L=slides(f);
   const d=document.createElement('dialog');d.id='wsShow';
-  d.innerHTML='<div class="wstop"><button class="btn sm" data-ws="close">✕ Beenden</button><div class="wspal">'+COLORS.map(c=>'<button class="wsb '+c[0]+'" data-ws="brush" data-c="'+c[0]+'" aria-label="Farbe '+c[1]+'" title="'+c[1]+'"></button>').join('')+'<button class="wsb x" data-ws="brush" data-c="x" aria-label="Radierer" title="Radierer">⌫</button></div>'+
+  d.innerHTML='<div class="wstop"><button class="btn sm" data-ws="close">✕ Beenden</button><div class="wspal">'+COLORS.map(c=>'<button class="wsb free '+c[0]+'" data-ws="brush" data-c="'+c[0]+'" aria-label="Farbe '+c[1]+'" title="'+c[1]+'"></button>').join('')+SGPENS.filter(p=>p[2]<=LVN[f.niv]).map(p=>'<button class="wsb nm f-'+p[0]+'" data-ws="brush" data-c="f-'+p[0]+'" hidden>'+p[1]+'</button>').join('')+'<button class="wsb x" data-ws="brush" data-c="x" aria-label="Radierer" title="Radierer">⌫</button></div>'+
     '<span><button class="btn sm" data-ws="smaller" aria-label="Schrift kleiner">A−</button> <button class="btn sm" data-ws="bigger" aria-label="Schrift grösser">A＋</button></span></div>'+
     '<div class="wsstage">'+L.map((h,i)=>'<section class="wsslide"'+(i?' hidden':'')+(typeof h==='object'?' data-th="'+h.ch+'|'+h.id+'"':'')+'>'+(typeof h==='object'?'':h)+'</section>').join('')+'</div>'+
     '<div class="wsnav"><button class="btn" data-ws="prev">‹ Zurück</button><span id="wsCount"></span><button class="btn primary" data-ws="next">Weiter ›</button></div>';
@@ -469,6 +471,12 @@ function show(){
     d.querySelector('[data-ws="prev"]').disabled=!SH.i;d.querySelector('[data-ws="next"]').disabled=SH.i===sl.length-1;
     d.querySelector('.wsstage').scrollTop=0;
     const sec=sl[SH.i],th=!!sec.dataset.th;d.querySelector('.wspal').style.visibility=th?'hidden':'';
+    /* Stifte passend zur Folie: benannt (Satzglieder) oder frei; bei Anmal-Aufgaben stehen die Namen schon auf der Folie */
+    const own=!!sec.querySelector('.wsbr'),sg=!!sec.querySelector('.wssg');
+    d.querySelectorAll('.wspal .wsb.free').forEach(x=>{x.hidden=sg||own;});
+    d.querySelectorAll('.wspal .wsb.nm').forEach(x=>{x.hidden=!sg||own;});
+    if(own){const b=sec.querySelector('.wsbr .wsb');setBrush(d,b.dataset.c);}
+    else if(SH.brush!=='x'&&![...d.querySelectorAll('.wspal .wsb:not([hidden])')].some(x=>x.dataset.c===SH.brush))setBrush(d,sg?'f-verb':'c1');
     if(th)theoryShow(sec);
   };
   const size=n=>{SH.size=Math.max(.7,Math.min(1.8,n));d.style.setProperty('--wsz',SH.size);};
@@ -576,7 +584,7 @@ css.textContent=`
 #wsShow::backdrop{background:#fff}
 .wstop,.wsnav{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.5rem .8rem;border-bottom:1px solid #e2e8f0}.wsnav{border:0;border-top:1px solid #e2e8f0;padding-bottom:max(.5rem,env(safe-area-inset-bottom))}
 .wspal{display:flex;gap:.4rem}.wspal .wsb{width:46px;height:46px;border-radius:50%;border:2px solid #cbd5e1;font-size:1.2rem;background:#fff}.wsb.on{outline:3px solid #0f172a;outline-offset:2px}
-.wsb.c1{background:#fde047}.wsb.c2{background:#93c5fd}.wsb.c3{background:#fca5a5}.wsb.c4{background:#86efac}.wsb.c5{background:#c4b5fd}
+.wspal{flex-wrap:wrap;justify-content:center;flex:1 1 20rem}.wspal .wsb[hidden]{display:none}.wspal .wsb.nm{width:auto;border-radius:.6rem;border:2px solid var(--c);background:var(--b);color:var(--t);font-size:.85rem;font-weight:700;padding:0 .6rem}.wsb.c1{background:#fde047}.wsb.c2{background:#93c5fd}.wsb.c3{background:#fca5a5}.wsb.c4{background:#86efac}.wsb.c5{background:#c4b5fd}
 .wsstage{flex:1;overflow:auto;padding:1rem clamp(.8rem,4vw,3.5rem);font-size:calc(var(--wsz) * clamp(1.05rem,2.1vw,1.7rem))}
 .wsslide{max-width:75rem;margin:0 auto}
 .wstitle{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:62vh;gap:.9em}.wsbig{font-size:2em;font-weight:800;line-height:1.2}.wsico{font-size:3em}.wsq2{font-weight:800;color:#4f46e5}.wssub{max-width:40em;line-height:1.7}
