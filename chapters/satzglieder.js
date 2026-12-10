@@ -84,7 +84,7 @@ const AT=[
 ['Wie viele Satzglieder hat «Der freche Hund bellt laut.»?',['3','2','4','5'],'3','Der freche Hund · bellt · laut: drei Satzglieder. «freche» ist nur ein Attribut.',1],
 ['Wie viele Satzglieder hat «Mein grosser Bruder spielt Gitarre.»?',['3','2','4','5'],'3','Mein grosser Bruder · spielt · Gitarre: drei Satzglieder.',2],
 ['Was ist der Kern des Satzglieds «das alte Haus am See»?',['Haus','alte','See','das'],'Haus','Der Kern ist das Nomen, zu dem die Attribute gehören.',1],
-['Was ist der Kern des Satzglieds «die laute Musik»?',['Musik','laute','die','Musik laute'],'Musik','Kern = Nomen. «die» und «laute» sind Attribute.',1],
+['Was ist der Kern des Satzglieds «die laute Musik»?',['Musik','laute','die','Musik laute'],'Musik','Kern = Nomen. «laute» ist ein Attribut, «die» ist der Artikel.',1],
 ['Welche Wortgruppe ist in «das Haus des Nachbarn» ein Attribut (Wessen Haus?)?',['des Nachbarn','Haus','das Haus des','Nachbarn des'],'des Nachbarn','«des Nachbarn» gehört zum Nomen «Haus»: Genitivattribut.',2],
 ['Warum ist «frech» in «der freche Hund» kein eigenes Satzglied?',['Es gehört zum Nomen «Hund» und bleibt beim Verschieben dabei.','Es ist ein Verb.','Es steht am Satzanfang.','Es hat keine Endung.'],'Es gehört zum Nomen «Hund» und bleibt beim Verschieben dabei.','Attribute sind keine eigenen Satzglieder.',2]
 ];
@@ -180,9 +180,9 @@ const F2=[
 ['Aus wie vielen Satzgliedern besteht das Prädikat «hat … gesehen»?',['eines','zwei','keines','drei'],'eines','Alle verbalen Teile zusammen sind <b>ein</b> Satzglied: das Prädikat.','sg2',2],
 ['Beim Verschieben bleibt das <b>Attribut</b> …',['beim Nomen, zu dem es gehört','allein stehen','am Satzanfang','beim Verb'],'beim Nomen, zu dem es gehört','Das Attribut ist kein eigenes Satzglied. Es ist ein Teil eines Satzglieds.','sg5',2],
 ['Mit welcher Frage findest du das <b>Attribut</b>?',['Was für ein …?','Wer oder was?','Wem?','Wo?'],'Was für ein …?','«Was für ein Hund?» – der <b>freche</b> Hund.','sg5',1],
-['Welche Wörter sind <b>Attribute</b>? «Der freche Hund bellt.»',['Der und freche','Hund und bellt','nur freche','nur Hund'],'Der und freche','Beide sind dem Nomen «Hund» beigefügt: der Artikel und das Adjektiv.','sg5',1],
-['Welche Wörter sind <b>Attribute</b>? «Wir lesen ein spannendes Buch.»',['ein und spannendes','lesen und Buch','nur spannendes','Wir und ein'],'ein und spannendes','Beide gehören zum Nomen «Buch»: der Artikel und das Adjektiv.','sg5',1],
-['Welche Wörter sind <b>Attribute</b>? «Die jungen Schülerinnen lachen.»',['Die und jungen','Schülerinnen und lachen','nur jungen','Die und lachen'],'Die und jungen','Zum Kern «Schülerinnen» gehören Artikel und Adjektiv.','sg5',2],
+['Welche Wörter sind <b>Attribute</b>? «Der freche Hund bellt.»',['nur freche','Der und freche','Hund und bellt','nur Hund'],'nur freche','«freche» ist dem Nomen «Hund» beigefügt. «Der» ist der Artikel und zählt nicht als Attribut.','sg5',1],
+['Welche Wörter sind <b>Attribute</b>? «Wir lesen ein spannendes Buch.»',['nur spannendes','ein und spannendes','lesen und Buch','Wir und ein'],'nur spannendes','«spannendes» gehört zum Nomen «Buch». Der Artikel «ein» zählt nicht als Attribut.','sg5',1],
+['Welche Wörter sind <b>Attribute</b>? «Die jungen Schülerinnen lachen.»',['nur jungen','Die und jungen','Schülerinnen und lachen','Die und lachen'],'nur jungen','«jungen» ist das Attribut zum Kern «Schülerinnen». Der Artikel «Die» zählt nicht dazu.','sg5',2],
 ['Ein Satzglied besteht aus einem Kern und …',['Attributen (Beifügungen)','nur Verben','Satzzeichen','einem Nebensatz'],'Attributen (Beifügungen)','Kern: oft ein Nomen. Dazu kommen Attribute.','sg5',2],
 ['Welcher Satz ist die richtige Umstellung? «Ich habe gestern einen Film gesehen.»',['Gestern habe ich einen Film gesehen.','Gestern ich habe einen Film gesehen.','Habe ich gestern einen Film gesehen.','Einen Film gestern habe ich gesehen.'],'Gestern habe ich einen Film gesehen.','Die Personalform «habe» bleibt an zweiter Stelle.','sg1',2],
 ['Wie viele Satzglieder hat «Die neue Lehrerin erklärt den Schülern die Aufgabe.»?',['4','3','5','6'],'4','Die neue Lehrerin · erklärt · den Schülern · die Aufgabe.','sg1',2],
@@ -227,15 +227,15 @@ const M2=[
 ['Sie freut sich *auf *die *Ferien.',2,'Das Präpositionalgefüge beginnt mit «auf»: auf die Ferien.','pg'],
 ['*Nach *der *Pause schreibt die Klasse einen Test.',2,'Das Präpositionalgefüge beginnt mit «nach»: nach der Pause.','pg'],
 ['Der Bus fährt *wegen *des *Schnees später.',3,'Das Präpositionalgefüge beginnt mit «wegen»: wegen des Schnees.','pg'],
-['*Der *freche Hund bellt.',1,'Der Artikel und das Adjektiv sind dem Nomen «Hund» beigefügt.','att'],
-['Wir lesen ein *spannendes Buch.'.replace('ein *spannendes','*ein *spannendes'),1,'«ein» und «spannendes» gehören zum Nomen «Buch».','att'],
-['*Die *neue Lehrerin ist freundlich.',2,'Artikel und Adjektiv gehören zum Nomen «Lehrerin».','att'],
-['*Mein *grosser Bruder spielt Gitarre.',2,'Mein und grosser gehören zum Nomen «Bruder».','att'],
+['Der *freche Hund bellt.',1,'«freche» ist dem Nomen «Hund» beigefügt.','att'],
+['Wir lesen ein *spannendes Buch.',1,'«spannendes» gehört zum Nomen «Buch».','att'],
+['Die *neue Lehrerin ist freundlich.',2,'«neue» gehört zum Nomen «Lehrerin».','att'],
+['Mein *grosser Bruder spielt Gitarre.',2,'«grosser» gehört zum Nomen «Bruder».','att'],
 ['Das Haus *am *See ist gross.',3,'«am See» ist ein Attribut zu «Haus» (Präpositionalgefüge als Attribut). Es gehört zu «Haus».','att3']
 ];
 M2.forEach(m=>{
   const raw=m[0].split(' '),targets=[];raw.forEach((w,i)=>{if(w[0]==='*')targets.push(i);});
-  task.push({typ:'markieren',stufe:m[1],lv:m[1]===3?2:1,cats:[m[3]==='pg'?'sg4':'sg5'],tokens:raw.map(w=>w.replace(/^\*/,'')),targets,instr:m[3]==='pg'?'Tippe alle Wörter des Präpositionalgefüges an.':'Tippe alle Attribute an (Was für ein …?). Auch der Artikel ist ein Attribut.',why:m[2]});
+  task.push({typ:'markieren',stufe:m[1],lv:m[1]===3?2:1,cats:[m[3]==='pg'?'sg4':'sg5'],tokens:raw.map(w=>w.replace(/^\*/,'')),targets,instr:m[3]==='pg'?'Tippe alle Wörter des Präpositionalgefüges an.':'Tippe alle Attribute an (Was für ein …?). Der Artikel zählt nicht dazu.',why:m[2]});
 });
 
 const INP2=[
@@ -306,15 +306,17 @@ const SL=(k,emo,name,frage,lead,steps,head,rows,callouts)=>
 const MKS=(k,t)=>mk(k,t);
 
 /* ===== Satzgenerator für «Satzglied antippen» (Folien und Schüler): unbegrenzt viele Sätze aus Bausteinen ===== */
-const GL_INSTR={'Subjekt':'Tippe alle Wörter des Subjekts an (Wer oder was?).','Prädikat':'Tippe alle Wörter des Prädikats an (alle Teile des Verbs).','Akkusativobjekt':'Tippe alle Wörter des Akkusativobjekts an (Wen oder was?).','Dativobjekt':'Tippe alle Wörter des Dativobjekts an (Wem?).','Präpositionalgefüge':'Tippe alle Wörter des Präpositionalgefüges an.','Adverbiale':'Tippe das Adverbiale an (Wörter ohne Präposition: Wann? Wo?).','Genitivobjekt':'Tippe alle Wörter des Genitivobjekts an (Wessen?).','Gleichsetzungsnominativ':'Tippe alle Wörter des Gleichsetzungsnominativs an (zweiter Nominativ nach sein, werden, bleiben).','Attribut':'Tippe alle Attribute an (Was für ein …?). Auch der Artikel zählt dazu.'};
-const GL_Q={'Subjekt':'Frage: Wer oder was …?','Prädikat':'Das Prädikat besteht aus allen Verbteilen.','Akkusativobjekt':'Frage: Wen oder was …?','Dativobjekt':'Frage: Wem …?','Präpositionalgefüge':'Es beginnt mit einer Präposition.','Adverbiale':'Es hat keine Präposition und sagt wann, wo oder wie.','Genitivobjekt':'Frage: Wessen …? Es hängt am Verb.','Gleichsetzungsnominativ':'Nominativ nach sein, werden, bleiben. Es setzt das Subjekt gleich.','Attribut':'Frage: Was für ein …? Alle Wörter ausser dem Kern (Nomen) sind Attribute, auch der Artikel.'};
+const GL_INSTR={'Subjekt':'Tippe alle Wörter des Subjekts an (Wer oder was?).','Prädikat':'Tippe alle Wörter des Prädikats an (alle Teile des Verbs).','Akkusativobjekt':'Tippe alle Wörter des Akkusativobjekts an (Wen oder was?).','Dativobjekt':'Tippe alle Wörter des Dativobjekts an (Wem?).','Präpositionalgefüge':'Tippe alle Wörter des Präpositionalgefüges an.','Adverbiale':'Tippe das Adverbiale an (Wörter ohne Präposition: Wann? Wo?).','Genitivobjekt':'Tippe alle Wörter des Genitivobjekts an (Wessen?).','Gleichsetzungsnominativ':'Tippe alle Wörter des Gleichsetzungsnominativs an (zweiter Nominativ nach sein, werden, bleiben).','Attribut':'Tippe alle Attribute an (Was für ein …?). Der Artikel zählt nicht dazu.'};
+const GL_Q={'Subjekt':'Frage: Wer oder was …?','Prädikat':'Das Prädikat besteht aus allen Verbteilen.','Akkusativobjekt':'Frage: Wen oder was …?','Dativobjekt':'Frage: Wem …?','Präpositionalgefüge':'Es beginnt mit einer Präposition.','Adverbiale':'Es hat keine Präposition und sagt wann, wo oder wie.','Genitivobjekt':'Frage: Wessen …? Es hängt am Verb.','Gleichsetzungsnominativ':'Nominativ nach sein, werden, bleiben. Es setzt das Subjekt gleich.','Attribut':'Frage: Was für ein …? Attribute beschreiben den Kern (Nomen) näher. Der Artikel zählt nicht dazu.'};
 const GL_CAT={'Subjekt':'sg2','Prädikat':'sg2','Akkusativobjekt':'sg3','Dativobjekt':'sg3','Präpositionalgefüge':'sg4','Adverbiale':'sg4','Genitivobjekt':'sg3','Gleichsetzungsnominativ':'sg2','Attribut':'sg5'};
 /* Alte Aufgaben «markieren»: Satzglied aus der Anweisung ableiten */
 task.filter(t=>t.typ==='markieren'&&!t.gl).forEach(t=>{const i=t.instr||'';t.gl=/Subjekts/.test(i)?'Subjekt':/Prädikats/.test(i)?'Prädikat':/Akkusativobjekts/.test(i)?'Akkusativobjekt':/Dativobjekts/.test(i)?'Dativobjekt':/Präpositionalgefüges/.test(i)?'Präpositionalgefüge':/Adverbiale/.test(i)?'Adverbiale':/Attribut/.test(i)?'Attribut':'';});
 const GP=(sg,pl)=>({sg:sg,pl:pl});
 const LVG={'Genitivobjekt':2,'Gleichsetzungsnominativ':3};
 /* Nominalgruppen: «^» trennt Kern und nachgestelltes Attribut: «das Haus ^des Nachbarn». Kern = letztes Wort vor «^». */
-const npParse=s=>{const a=s.split(' ^'),pre=a[0].split(' '),post=a[1]?a[1].split(' '):[];const w=pre.concat(post),k=pre.length-1;return{w:w,at:w.map((_,i)=>i).filter(i=>i!==k)};};
+/* Begleiter (Artikel, Possessiv-/Demonstrativwörter) zählen nicht als Attribut */
+const DET=/^(der|die|das|den|dem|des|ein|eine|einen|einem|einer|eines|(mein|dein|sein|ihr|unser|euer)(e|en|em|er|es)?|dies(e|en|em|er|es))$/i;
+const npParse=s=>{const a=s.split(' ^'),pre=a[0].split(' '),post=a[1]?a[1].split(' '):[];const w=pre.concat(post),k=pre.length-1;return{w:w,at:w.map((_,i)=>i).filter(i=>i!==k&&(i>k||!DET.test(w[i])))};};
 const SUBP=[['Der Lehrer',0],['Meine Schwester',0],['Die Kinder',1],['Anna',0,1],['Mein Bruder',0],['Die Schülerin',0],['Der Nachbar',0],['Die Frau',0],['Unsere Eltern',1],['Die Mädchen',1],['Tim',0,1],['Die Schüler',1],['Der kleine Junge',0],['Die Trainerin',0],['Der freundliche Nachbar',0],['Die neue Lehrerin',0],['Die lauten Kinder',1],['Der Bruder ^der Lehrerin',0],['Die Freundin ^meines Bruders',0],['Die Eltern ^des Jungen',1],['Die Schwester ^des Nachbarn',0]];
 const SUBA=[['Der Hund',0],['Die Katze',0],['Die Hunde',1],['Das Pferd',0],['Die Vögel',1],['Der kleine Hund',0],['Die freche Katze',0],['Das schwarze Pferd',0]];
 const SUBD=[['Der Hund',0],['Die Hunde',1],['Der grosse Hund',0]];
@@ -402,7 +404,7 @@ function genSatz(allowed){
   const fv={r:'Prädikat',w:[fin]},pt=perfekt?{r:'Prädikat',w:[v[2]]}:null;
   let adv=null,pg=null,ao=null,dob=null,gob=null;
   if(nAdv)adv={r:'Adverbiale',w:rn(pastAdv?ADVPAST:futAdv?ADVFUT:ADVP).split(' ')};
-  if(nPg){const s=rn(v[3]?PGT:(grp==='p'||grp==='pa')?PGM.concat(PGP):PGM).split(' ');pg={r:'Präpositionalgefüge',w:s,at:attrOk?s.map((_,i)=>i).filter(i=>i>0&&i<s.length-1):[]};}
+  if(nPg){const s=rn(v[3]?PGT:(grp==='p'||grp==='pa')?PGM.concat(PGP):PGM).split(' ');pg={r:'Präpositionalgefüge',w:s,at:attrOk?s.map((_,i)=>i).filter(i=>i>0&&i<s.length-1&&!DET.test(s[i])):[]};}
   if(v[6])dob=NP('Dativobjekt',pickNP(v[6],attrOk));
   if(v[5])ao=NP('Akkusativobjekt',pickNP(v[5],attrOk));
   if(v[8])gob=NP('Genitivobjekt',rn(v[8]));
@@ -432,7 +434,7 @@ const sgpaint=el=>{
   let g,paint,brush,done;
   const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');
   function draw(){
-    el.innerHTML='<span class="pill">Probier es aus</span><div class="instr" style="margin-top:.5rem">Wähle oben ein Satzglied und tippe dann im Satz die Wörter an, die dazu gehören. Jedes Wort bekommt eine Farbe.'+(allowed.has('Attribut')?' Der Kern (das Nomen) bekommt die Farbe des Satzglieds, Artikel und Beifügungen sind Attribute.':'')+'</div>'+
+    el.innerHTML='<span class="pill">Probier es aus</span><div class="instr" style="margin-top:.5rem">Wähle oben ein Satzglied und tippe dann im Satz die Wörter an, die dazu gehören. Jedes Wort bekommt eine Farbe.'+(allowed.has('Attribut')?' Der Kern (das Nomen) bekommt die Farbe des Satzglieds, Beifügungen wie Adjektive sind Attribute; der Artikel bekommt die Farbe des Satzglieds.':'')+'</div>'+
      '<div class="brush">'+known.map(k=>'<button class="f-'+SGKEY[k]+(brush===k?' on':'')+'" data-k="'+k+'">'+k+'</button>').join('')+'</div>'+
      '<div class="flow">'+g.toks.map((x,i)=>{const pk=paint[i],cl=pk?' f-'+SGKEY[pk]+' p-'+SGKEY[pk]:'';return '<button class="chip tok'+cl+'" data-i="'+i+'"'+(pk?' style="background:var(--b);border-color:var(--c);color:var(--t)"':'')+'>'+esc(x)+'</button>';}).join('')+'</div>'+
      '<div class="tfb" role="status" aria-live="polite"></div><div class="actions" style="justify-content:flex-start;margin-top:.6rem;gap:.5rem"><button class="btn primary" data-x="chk">Überprüfen</button><button class="btn" data-x="new">🔄 Neuer Satz</button></div>';
@@ -529,11 +531,11 @@ const SECS=[
  T(['Frage','Art','Beispiele'],[['Wann?','Zeit',mk('adv','gestern')+' · '+mk('adv','dann')+' · '+mk('adv','nächste Woche')+' · '+mk('adv','jeden Morgen')],['Wo?','Ort',mk('adv','dort')+' · '+mk('adv','draussen')+' · '+mk('adv','hier')],['Wie?','Art und Weise',mk('adv','leider')+' · '+mk('adv','langsam')+' · '+mk('adv','plötzlich')],['Warum?','Grund',mk('adv','deshalb')+' · '+mk('adv','darum')]]),
  [mk('adv','Gestern')+' regnete es.','Die Kinder warten '+mk('adv','draussen')+'.',mk('adv','Leider')+' hat der Bus Verspätung.'],
  ['⚠️ <b>Achtung:</b> «gestern» ist ein Adverbiale, «am Freitag» ein <b>Präpositionalgefüge</b>. Mit Präposition = Präpositionalgefüge.','🔎 <b>Merke:</b> Ein Adverbiale kann man oft <b>weglassen</b>, der Satz bleibt vollständig. Subjekt und Prädikat braucht jeder Satz.'])},
-{id:'attribut',uebung:{types:'frage',cats:'sg5'},title:'Das Attribut',short:'Attribut',min:12,note:'Das Attribut ist kein eigenes Satzglied. Es gehört immer zu einem Nomen und bleibt beim Verschieben bei ihm. Frage: Was für ein …? Der Artikel zählt hier auch als Attribut (wie im Unterrichtsblatt).',
+{id:'attribut',uebung:{types:'frage',cats:'sg5'},title:'Das Attribut',short:'Attribut',min:12,note:'Das Attribut ist kein eigenes Satzglied. Es gehört immer zu einem Nomen und bleibt beim Verschieben bei ihm. Frage: Was für ein …? Der Artikel zählt nicht als Attribut.',
  html:()=>SL('att','🏷️','Attribut (kein Satzglied)','Was für ein …?',
  'Ein Satzglied besteht aus einem <b>Kern</b> (oft ein Nomen) und <b>Attributen</b> (Beifügungen). Das Attribut sagt, <b>was für</b> ein Nomen es ist.',
  ['Kern suchen: das Nomen im Satzglied.','Frage: <b>Was für ein …?</b> (Welches? Wessen?)','Prüfe: Das Attribut lässt sich <b>nicht allein</b> verschieben.','Ein Satzglied kann <b>mehrere</b> Attribute haben.'],
- T(['Satzglied','Kern','Attribute'],[['der freche Hund','Hund','der, freche'],['ein spannendes Buch','Buch','ein, spannendes'],['das Haus am See','Haus','das, am See'],['das Haus des Nachbarn','Haus','das, des Nachbarn'],['die lauten Föhnstürme der letzten Nacht','Föhnstürme','die, lauten, der letzten Nacht']]),
+ T(['Satzglied','Kern','Attribute'],[['der freche Hund','Hund','freche'],['ein spannendes Buch','Buch','spannendes'],['das Haus am See','Haus','am See'],['das Haus des Nachbarn','Haus','des Nachbarn'],['die lauten Föhnstürme der letzten Nacht','Föhnstürme','lauten, der letzten Nacht']]),
  ['Der '+mk('att','freche')+' Hund bellt. (<b>2</b> Satzglieder)','Mein '+mk('att','grosser')+' Bruder spielt Gitarre.'],
  ['⚠️ <b>Achtung:</b> «Der freche Hund bellt.» hat <b>zwei</b> Satzglieder (Der freche Hund · bellt), nicht drei.','🔎 <b>Merke:</b> Das Attribut bleibt beim Nomen. Es zählt nie als eigenes Satzglied.','📖 <b>Im Lehrmittel heisst das …</b> «Nominalgruppe» für das ganze Satzglied (zum Beispiel «der freche Hund») und «Chef-Wort» für den Kern («Hund»). Wörter wie «der» und «freche» gehören zur Gruppe.'])},
 {id:'pradikativ',uebung:{types:'glied',cats:'sg2',ans:'Gleichsetzungsnominativ'},title:'Gleichsetzungsnominativ (Prädikativ)',short:'Gleichsetzungsnominativ',lv:3,min:8,note:'Nur Niveau A. Nominativ nach «sein, werden, bleiben». Das ist kein Objekt, weil Objekte nie im Nominativ stehen.',
@@ -568,7 +570,7 @@ const EX=[
  ['Bestimme: «Wir sehen den Film.»','Wir (Subjekt) · sehen (Prädikat) · den Film (Akkusativobjekt)',1],
  ['Unterstreiche die Präpositionalgefüge: «Nach der Pause schreibt die Klasse am Freitag einen Test für Mathe.»','nach der Pause · am Freitag · für Mathe',1],
  ['Wie viele Satzglieder hat der Satz? «Der freche Hund bellt heute im Garten.»','4 (Der freche Hund · bellt · heute · im Garten)',2],
- ['Welche Wörter sind Attribute? «Mein grosser Bruder spielt Gitarre.»','Mein · grosser',2],
+ ['Welche Wörter sind Attribute? «Mein grosser Bruder spielt Gitarre.»','grosser',2],
  ['Schreibe einen Satz mit Subjekt, Prädikat, Dativobjekt und Akkusativobjekt.','Beispiel: Anna gibt dem Bruder ein Buch.',2]
 ];
 const merk=()=>'<h3>🎨 Die Satzglieder auf einen Blick</h3>'+T(['Satzglied','Frage','Ersatzprobe','Beispiel'],[
