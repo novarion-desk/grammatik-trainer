@@ -148,7 +148,7 @@ NSD.forEach(a=>{
  ktap([[a[0],1],[a[1],0]],a[2],1,'sg4',a[0],'«'+a[0]+'» ist '+(a[3]==='Anrede'?'eine ':'ein ')+a[3]+'. Sie wird mit einem <b>Komma</b> vom Rest des Satzes getrennt.'));
 /* Infinitivgruppe mit um/ohne/statt */
 [['wir gingen früh','um den Bus zu erreichen','um'],['er ging weg','ohne ein Wort zu sagen','ohne'],['sie lernt viel','um die Prüfung zu bestehen','um'],
- ['er spielt Handy','anstatt zu lernen','anstatt'],['er ging nach Hause','ohne sich zu verabschieden','ohne'],['sie spart Geld','um sich ein Velo zu kaufen','um']].forEach(a=>
+ ['er spielt am Handy','anstatt zu lernen','anstatt'],['er ging nach Hause','ohne sich zu verabschieden','ohne'],['sie spart Geld','um sich ein Velo zu kaufen','um']].forEach(a=>
  ktap([[a[0],1],[a[1],0]],'.',3,'sg4',a[2]+' … zu','Vor «'+a[2]+' … zu» steht <b>immer</b> ein Komma (Infinitivgruppe).'));
 [['Statt zu lernen','schaute sie fern','statt'],['Ohne zu zögern','sprang er ins Wasser','ohne'],['Um fit zu bleiben','geht sie jeden Tag joggen','um']].forEach(a=>
  ktap([[a[0],1],[a[1],0]],'.',3,'sg4',a[2]+' … zu','Die Gruppe mit «'+a[2]+' … zu» steht vorne: Komma <b>danach</b>.'));

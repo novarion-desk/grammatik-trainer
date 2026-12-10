@@ -176,7 +176,7 @@ const F2=[
 ['An welcher Stelle steht das Prädikat (die Personalform) im Aussagesatz?',['an zweiter Stelle','an erster Stelle','am Schluss','an dritter Stelle'],'an zweiter Stelle','Die Personalform bleibt im Hauptsatz immer an zweiter Stelle.','sg1',1],
 ['Was bedeutet das Kürzel <b>AO</b>?',['Akkusativobjekt','Adverbiale Ortsangabe','Attribut-Objekt','Aussageobjekt'],'Akkusativobjekt','AO = Akkusativobjekt (Wen oder was?).','sg3',1],
 ['Was bedeutet das Kürzel <b>DO</b>?',['Dativobjekt','Direktes Objekt','Doppelobjekt','Dativ-Ort'],'Dativobjekt','DO = Dativobjekt (Wem?).','sg3',1],
-['Was kann ein Satz mindestens enthalten?',['Subjekt und Prädikat','nur ein Objekt','nur ein Attribut','nur ein Präpositionalgefüge'],'Subjekt und Prädikat','Jeder einfache Satz hat mindestens ein Subjekt und ein Prädikat.','sg2',1],
+['Was muss ein Satz mindestens enthalten?',['Subjekt und Prädikat','nur ein Objekt','nur ein Attribut','nur ein Präpositionalgefüge'],'Subjekt und Prädikat','Jeder einfache Satz hat mindestens ein Subjekt und ein Prädikat.','sg2',1],
 ['Aus wie vielen Satzgliedern besteht das Prädikat «hat … gesehen»?',['eines','zwei','keines','drei'],'eines','Alle verbalen Teile zusammen sind <b>ein</b> Satzglied: das Prädikat.','sg2',2],
 ['Beim Verschieben bleibt das <b>Attribut</b> …',['beim Nomen, zu dem es gehört','allein stehen','am Satzanfang','beim Verb'],'beim Nomen, zu dem es gehört','Das Attribut ist kein eigenes Satzglied. Es ist ein Teil eines Satzglieds.','sg5',2],
 ['Mit welcher Frage findest du das <b>Attribut</b>?',['Was für ein …?','Wer oder was?','Wem?','Wo?'],'Was für ein …?','«Was für ein Hund?» – der <b>freche</b> Hund.','sg5',1],
@@ -406,6 +406,11 @@ function genSatz(allowed){
   if(v[6])dob=NP('Dativobjekt',pickNP(v[6],attrOk));
   if(v[5])ao=NP('Akkusativobjekt',pickNP(v[5],attrOk));
   if(v[8])gob=NP('Genitivobjekt',rn(v[8]));
+  /* keine widersprüchlichen Zeitangaben und keine doppelte Person */
+  if(pg&&adv&&PGT.includes(pg.w.join(' '))&&!/^(dort|hier|leider)$/.test(adv.w.join(' ')))pg=null;
+  if(pg&&grp==='t')pg=null;
+  const nom=p=>p.w.slice(1).join(' ').toLowerCase();
+  if(dob&&nom(dob)===nom(subj))dob=NP('Dativobjekt',pickNP(v[6].filter(x=>txt0(x).replace(' ^',' ').split(' ').slice(1).join(' ').toLowerCase()!==nom(subj)),attrOk));
   if(!attrOk){[subj,dob,ao,gob].forEach(p=>{if(p)p.at=[];});}
   if(!adv&&!pg&&!ao&&!dob&&!gob&&advOk){adv={r:'Adverbiale',w:rn(ADVP).split(' ')};}
   const opts=[subj,subj,subj];if(adv)opts.push(adv);if(pg)opts.push(pg);if(ao&&Math.random()<.3)opts.push(ao);if(dob&&Math.random()<.2)opts.push(dob);if(gob&&Math.random()<.25)opts.push(gob);

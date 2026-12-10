@@ -159,6 +159,6 @@ W('erkenne','sg1','Was wird nur einmal genannt? «Heute spielt Lea Geige und mor
 W('erkenne','sg1','Was wird nur einmal genannt? «Im Garten spielen die Kinder und bellt der Hund.»','',['die Ortsangabe «Im Garten»','das Subjekt','das Prädikat','das Objekt'],'«Im Garten» gilt für beide Teile.');
 I('zieh','sg2','Ziehe die beiden Sätze zu einem Satz zusammen.','Mia kocht die Suppe. Mia deckt den Tisch.','Mia kocht die Suppe und deckt den Tisch.','Das gemeinsame Subjekt steht nur einmal.');
 I('zieh','sg2','Ziehe die beiden Sätze zu einem Satz zusammen.','Er ist früh aufgestanden. Er ist joggen gegangen.','Er ist früh aufgestanden und joggen gegangen.','Subjekt und Hilfsverb stehen nur einmal.');
-I('zieh','sg2','Ziehe die beiden Sätze zu einem Satz zusammen.','Anna liest einen Krimi. Ben liest ein Comicheft.','Anna liest einen Krimi und Ben ein Comicheft.','Das gemeinsame Verb steht nur einmal.');
+I('zieh','sg2','Ziehe die beiden Sätze zu einem Satz zusammen.','Anna liest einen Krimi. Ben liest ein Comicheft.','Anna liest einen Krimi und Ben ein Comicheft.','Das gemeinsame Verb steht nur einmal.',['Anna liest einen Krimi, Ben ein Comicheft.','Anna liest einen Krimi, und Ben ein Comicheft.']);
 I('zieh','sg2','Ziehe die beiden Sätze zu einem Satz zusammen.','Tim hat einen Brief geschrieben. Lea hat eine Karte geschrieben.','Tim hat einen Brief geschrieben und Lea eine Karte.','Gemeinsame Verbteile stehen nur einmal.',['Tim hat einen Brief und Lea eine Karte geschrieben.']);
 })();

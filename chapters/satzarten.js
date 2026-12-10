@@ -50,7 +50,7 @@ S.forEach(s=>task.push({typ:'zeichen',stufe:s[4],lv:s[4]===3?2:1,cats:['sg2'],se
 
 /* Wissen */
 const W=[
-['Wie unterscheidet man einen <b>Aussagesatz</b>?',['Er teilt etwas mit und endet mit einem Punkt.','Er fragt etwas.','Er fordert auf.','Er endet mit einem Fragezeichen.'],'Er teilt etwas mit und endet mit einem Punkt.','Aussagesatz: Punkt.','sg1',1],
+['Woran erkennt man einen <b>Aussagesatz</b>?',['Er teilt etwas mit und endet mit einem Punkt.','Er fragt etwas.','Er fordert auf.','Er endet mit einem Fragezeichen.'],'Er teilt etwas mit und endet mit einem Punkt.','Aussagesatz: Punkt.','sg1',1],
 ['Was ist eine <b>Ja-/Nein-Frage</b>?',['Das Verb steht am Satzanfang.','Das Verb steht am Satzende.','Es beginnt mit «Wer».','Sie endet mit einem Punkt.'],'Das Verb steht am Satzanfang.','«Kommst du mit?»','sg1',1],
 ['Was ist eine <b>Ergänzungsfrage</b>?',['Sie beginnt mit einem Fragewort.','Sie beginnt mit dem Verb.','Sie endet mit Punkt.','Sie braucht kein Verb.'],'Sie beginnt mit einem Fragewort.','«Wo wohnst du?»','sg1',2],
 ['Wie lautet die Satzart von «Komm!»?',['Aufforderungssatz','Aussagesatz','Fragesatz','Ausrufesatz'],'Aufforderungssatz','Ein Befehl oder Wunsch.','sg1',1],

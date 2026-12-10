@@ -6,8 +6,8 @@ const GT=window.GT;if(!GT||!GT.chapters)return;
 /* Wort|Wortart (nomen, verb, adj, pron, part). Artikel zählen hier zu den Pronomen, Adverbien, Präpositionen und Konjunktionen zu den Partikeln. */
 const TXT=[
 [1,"Heute|part geht|verb Mia|nomen mit|part ihrer|pron Familie|nomen in|part den|pron Zoo|nomen. Dort|part sieht|verb sie|pron einen|pron grossen|adj Elefanten|nomen. Er|pron trinkt|verb gerade|part Wasser|nomen. Danach|part essen|verb alle|pron ein|pron leckeres|adj Eis|nomen."],
-[2,"Letzte|adj Woche|nomen besuchte|verb unsere|pron Klasse|nomen ein|pron altes|adj Schloss|nomen. Der|pron Führer|nomen erzählte|verb spannende|adj Geschichten|nomen, und|part wir|pron lauschten|verb gespannt|part. Weil|part es|pron draussen|part regnete|verb, blieben|verb wir|pron lange|part in|part dem|pron kalten|adj Keller|nomen."],
-[3,"Gestern|part Abend|nomen kam|verb mein|pron Bruder|nomen müde|adj von|part dem|pron Training|nomen nach|part Hause|nomen. Obwohl|part er|pron kaum|part noch|part laufen|verb konnte|verb, lachte|verb er|pron laut|part und|part erzählte|verb von|part dem|pron wichtigen|adj Spiel|nomen. Meine|pron Mutter|nomen kochte|verb ihm|pron eine|pron heisse|adj Suppe|nomen, denn|part er|pron hatte|verb grossen|adj Hunger|nomen."],
+[2,"Letzte|adj Woche|nomen besuchte|verb unsere|pron Klasse|nomen ein|pron altes|adj Schloss|nomen. Der|pron Führer|nomen erzählte|verb spannende|adj Geschichten|nomen, und|part wir|pron lauschten|verb gespannt|adj. Weil|part es|pron draussen|part regnete|verb, blieben|verb wir|pron lange|part in|part dem|pron kalten|adj Keller|nomen."],
+[3,"Gestern|part Abend|nomen kam|verb mein|pron Bruder|nomen müde|adj von|part dem|pron Training|nomen nach|part Hause|nomen. Obwohl|part er|pron kaum|part noch|part laufen|verb konnte|verb, lachte|verb er|pron laut|adj und|part erzählte|verb von|part dem|pron wichtigen|adj Spiel|nomen. Meine|pron Mutter|nomen kochte|verb ihm|pron eine|pron heisse|adj Suppe|nomen, denn|part er|pron hatte|verb grossen|adj Hunger|nomen."],
 [1,"Am|part Montag|nomen geht|verb Anna|nomen mit|part ihrer|pron Freundin|nomen in|part die|pron Schule.|nomen Sie|pron tragen|verb schwere|adj Taschen.|nomen Im|part Klassenzimmer|nomen wartet|verb schon|part die|pron nette|adj Lehrerin.|nomen Heute|part schreiben|verb alle|pron ein|pron Diktat.|nomen"],
 [1,"Der|pron kleine|adj Hund|nomen rennt|verb über|part die|pron grosse|adj Wiese.|nomen Er|pron jagt|verb einen|pron bunten|adj Ball.|nomen Danach|part trinkt|verb er|pron frisches|adj Wasser.|nomen Seine|pron Besitzerin|nomen lacht.|verb"],
 [1,"Im|part Sommer|nomen fahren|verb wir|pron an|part den|pron See.|nomen Das|pron Wasser|nomen ist|verb warm|adj und|part klar.|adj Wir|pron bauen|verb eine|pron Sandburg|nomen und|part essen|verb kalte|adj Wassermelone.|nomen Am|part Abend|nomen sind|verb alle|pron zufrieden.|adj"],
@@ -19,7 +19,7 @@ const TXT=[
 [2,"Die|pron Katze|nomen liegt|verb auf|part dem|pron warmen|adj Sofa|nomen und|part schläft.|verb Wenn|part die|pron Tür|nomen knarrt,|verb öffnet|verb sie|pron ein|pron Auge.|nomen Sie|pron ist|verb eine|pron vorsichtige|adj Jägerin.|nomen"],
 [2,"Gestern|part hat|verb es|pron geregnet,|verb deshalb|part sind|verb die|pron Strassen|nomen nass.|adj Viele|pron Autos|nomen stehen|verb im|part Stau,|nomen denn|part der|pron Verkehr|nomen ist|verb dicht.|adj"],
 [2,"Unsere|pron Klasse|nomen plant|verb eine|pron Reise|nomen nach|part Bern.|nomen Wir|pron besuchen|verb das|pron Bundeshaus|nomen und|part die|pron alte|adj Stadt.|nomen Danach|part essen|verb wir|pron ein|pron Sandwich|nomen am|part Fluss,|nomen weil|part das|pron Wetter|nomen herrlich|adj ist.|verb"],
-[2,"Der|pron Bäcker|nomen beginnt|verb früh|part seine|pron Arbeit.|nomen Er|pron knetet|verb den|pron weichen|adj Teig|nomen und|part heizt|verb den|pron grossen|adj Ofen.|nomen Bald|part duftet|verb das|pron ganze|adj Dorf|nomen nach|part frischem|adj Brot.|nomen"],
+[2,"Der|pron Bäcker|nomen beginnt|verb früh|adj seine|pron Arbeit.|nomen Er|pron knetet|verb den|pron weichen|adj Teig|nomen und|part heizt|verb den|pron grossen|adj Ofen.|nomen Bald|part duftet|verb das|pron ganze|adj Dorf|nomen nach|part frischem|adj Brot.|nomen"],
 [3,"Obwohl|part der|pron Wanderweg|nomen steil|adj und|part anstrengend|adj war,|verb erreichten|verb wir|pron den|pron Gipfel.|nomen Dort|part genossen|verb wir|pron die|pron wunderbare|adj Aussicht,|nomen bevor|part wir|pron müde|adj ins|part Tal|nomen zurückkehrten.|verb"],
 [3,"Mein|pron älterer|adj Bruder|nomen repariert|verb das|pron kaputte|adj Fahrrad.|nomen Er|pron sucht|verb das|pron passende|adj Werkzeug|nomen in|part der|pron dunklen|adj Garage,|nomen weil|part er|pron den|pron Schlüssel|nomen verloren|verb hat.|verb"],
 [3,"Nachdem|part die|pron Sonne|nomen untergegangen|verb war,|verb wurde|verb es|pron kühl.|adj Wir|pron entfachten|verb ein|pron gemütliches|adj Feuer|nomen und|part erzählten|verb spannende|adj Geschichten,|nomen denn|part niemand|pron war|verb müde.|adj"],
@@ -27,13 +27,13 @@ const TXT=[
 [3,"Auf|part dem|pron Markt|nomen verkauft|verb ein|pron freundlicher|adj Händler|nomen frisches|adj Obst.|nomen Die|pron Kunden|nomen prüfen|verb die|pron reifen|adj Früchte|nomen und|part kaufen|verb sofort|part einen|pron grossen|adj Korb.|nomen"],
 [1,"Am|part Sonntag|nomen besucht|verb Lena|nomen ihre|pron Grossmutter|nomen. Sie|pron hat|verb einen|pron bunten|adj Blumenstrauss|nomen gekauft|verb. Die|pron Grossmutter|nomen freut|verb sich|pron sehr|part. Zusammen|part trinken|verb sie|pron heissen|adj Tee|nomen."],
 [1,"Der|pron kleine|adj Vogel|nomen sitzt|verb auf|part einem|pron dünnen|adj Ast.|nomen Er|pron singt|verb ein|pron schönes|adj Lied.|nomen Die|pron neugierigen|adj Kinder|nomen hören|verb ihm|pron gerne|part zu.|verb"],
-[1,"Heute|part schneit|verb es|pron stark|part. Die|pron Strassen|nomen sind|verb weiss|adj und|part glatt|adj. Viele|pron Menschen|nomen tragen|verb warme|adj Mützen|nomen."],
+[1,"Heute|part schneit|verb es|pron stark|adj. Die|pron Strassen|nomen sind|verb weiss|adj und|part glatt|adj. Viele|pron Menschen|nomen tragen|verb warme|adj Mützen|nomen."],
 [1,"Tim|nomen malt|verb heute|part ein|pron rotes|adj Auto|nomen auf|part ein|pron grosses|adj Blatt.|nomen Danach|part malt|verb er|pron darüber|part einen|pron blauen|adj Himmel.|nomen Seine|pron Schwester|nomen lobt|verb das|pron Bild,|nomen weil|part es|pron sehr|part schön|adj ist.|verb"],
 [2,"Nach|part dem|pron langen|adj Unterricht|nomen gehen|verb wir|pron oft|part in|part die|pron ruhige|adj Bibliothek.|nomen Dort|part lesen|verb wir|pron spannende|adj Bücher|nomen und|part lernen|verb für|part die|pron nächste|adj Prüfung.|nomen"],
 [2,"Der|pron volle|adj Zug|nomen hatte|verb leider|part eine|pron grosse|adj Verspätung.|nomen Deshalb|part kam|verb ich|pron erst|part am|part späten|adj Abend|nomen nach|part Hause.|nomen Meine|pron Eltern|nomen waren|verb besorgt.|adj"],
 [2,"Im|part Winter|nomen bedeckt|verb dicker|adj Schnee|nomen die|pron Berge|nomen. Die|pron Skifahrer|nomen freuen|verb sich|pron über|part die|pron perfekten|adj Pisten|nomen. Abends|part sitzen|verb sie|pron müde|adj am|part Feuer|nomen."],
 [3,"Obwohl|part es|pron regnete|verb, gingen|verb wir|pron in|part den|pron Wald|nomen. Dort|part fanden|verb wir|pron viele|pron Pilze|nomen und|part sammelten|verb sie|pron in|part einem|pron grossen|adj Korb|nomen. Zu|part Hause|nomen kochte|verb Papa|nomen eine|pron leckere|adj Suppe|nomen."],
-[3,"Weil|part der|pron Bus|nomen spät|part kam|verb, mussten|verb wir|pron lange|part frieren|verb. Ein|pron freundlicher|adj Mann|nomen schenkte|verb uns|pron heissen|adj Kaffee|nomen, denn|part er|pron hatte|verb Mitleid|nomen."],
+[3,"Weil|part der|pron Bus|nomen spät|adj kam|verb, mussten|verb wir|pron lange|part frieren|verb. Ein|pron freundlicher|adj Mann|nomen schenkte|verb uns|pron heissen|adj Kaffee|nomen, denn|part er|pron hatte|verb Mitleid|nomen."],
 [3,"Bevor|part die|pron Show|nomen begann|verb, kauften|verb wir|pron Popcorn|nomen und|part kalte|adj Getränke|nomen. Der|pron Film|nomen war|verb spannend|adj, doch|part das|pron Ende|nomen überraschte|verb alle|pron."]
 ];
 const parse=a=>a.split(' ').map(w=>{const i=w.indexOf('|');const m=w.slice(i+1).match(/^([a-z]+)(.*)$/);return{t:w.slice(0,i)+m[2],f:m[1]};});
@@ -215,7 +215,7 @@ Object.keys(SINGLE).forEach(id=>{
     interj:'ach oh hurra igitt juhu aua autsch pst psst hey hallo ups uff na wow puh pfui'};
   const MAP={};Object.keys(L).forEach(k=>L[k].split(' ').forEach(w=>{MAP[w]=k;}));
   const T=[
-   [1,"Heute gehen wir mit der Klasse in den Zoo. Dort sehen wir Affen und Elefanten. Ach, der Löwe schläft noch! Nach dem Essen fahren wir zurück zum Bahnhof."],
+   [1,"Heute gehen wir mit der Klasse in den Zoo. Dort sehen wir Affen und Elefanten. Ach, der Löwe schläft noch! Nach dem Essen fahren wir wieder zum Bahnhof."],
    [1,"Hurra, es ist Samstag! Mia spielt draussen mit ihrem Hund. Sie läuft oft durch den Park und trifft dort ihre Freunde. Danach essen alle Eis."],
    [1,"Oh, es regnet schon wieder! Wir bleiben drinnen und spielen ein Spiel. Tim holt Karten aus dem Schrank. Später kochen wir Tee."],
    [1,"Hallo, ich bin Noah. Ich wohne in einem kleinen Dorf neben dem Wald. Jeden Tag fahre ich mit dem Bus zur Schule. Manchmal gehe ich auch zu Fuss."],
@@ -224,10 +224,10 @@ Object.keys(SINGLE).forEach(id=>{
    [2,"Igitt, die Suppe ist kalt! Weil niemand sie gewärmt hat, schmeckt sie schlecht. Jetzt essen wir Brot und Käse, denn wir haben grossen Hunger."],
    [2,"Lena freut sich, weil bald Ferien sind. Sie packt schon den Koffer und denkt an das Meer. Ihr Bruder hofft, dass die Sonne jeden Tag scheint."],
    [2,"Gestern war ich mit meiner Familie draussen, aber es war kalt. Wir sind trotzdem weitergegangen, denn die Aussicht war schön. Abends tranken wir heissen Tee."],
-   [2,"Wenn es schneit, gehen wir auf den Hügel. Dort fahren wir mit dem Schlitten hinunter und lachen. Danach wärmen wir uns in der Hütte."],
+   [2,"Wenn es schneit, gehen wir auf den Hügel. Dort fahren wir mit dem Schlitten und lachen. Danach wärmen wir uns in der Hütte."],
    [2,"Ach, ich habe meinen Schlüssel vergessen! Ich weiss nicht, ob jemand zu Hause ist. Vielleicht klingle ich bei der Nachbarin, denn sie ist oft in ihrer Wohnung."],
    [2,"Der Zug hat Verspätung, deshalb warten wir am Bahnhof. Hier ist es kalt, aber im Café gibt es Kakao. Pst, ich höre die Durchsage!"],
-   [3,"Juhu, endlich sind Ferien! Obwohl es draussen kalt ist, laufen wir ohne Jacke durch den Wald. Plötzlich ruft Tim: Pst, hört ihr das? Wir bleiben stehen, weil er sofort etwas gehört hat. Hinter den Bäumen sehen wir ein Reh, aber es rennt davon."],
+   [3,"Juhu, endlich sind Ferien! Obwohl es draussen kalt ist, laufen wir ohne Jacke durch den Wald. Plötzlich ruft Tim: Pst, hört ihr das? Wir bleiben stehen, weil er sofort etwas gehört hat. Hinter den Bäumen sehen wir ein Reh, aber es verschwindet sofort."],
    [3,"Nachdem wir gegessen hatten, spülten alle das Geschirr. Danach spielten wir bei Kerzenlicht Karten, obwohl wir eigentlich müde waren. Oh, schon Mitternacht!"],
    [3,"Meine Schwester lernt nicht für die Prüfung, sondern sie schaut ständig auf ihr Handy. Trotzdem hofft sie, dass sie eine gute Note bekommt. Ich finde, dass das kaum klappt."],
    [3,"In der Pause diskutierten wir über das Spiel. Hey, wer hat gestern gewonnen? Wegen des Regens wurde das Training abgesagt, trotzdem kamen fast alle."],

@@ -70,7 +70,7 @@ const UM=[
 ['Tim sagt: «Ich habe Hunger.»','Tim sagt, er habe Hunger.',['Tim sagt, ich habe Hunger.','Tim sagt, er hat Hunger.','Tim sagt, er hätte Hunger haben.'],'«ich» wird zu «er», «habe» bleibt im Konjunktiv I «habe».',2],
 ['Mia sagt: «Ich komme morgen.»','Mia sagt, sie komme morgen.',['Mia sagt, sie kommt morgen.','Mia sagt, ich komme morgen.','Mia sagt, sie käme morgen.'],'«ich» wird zu «sie», «komme» ist schon Konjunktiv I.',2],
 ['Noah sagt: «Ich habe das Buch gelesen.»','Noah sagt, er habe das Buch gelesen.',['Noah sagt, er hat das Buch gelesen.','Noah sagt, ich habe das Buch gelesen.','Noah sagt, er habe das Buch lesen.'],'Vergangenheit: «habe» + Partizip.',2],
-['Anna sagt: «Ich werde dir helfen.»','Anna sagt, sie werde mir helfen.',['Anna sagt, sie wird mir helfen.','Anna sagt, sie werde dir helfen.','Anna sagt, ich werde dir helfen.'],'«ich» → «sie», «dir» → «mir» (die Perspektive wechselt).',3],
+['Anna sagt zu mir: «Ich werde dir helfen.»','Anna sagt, sie werde mir helfen.',['Anna sagt, sie wird mir helfen.','Anna sagt, sie werde dir helfen.','Anna sagt, ich werde dir helfen.'],'«ich» → «sie», «dir» → «mir» (die Perspektive wechselt).',3],
 ['Tim sagt: «Ich kann nicht kommen.»','Tim sagt, er könne nicht kommen.',['Tim sagt, er kann nicht kommen.','Tim sagt, er konnte nicht kommen.','Tim sagt, ich könne nicht kommen.'],'«kann» wird zu Konjunktiv I «könne».',2],
 ['Der Arzt sagt: «Sie müssen mehr schlafen.» (Du erzählst es als Patient.)','Der Arzt sagt, ich müsse mehr schlafen.',['Der Arzt sagt, Sie müssen mehr schlafen.','Der Arzt sagt, ich muss mehr schlafen.','Der Arzt sagt, er müsse mehr schlafen.'],'«Sie» wird zu «ich», «müssen» zu Konjunktiv I «müsse».',3],
 ['Lena sagt: «Ich war gestern krank.»','Lena sagt, sie sei am Vortag krank gewesen.',['Lena sagt, sie war gestern krank.','Lena sagt, sie sei gestern krank.','Lena sagt, ich sei am Vortag krank gewesen.'],'Vergangenheit: «sei … gewesen». «gestern» wird später zu «am Vortag».',3],
@@ -87,7 +87,7 @@ const W=[
 ['Was steht in der direkten Rede <b>vor</b> den Anführungszeichen, wenn der Redebegleitsatz vorne steht?',['ein Doppelpunkt','ein Komma','ein Punkt','nichts'],'ein Doppelpunkt','Er sagte: «Ich komme.»','sg1',1],
 ['Was steht nach den Anführungszeichen, wenn der Redebegleitsatz hinten steht?',['ein Komma','ein Punkt','ein Doppelpunkt','ein Strichpunkt'],'ein Komma','«Ich komme», sagte er.','sg1',1],
 ['Womit leitet man eine indirekte <b>Frage</b> ein?',['ob','dass','weil','damit'],'ob','Lena fragt, ob er mitkomme.','sg4',2],
-['Welche Zeitform braucht die indirekte Rede?',['Konjunktiv I','Perfekt','Präteritum','Imperativ'],'Konjunktiv I','Der Konjunktiv I zeigt, dass jemand etwas nur wiedergibt.','sg3',2],
+['Welche Verbform braucht die indirekte Rede?',['Konjunktiv I','Perfekt','Präteritum','Imperativ'],'Konjunktiv I','Der Konjunktiv I zeigt, dass jemand etwas nur wiedergibt.','sg3',2],
 ['Wann braucht man eine Ersatzform (Konjunktiv II oder «würde» + Infinitiv)?',['wenn Konjunktiv I gleich lautet wie der Indikativ','immer','wenn die Rede eine Frage ist','wenn das Verb «sein» ist'],'wenn Konjunktiv I gleich lautet wie der Indikativ','Beispiel: «sie haben» → «sie hätten».','sg3',3],
 ['Wie bildet man Konjunktiv I der Vergangenheit?',['«habe» oder «sei» + Partizip','«hatte» + Partizip','«würde» + Infinitiv','«ist» + Partizip'],'«habe» oder «sei» + Partizip','Er sagt, er habe gegessen. Sie sagt, sie sei gekommen.','sg3',3],
 ['Tim sagt: ‹Ich bin müde.› Welches Wort ersetzt «ich» in der indirekten Rede?',['er','ich','du','wir'],'er','Man erzählt über Tim. Darum wird «ich» zu «er»: Tim sagt, er sei müde.','sg4',2],
@@ -153,7 +153,7 @@ task.push=_p0;
 const TP=[
 ['Er sagte:','«Ich komme morgen.»','BR'],['Anna fragte:','«Kommst du mit?»','BR'],['Der Lehrer rief:','«Ruhe bitte!»','BR'],['Mia erzählte:','«Ich war gestern im Kino.»','BR'],
 ['Tim antwortete:','«Ich habe keine Zeit.»','BR'],['sagte er.','«Ich komme morgen»,','RB'],['fragte Anna.','«Kommst du mit?»,','RB'],['rief der Lehrer.','«Ruhe bitte!»,','RB'],
-['sagte Lena','«Das Wetter ist schön»,','RB'],['meinte Noah.','«Das war ein guter Tag»,','RB']
+['sagte Lena.','«Das Wetter ist schön»,','RB'],['meinte Noah.','«Das war ein guter Tag»,','RB']
 ];
 TP.forEach(p=>{
   const B=p[0].split(' '),R=p[1].split(' ');

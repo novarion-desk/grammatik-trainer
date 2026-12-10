@@ -229,7 +229,7 @@ task.push=function(t){const k=(t.prompt||'')+'|'+(t.sent||'')+'|'+t.answer;if(_h
 ['Wie nennt man die Rohform eines Verbs noch?',['Infinitiv','Partizip','Personalform','Imperativ'],'Infinitiv','Rohform und Infinitiv sind dasselbe: «lachen».','sg1',1],
 ['Welcher Teil des Prädikats steht im Aussagesatz an zweiter Stelle?',['die Personalform','das Partizip','der Infinitiv','die Vorsilbe'],'die Personalform','Beispiel: «Mia <b>hat</b> gestern gelacht.»','sg3',1],
 ['Wo steht das Partizip II im Aussagesatz mit «haben»?',['am Satzende','an zweiter Stelle','am Satzanfang','direkt nach dem Subjekt'],'am Satzende','Satzklammer: «Mia hat gestern ein Buch gelesen.»','sg3',2],
-['Wie nennt man «hat … gelesen» zusammen?',['das Prädikat (verbale Wortkette)','das Subjekt','das Objekt','die Adverbiale'],'das Prädikat (verbale Wortkette)','Beide Teile bilden zusammen das Prädikat.','sg4',2],
+['Wie nennt man «hat … gelesen» zusammen?',['das Prädikat','das Subjekt','das Objekt','die Adverbiale'],'das Prädikat','Beide Teile bilden zusammen das Prädikat.','sg4',2],
 ['Was ist bei «Der Zug fährt ab.» der abgetrennte Teil?',['ab','fährt','Zug','der'],'ab','Das Verb «abfahren» trennt sich: «fährt … ab».','sg2',2],
 ['Welche Wortart ist «hat» in «Mia hat gelacht.»?',['Hilfsverb','Nomen','Adjektiv','Pronomen'],'Hilfsverb','«hat» hilft, die Vergangenheit (Perfekt) zu bilden.','sg5',1]
 ].forEach(w=>task.push({typ:'wissen',stufe:w[5],lv:w[5]===3?2:1,cats:[w[4]],prompt:w[0],opts:w[1],answer:w[2],why:w[3]}));

@@ -28,7 +28,7 @@ W.forEach(w=>task.push({typ:'erkenne',stufe:w[5],lv:w[5]===3?2:1,cats:[w[4]],pro
 
 /* Zusammenziehen */
 const Z=[
-['Tim spielt Gitarre. Tim singt dazu.','Tim spielt Gitarre und singt dazu.',['Tim spielt Gitarre, und singt dazu.'],1,'Das Subjekt «Tim» steht nur einmal.'],
+['Tim spielt Gitarre. Tim singt dazu.','Tim spielt Gitarre und singt dazu.',[],1,'Das Subjekt «Tim» steht nur einmal.'],
 ['Mia öffnet das Fenster. Mia lüftet den Raum.','Mia öffnet das Fenster und lüftet den Raum.',[],1,'Das Subjekt «Mia» steht nur einmal.'],
 ['Wir räumen auf. Wir putzen die Tafel.','Wir räumen auf und putzen die Tafel.',[],1,'Das Subjekt «Wir» steht nur einmal.'],
 ['Anna holt Brot. Tim holt Milch.','Anna holt Brot und Tim Milch.',['Anna holt Brot, Tim Milch.','Anna holt Brot, und Tim Milch.'],2,'Das Prädikat «holt» steht nur einmal.'],
@@ -200,7 +200,7 @@ task.push=_p0;
 ['*Anna kocht und singt.',1,'Gemeinsames Satzglied: Anna. Es gehört zu «kocht» und «singt».'],
 ['*Der *Hund bellt und beisst.',1,'Gemeinsames Satzglied: Der Hund.'],
 ['*Heute lesen wir und schreiben wir.',2,'Gemeinsames Satzglied: Heute (Zeitangabe für beide Teile).'],
-['Tim liebt und spielt *Fussball.',2,'Gemeinsames Satzglied: Fussball. Es ist Objekt für beide Verben.'],
+['*Tim liebt und spielt *Fussball.',2,'Gemeinsam sind das Subjekt «Tim» und das Objekt «Fussball». Beide gehören zu beiden Verben.'],
 ['*Wir gehen ins Kino und essen Popcorn.',1,'Gemeinsames Satzglied: Wir.']
 ].forEach(m=>{const raw=m[0].split(' '),targets=[];raw.forEach((w,i)=>{if(w[0]==='*')targets.push(i);});task.push({typ:'markieren',stufe:m[1],lv:1,cats:['sg1'],gl:'Gemeinsames Satzglied',tokens:raw.map(w=>w.replace(/^\*/,'')),targets,instr:'Tippe das gemeinsame Satzglied an.',why:m[2]});});
 GT.chapter({id:'zgs',teil:'satz',nr:8,title:'Zusammengezogener Satz',big:'Anna kocht und deckt den Tisch',desc:'Gemeinsames Satzglied erkennen und Sätze zusammenziehen',

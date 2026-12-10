@@ -143,7 +143,7 @@ task.forEach(t=>{if(t.typ==='bestimmen'&&t.answer==='Partikel')t.accept=['Adverb
 const AN=[
 [1,"Die|pron Katze|nomen schläft|verb auf|part dem|pron Sofa|nomen."],
 [1,"Ich|pron lese|verb ein|pron spannendes|adj Buch|nomen."],
-[1,"Der|pron Hund|nomen bellt|verb laut|part."],
+[1,"Der|pron Hund|nomen bellt|verb laut|adj."],
 [2,"Meine|pron kleine|adj Schwester|nomen trinkt|verb gern|part warmen|adj Tee|nomen."],
 [2,"Wir|pron spielen|verb heute|part draussen|part Fussball|nomen, weil|part die|pron Sonne|nomen scheint|verb."],
 [3,"Gestern|part sah|verb ich|pron einen|pron alten|adj Mann|nomen. Er|pron fütterte|verb die|pron hungrigen|adj Tauben|nomen."],

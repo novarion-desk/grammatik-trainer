@@ -140,7 +140,7 @@ B.forEach(b=>add({typ:'wissen',stufe:b[4],lv:1,cats:['sg3'],prompt:b[0],opts:b[1
   all.forEach(n=>{['Nom','Akk','Dat'].forEach(c=>{items.push([n,c]);});});
   shuf(items).forEach(([n,c])=>{
     const g=n.g;if(c==='Dat'&&!n.a)return;
-    const o=rn(OW),vi=o.v[0];
+    const o=rn(/^Kind/.test(n.w)?OW.filter(x=>x.s!=='Die Kinder'):OW),vi=o.v[0];
     const noun=(c==='Dat'&&g==='p')?n.dat:n.w;
     const e=PE[c][g],ans=form(o.st,e);
     let s;

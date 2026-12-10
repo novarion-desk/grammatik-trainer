@@ -52,7 +52,7 @@ function np(c,n,o){
   else if(det==='indef')out.push(T(IND[c][g],'ART',{c:c}));
   else if(det==='poss')out.push(T(possForm(o.poss||rn(['mein','dein','sein','ihr','unser','euer']),c,g),'POSS',{c:c}));
   else if(det==='dem')out.push(T('dies'+DE[c][g],'DEM',{c:c}));
-  if(o.adj){let a=rn(n.k==='P'||n.k==='A'?ADJP:ADJT);let e;if(det==='none')e=p?STRP[c]:'er';else e=(det==='indef'||det==='poss')?MIX[c][g]:WEAK[c][g];if(/e$/.test(a)&&e)e=e.slice(1);out.push(T(a+e,'ADJ',{c:c}));}
+  if(o.adj){let a=rn(n.k==='P'||n.k==='A'?ADJP:n.k==='L'?['klein','gross','alt','neu','schön']:n.k==='Z'?['lang','kurz','schön']:ADJT);let e;if(det==='none')e=p?STRP[c]:'er';else e=(det==='indef'||det==='poss')?MIX[c][g]:WEAK[c][g];if(/e$/.test(a)&&e)e=e.slice(1);out.push(T(a+e,'ADJ',{c:c}));}
   out.push(T(nounForm(n,c,p),'N',{c:c}));
   return out;
 }
@@ -124,7 +124,7 @@ function ppGroup(o){
   if(n.k==='Z'||(n.k==='L'&&det==='poss'))det='def';
   const g=np(c,n,{det:det,adj:chance(o.adj||.15)});
   const prep=T(d[0],'PRP');
-  if(o.contract!==false&&det==='def'&&g.length===2&&chance(.7)){const m=CONTR[d[0]+' '+g[0].w];if(m){return[Object.assign(T(m,'PRP'),{c:c,merged:1}),g[1]];}}
+  if(o.contract!==false&&det==='def'&&g.length===2&&(n.k==='Z'||chance(.7))){const m=CONTR[d[0]+' '+g[0].w];if(m){return[Object.assign(T(m,'PRP'),{c:c,merged:1}),g[1]];}}
   return[prep].concat(g);
 }
 /* Subjekt: Person/Tier/Name, Nominalgruppe */
@@ -147,7 +147,7 @@ function verbForms(v,pi,mode){
 }
 function fieldsMain(parts,fin,rk,o){
   // parts: {S,A,O[],P}; wählt das Vorfeld und ordnet das Mittelfeld
-  const cand=[];['S','S','S','A','P'].forEach(k=>{if(parts[k]&&parts[k].length)cand.push(k);});
+  const cand=[];(o&&o.vfS?['S']:['S','S','S','A','P']).forEach(k=>{if(parts[k]&&parts[k].length)cand.push(k);});
   let vf=rn(cand);if(!vf)vf='S';
   const mf=[];
   const push=(arr,tag)=>{if(arr)arr.forEach(t=>t.f=tag);};
@@ -156,7 +156,15 @@ function fieldsMain(parts,fin,rk,o){
   const VFtoks=parts[vf]||[];VFtoks.forEach(t=>t.f='Vorfeld');
   out.push(...VFtoks);
   fin.f='Linke Satzklammer';out.push(fin);
-  order.forEach(k=>{if(k===vf)return;if(k==='O'){(parts.O||[]).forEach(a=>a.forEach(t=>{t.f='Mittelfeld';out.push(t);}));}else if(parts[k]){parts[k].forEach(t=>{t.f='Mittelfeld';out.push(t);});}});
+  const isPr=a=>a.length===1&&a[0].t==='PERS';
+  const add=arr=>(arr||[]).forEach(t=>{t.f='Mittelfeld';out.push(t);});
+  const S=vf==='S'?null:parts.S,O=parts.O||[],sPr=S&&isPr(S);
+  if(sPr)add(S);
+  O.filter(isPr).forEach(add);
+  if(!sPr)add(S);
+  if(vf!=='A')add(parts.A);
+  O.filter(a=>!isPr(a)).forEach(add);
+  if(vf!=='P')add(parts.P);
   rk.forEach(t=>{t.f='Rechte Satzklammer';out.push(t);});
   return out;
 }
@@ -168,8 +176,8 @@ function genBasic(o){
   if(sepMode){v=rn(SEP);}else v=rn(VERBS);
   const sub=subject(sepMode?{s:'P'}:v,o);S=sub.toks;pi=sub.pi;
   // Subjekt als Personalpronomen
-  if(o.pron&&chance(o.pron)&&sub.pi!==undefined){const p=rn([0,1,2,3,4,5]);S=[T(persForm('Nom',p),'PERS',{c:'Nom'})];pi=p;}
-  mode=sepMode?'sep':chance(.38)?'perf':chance(.12)?'modal':'pres';
+  if(o.pron&&chance(o.pron)&&sub.pi!==undefined&&v.s!=='D'){const p=rn([0,1,2,3,4,5]);S=[T(persForm('Nom',p),'PERS',{c:'Nom'})];pi=p;}
+  mode=sepMode?'sep':(!o.noPerf&&chance(.38))?'perf':chance(.12)?'modal':'pres';
   let fin,rk=[];
   if(sepMode){
     if(mode==='sep'&&chance(.3)){fin=T(AUX[v.x][pi],'V');rk=[T(v.p,'V')];}
@@ -182,24 +190,27 @@ function genBasic(o){
   if(vv==='a'||vv==='ad'){const ak=rn(v.o);objs.push(o.pron&&vv==='a'&&v.pr&&chance(o.pron*.7)?pronounObj('Akk',rn([0,1,2,3,4,5])):objNP('Akk',ak,o));}
   if(objs.length)parts.O=objs;
   if(chance(.45))parts.A=[T(advFor(mode==='perf'?'perf':'pres'),'ADV')];
-  if(chance(.4)&&!(vv==='ad'))parts.P=ppGroup(o);
+  if(chance(.4)&&!(vv==='ad')){const pg=ppGroup(o);if(!/^(zu|zum|zur|aus|durch)$/.test(pg[0].w)||/^(gelaufen|gekommen|geschwommen|getragen|mitgekommen)$/.test(v.p))if(!(v.p==='gewartet'&&pg[0].w==='für')){
+    /* kein Nomen doppelt und kein «dort/hier» neben einer Richtungsangabe */
+    const nom=pg[pg.length-1].w,schon=[S].concat(objs).some(a=>a.some(t=>t.w===nom));
+    if(!schon){parts.P=pg;if(/^(zu|zum|zur|aus|durch)$/.test(pg[0].w)&&parts.A&&/^(dort|hier|draussen)$/.test(parts.A[0].w))delete parts.A;}}}
   const toks=fieldsMain(parts,fin,rk,o);
   toks.forEach(t=>t.cl='HS');
-  return{toks:toks,lv:mode==='modal'||sepMode||vv==='ad'?2:1};
+  return{toks:toks,vp:v.p,lv:mode==='modal'||sepMode||vv==='ad'?2:1};
 }
 /* Hauptsatz + Nebensatz */
-function nsClause(o,kind){
+function nsClause(o,kind,ohne){
   // gibt die Wörter eines Nebensatzes (Verb am Ende) zurück
-  const v=rn(VERBS.filter(x=>x.v==='i'||x.v==='a'));const sub=subject(v,o);let S=sub.toks,pi=sub.pi;
-  if(o.pron&&chance(o.pron)){const p=rn([0,1,2,3,4,5]);S=[T(persForm('Nom',p),'PERS',{c:'Nom'})];pi=p;}
-  const perf=kind==='als'||chance(.4);const out=[];
+  const v=rn(VERBS.filter(x=>(x.v==='i'||x.v==='a')&&x.p!==ohne));const sub=subject(v,o);let S=sub.toks,pi=sub.pi;
+  if(o.pron&&v.s!=='D'&&chance(o.pron)){const p=rn([0,1,2,3,4,5]);S=[T(persForm('Nom',p),'PERS',{c:'Nom'})];pi=p;}
+  const perf=(kind==='weil'||kind==='dass'||kind==='obwohl')&&chance(.4);const out=[];
   out.push(...S);
   if(chance(.3))out.push(T(advFor(perf?'perf':'pres'),'ADV'));
   if(v.v==='a'){out.push(...objNP('Akk',rn(v.o),o));}
   if(perf){out.push(T(v.p,'V'));out.push(T(AUX[v.x][pi],'V'));}else out.push(T(v.c[pi],'V'));
-  return out;
+  out.vp=v.p;return out;
 }
-const SUBKJ=['weil','dass','wenn','obwohl','bevor','als'];
+const SUBKJ=['weil','dass','wenn','obwohl','bevor'];
 const SAYV=[['sagt','sagen'],['glaubt','glauben'],['weiss','wissen'],['meint','meinen']];
 function genKonj(o){
   const kind=rn(['sub','sub','sub','koord','koord']);
@@ -208,14 +219,14 @@ function genKonj(o){
     if(kj==='dass'){const sv=rn(SAYV),sub=subject({s:'P'},o);const pl=sub.pi===5;hs=[...sub.toks,T(pl?sv[1]:sv[0],'V')];hs[0].f='Vorfeld';sub.toks.forEach(t=>t.f='Vorfeld');hs[hs.length-1].f='Linke Satzklammer';ns=nsClause(o,kj);
       if(sv[0]==='weiss'&&pl)hs[hs.length-1].w='wissen';
       if(sv[0]==='weiss'&&!pl)hs[hs.length-1].w='weiss';}
-    else{hs=genBasic(Object.assign({},o,{sep:false})).toks.map(t=>({w:t.w,t:t.t,c:t.c,f:t.f}));ns=nsClause(o,kj);}
+    else{const g=genBasic(Object.assign({},o,{sep:false,noPerf:kj==='bevor'||kj==='wenn'}));hs=g.toks.map(t=>({w:t.w,t:t.t,c:t.c,f:t.f}));ns=nsClause(o,kj,g.vp);}
     hs.forEach(t=>{t.cl='HS';t.f=t.f||'';});
     const nsT=[T(kj,'KJ',{k:'S'}),...ns];nsT.forEach(t=>{t.cl='NS';t.f='Nachfeld';});
     if(kj==='dass'||chance(.8)){// Nebensatz nachgestellt
       hs[hs.length-1].p=',';return{toks:hs.concat(nsT),lv:1};}
     // Nebensatz zuerst (nur bei weil/wenn/obwohl/als/bevor)
     const lead=nsT.map(t=>Object.assign({},t,{f:'Vorfeld'}));lead[lead.length-1].p=',';
-    const hs2=genBasic(Object.assign({},o,{sep:false})).toks;hs2.forEach(t=>{t.cl='HS';});
+    let g2,n=0;do{g2=genBasic(Object.assign({},o,{sep:false,vfS:true,noPerf:kj==='bevor'||kj==='wenn'}));}while(g2.vp===ns.vp&&++n<20);const hs2=g2.toks;hs2.forEach(t=>{t.cl='HS';});
     // im Hauptsatz folgt das Verb direkt nach dem Nebensatz: Vorfeld des Hauptsatzes bleibt leer
     const fixed=reorderAfterNS(hs2);
     return{toks:lead.concat(fixed),lv:2};
@@ -238,7 +249,7 @@ function reorderAfterNS(hs){
 }
 /* Personalpronomen (Subjekt + Objekt) */
 function genPers(o){
-  const v=rn(VERBS.filter(x=>x.pr||x.v==='d'||x.v==='i'||x.v==='ad'));
+  const v=rn(VERBS.filter(x=>x.s!=='D'&&(x.pr||x.v==='d'||x.v==='i'||x.v==='ad')));
   const sp=rn([0,1,2,3,4,5]);
   const S=[T(persForm('Nom',sp),'PERS',{c:'Nom'})];
   const mode=chance(.3)?'perf':'pres';const f=verbForms(v,sp,mode);
@@ -285,25 +296,25 @@ function parse(s,lv){
   return{toks:toks,lv:lv||1};
 }
 const DEMS=[
- 'Dieser|DEM Hund|N bellt|V laut|ADV.','Diese|DEM Jacke|N gefällt|V mir|PERS.','Dieses|DEM Buch|N gehört|V mir|PERS.','Jene|DEM Schülerin|N dort|ADV hat|V gewonnen|V.',
+ 'Dieser|DEM Hund|N bellt|V laut|ADJ.','Diese|DEM Jacke|N gefällt|V mir|PERS.','Dieses|DEM Buch|N gehört|V mir|PERS.','Jene|DEM Schülerin|N dort|ADV hat|V gewonnen|V.',
  'Ich|PERS nehme|V diesen|DEM Apfel|N, nicht|ADV jenen|DEM.','Das|DEM ist|V mein|POSS Bruder|N.','Dieser|DEM gehört|V mir|PERS.','Diese|DEM sind|V neu|ADJ.',
  'Derjenige|DEM, der|REL@NS zuerst|ADV fertig|ADJ@NS ist|V@NS, darf|V gehen|V.','Dieselbe|DEM Jacke|N trägt|V Anna|N.','Solche|DEM Aufgaben|N mag|V ich|PERS.','Diese|DEM Tasche|N hier|ADV gehört|V ihr|PERS.',
  'Wir|PERS lesen|V diese|DEM Geschichte|N.','Das|DEM hat|V mir|PERS gefallen|V.','Mit|PRP diesem|DEM Stift|N schreibe|V ich|PERS.','Dieses|DEM Fahrrad|N ist|V neu|ADJ.'
 ];
 const INDS=[
- 'Man|IND kann|V hier|ADV gut|ADV essen|V.','Niemand|IND hat|V angerufen|V.','Jemand|IND klopft|V an|VZ die|ART Tür|N.','Alle|IND lachen|V.','Jeder|IND kennt|V diesen|DEM Hund|N.','Etwas|IND liegt|V auf|PRP dem|ART Tisch|N.',
- 'Nichts|IND ist|V passiert|V.','Man|IND darf|V hier|ADV nicht|ADV rauchen|V.','Alle|IND haben|V gewonnen|V.','Einige|IND Kinder|N spielen|V draussen|ADV.','Manche|IND Schüler|N brauchen|V mehr|ADV Zeit|N.',
+ 'Man|IND kann|V hier|ADV gut|ADJ essen|V.','Niemand|IND hat|V angerufen|V.','Jemand|IND klopft|V an|VZ die|ART Tür|N.','Alle|IND lachen|V.','Jeder|IND kennt|V diesen|DEM Hund|N.','Etwas|IND liegt|V auf|PRP dem|ART Tisch|N.',
+ 'Nichts|IND ist|V passiert|V.','Man|IND darf|V hier|ADV nicht|ADV rauchen|V.','Alle|IND haben|V gewonnen|V.','Einige|IND Kinder|N spielen|V draussen|ADV.','Manche|IND Schüler|N brauchen|V Zeit|N.',
  'Jemand|IND hat|V mein|POSS Heft|N genommen|V.','Niemand|IND kennt|V die|ART Antwort|N.','Man|IND muss|V pünktlich|ADJ sein|V.','Jeder|IND hat|V seine|POSS Aufgabe|N.','Alles|IND ist|V in|PRP Ordnung|N.'
 ];
 const FRGS=[
  'Wer|FRG hat|V angerufen|V?','Was|FRG suchst|V du|PERS?','Welches|FRG Buch|N liest|V du|PERS?','Wem|FRG gehört|V diese|DEM Jacke|N?','Wen|FRG besuchst|V du|PERS?','Wessen|FRG Tasche|N ist|V das|DEM?',
  'Welche|FRG Aufgabe|N ist|V schwer|ADJ?','Was|FRG macht|V ihr|PERS heute|ADV?','Wer|FRG kommt|V mit|VZ?','Wen|FRG hast|V du|PERS gesehen|V?','Wem|FRG hilfst|V du|PERS?','Welcher|FRG Schüler|N fehlt|V?',
- 'Was|FRG für|PRP ein|ART Tier|N ist|V das|DEM?','Wer|FRG will|V Kuchen|N?','Was|FRG isst|V die|ART Katze|N?'
+ 'Wer|FRG will|V Kuchen|N?','Was|FRG isst|V die|ART Katze|N?'
 ];
 const RELS=[
  'Der|ART Mann|N, der|REL@REL dort|ADV@REL steht|V@REL, ist|V mein|POSS Onkel|N.','Das|ART Buch|N, das|REL@REL ich|PERS@REL lese|V@REL, ist|V spannend|ADJ.','Die|ART Frau|N, die|REL@REL hier|ADV@REL wohnt|V@REL, ist|V nett|ADJ.',
  'Der|ART Hund|N, der|REL@REL bellt|V@REL, gehört|V mir|PERS.','Die|ART Kinder|N, die|REL@REL spielen|V@REL, sind|V laut|ADJ.','Das|ART Mädchen|N, dem|REL@REL ich|PERS@REL helfe|V@REL, heisst|V Mia|N.',
- 'Der|ART Freund|N, den|REL@REL ich|PERS@REL besuche|V@REL, wohnt|V weit|ADV weg|VZ.','Die|ART Jacke|N, die|REL@REL ich|PERS@REL gekauft|V@REL habe|V@REL, ist|V neu|ADJ.','Das|ART Haus|N, in|PRP@REL dem|REL@REL wir|PERS@REL wohnen|V@REL, ist|V alt|ADJ.',
+ 'Der|ART Freund|N, den|REL@REL ich|PERS@REL besuche|V@REL, wohnt|V in|PRP Bern|N.','Die|ART Jacke|N, die|REL@REL ich|PERS@REL gekauft|V@REL habe|V@REL, ist|V neu|ADJ.','Das|ART Haus|N, in|PRP@REL dem|REL@REL wir|PERS@REL wohnen|V@REL, ist|V alt|ADJ.',
  'Die|ART Lehrerin|N, mit|PRP@REL der|REL@REL wir|PERS@REL sprechen|V@REL, ist|V freundlich|ADJ.','Der|ART Junge|N, dessen|REL@REL Hund|N@REL bellt|V@REL, ist|V mein|POSS Nachbar|N.','Die|ART Schüler|N, die|REL@REL fehlen|V@REL, sind|V krank|ADJ.',
  'Alles|IND, was|REL@REL du|PERS@REL sagst|V@REL, ist|V richtig|ADJ.','Ich|PERS kenne|V den|ART Mann|N, der|REL@REL dort|ADV@REL sitzt|V@REL.','Sie|PERS liest|V das|ART Buch|N, das|REL@REL ihr|POSS@REL Bruder|N@REL geschrieben|V@REL hat|V@REL.'
 ];

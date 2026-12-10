@@ -224,12 +224,12 @@ task.push=_p0;
 
 /* ---- Antipp-Aufgaben (24.11.2026) ---- */
 [
-['Der kleine Hund bellt *laut.',1,'Verschiebbar: laut. Laut bellt der kleine Hund.'],
-['Anna liest *am *Abend ein Buch.',1,'Verschiebbar: am Abend. Am Abend liest Anna ein Buch.'],
-['Wir spielen *im *Park Fussball.',1,'Verschiebbar: im Park. Im Park spielen wir Fussball.'],
-['Er schenkt *seiner *Mutter Blumen.',2,'Verschiebbar: seiner Mutter. Seiner Mutter schenkt er Blumen.'],
-['Der Bus fährt *um *7 *Uhr ab.',2,'Verschiebbar: um 7 Uhr. Um 7 Uhr fährt der Bus ab.']
-].forEach(m=>{const raw=m[0].split(' '),targets=[];raw.forEach((w,i)=>{if(w[0]==='*')targets.push(i);});task.push({typ:'markieren',stufe:m[1],lv:1,cats:['sg2'],gl:'Satzglied zum Verschieben',tokens:raw.map(w=>w.replace(/^\*/,'')),targets,instr:'Tippe das Satzglied an, das du an den Anfang verschieben kannst.',why:m[2]});});
+['Der kleine Hund bellt *laut.',1,'wie er bellt','Verschiebbar: laut. Laut bellt der kleine Hund.'],
+['Anna liest *am *Abend ein Buch.',1,'wann Anna liest','Verschiebbar: am Abend. Am Abend liest Anna ein Buch.'],
+['Wir spielen *im *Park Fussball.',1,'wo wir spielen','Verschiebbar: im Park. Im Park spielen wir Fussball.'],
+['Er schenkt *seiner *Mutter Blumen.',2,'wem er Blumen schenkt','Verschiebbar: seiner Mutter. Seiner Mutter schenkt er Blumen.'],
+['Der Bus fährt *um *7 *Uhr ab.',2,'wann der Bus abfährt','Verschiebbar: um 7 Uhr. Um 7 Uhr fährt der Bus ab.']
+].forEach(m=>{const raw=m[0].split(' '),targets=[];raw.forEach((w,i)=>{if(w[0]==='*')targets.push(i);});task.push({typ:'markieren',stufe:m[1],lv:1,cats:['sg2'],gl:'Satzglied zum Verschieben',tokens:raw.map(w=>w.replace(/^\*/,'')),targets,instr:'Tippe das Satzglied an, das sagt, '+m[2]+'. Du kannst es an den Anfang verschieben.',why:m[3]});});
 GT.chapter({id:'verschiebe',teil:'satz',nr:2,title:'Die Verschiebeprobe',big:'Der Hund | bellt | laut',desc:'Satzglieder durch Umstellen finden und abtrennen',
  ex:'«Der Hund | bellt | laut.»',
  goals:['Ich stelle einen Satz auf mehrere Arten um und lasse die Personalform an zweiter Stelle.','Ich erkenne, was beim Umstellen zusammenbleibt: ein Satzglied.','Ich setze zwischen die Satzglieder einen Strich und zähle sie.','Ich weiss, dass ein Verb aus mehreren Teilen (hat … gelacht) nur ein Satzglied ist.','Ich schreibe den Fachbegriff «Verschiebeprobe» richtig.'],
