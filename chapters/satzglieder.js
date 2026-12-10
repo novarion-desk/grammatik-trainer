@@ -588,11 +588,45 @@ const merk=()=>'<h3>🎨 Die Satzglieder auf einen Blick</h3>'+T(['Satzglied','F
  '<h3>🧭 Häufige Präpositionen</h3><p>an, auf, aus, bei, durch, für, gegen, in, mit, nach, ohne, seit, über, um, unter, von, vor, wegen, zu, zwischen. (am = an dem, im = in dem, zum = zu dem)</p>'+
  '<h3>⚠️ Stolpersteine</h3><ul><li>Das Subjekt steht <b>nicht immer</b> am Satzanfang.</li><li>Ein Objekt steht <b>nie im Nominativ</b>.</li><li>Das Attribut ist <b>kein</b> Satzglied: «Der freche Hund bellt.» hat 2 Satzglieder.</li><li>Mit Präposition (am Freitag, mit dem Bus) ist es ein <b>Präpositionalgefüge</b>, auch wenn der Fall Dativ ist.</li><li>Zweiteiliges Prädikat: «hat … gelacht» ist <b>ein</b> Satzglied.</li><li>«Wessen?» fragt auch nach einem Attribut (das Haus <b>des Nachbarn</b>).</li></ul>'+
  '<h3>🔤 Fachbegriffe</h3><p>Verschiebeprobe · Satzglied · Subjekt · Prädikat · Akkusativobjekt (AO) · Dativobjekt (DO) · Genitivobjekt · Präpositionalgefüge · Adverbiale · Attribut · Nominativ · Akkusativ · Dativ · Genitiv</p>';
+/* ---- Trennen und bestimmen: zuerst Grenzen setzen, dann jedes Satzglied benennen ---- */
+[
+[1, "[Der Hund|nom] [bellt|verb] [laut.|adv]"],
+[1, "[Anna|nom] [liest|verb] [ein Buch.|akk]"],
+[1, "[Der Bus|nom] [fährt|verb] [um 7 Uhr|art] [ab.|verb]"],
+[1, "[Wir|nom] [spielen|verb] [im Garten.|art]"],
+[1, "[Heute|adv] [kocht|verb] [mein Vater|nom] [eine Suppe.|akk]"],
+[1, "[Das Mädchen|nom] [hilft|verb] [seiner Mutter.|dat]"],
+[2, "[Am Abend|art] [liest|verb] [Tim|nom] [einen Krimi.|akk]"],
+[2, "[Die Lehrerin|nom] [erklärt|verb] [der Klasse|dat] [die Aufgabe.|akk]"],
+[2, "[Gestern|adv] [haben|verb] [wir|nom] [im Wald|art] [einen Fuchs|akk] [gesehen.|verb]"],
+[2, "[Mein Bruder|nom] [schenkt|verb] [seiner Freundin|dat] [Blumen.|akk]"],
+[2, "[Nach der Pause|art] [schreibt|verb] [die Klasse|nom] [einen Test.|akk]"],
+[2, "[Der kleine Junge|nom] [sucht|verb] [seit einer Stunde|art] [seinen Schlüssel.|akk]"],
+[2, "[Dem Nachbarn|dat] [gehört|verb] [die graue Katze.|nom]"],
+[3, "[Morgen|adv] [werden|verb] [die Kinder|nom] [mit dem Velo|art] [zur Schule|art] [fahren.|verb]"],
+[3, "[Der Trainer|nom] [hat|verb] [den Spielern|dat] [nach dem Match|art] [herzlich|adv] [gratuliert.|verb]"],
+[3, "[Wegen des Sturms|art] [fällt|verb] [der Ausflug|nom] [leider|adv] [aus.|verb]"],
+[3, "[Jeden Morgen|adv] [trinkt|verb] [meine Oma|nom] [in der Küche|art] [einen Tee.|akk]"],
+[3, "[Das alte Haus am See|nom] [gehört|verb] [unseren Nachbarn.|dat]"],
+[3, "[Im Park|art] [gedenkt|verb] [die Gemeinde|nom] [der Opfer.|gen]"],
+[3, "[Die Familie|nom] [bedarf|verb] [dringend|adv] [unserer Hilfe.|gen]"],
+[3, "[Meine Tante|nom] [ist|verb] [Ärztin.|pn]"],
+[3, "[Nach der Lehre|art] [wird|verb] [mein Cousin|nom] [Pilot.|pn]"]
+].forEach(s=>{
+  const tokens=[],roles=[],bounds=[],gr=[];
+  s[1].match(/\[[^\]]+\]/g).forEach(g=>{const p=g.slice(1,-1).split('|'),w=p[0].split(' ');
+    if(tokens.length)bounds.push(tokens.length-1);
+    w.forEach(x=>{tokens.push(x);roles.push(p[1]);});gr.push([p[0].replace(/\.$/,''),p[1]]);});
+  const nm={verb:'Prädikat',nom:'Subjekt',akk:'Akkusativobjekt',dat:'Dativobjekt',gen:'Genitivobjekt',art:'Präpositionalgefüge',adv:'Adverbiale',pn:'Gleichsetzungsnominativ'};
+  const lv=roles.includes('pn')?3:(s[0]===3||roles.includes('gen'))?2:1;
+  task.push({typ:'trennbest',stufe:s[0],lv,cats:['sg2'],tokens,bounds,roles,names:nm,why:gr.map(g=>'«'+g[0]+'» = '+nm[g[1]]).join(' · ')});
+});
 GT.chapter({id:'satzglieder',teil:'satz',nr:3,title:'Die Satzglieder benennen',big:'[Der Hund] [bellt] [laut]',desc:'Prädikat, Subjekt, Objekte, Präpositionalgefüge, Adverbiale, Attribut',
  ex:'«[Der Hund] [bellt] [laut].»',
  goals:['Ich finde zuerst das Prädikat (alle Verbteile) und dann das Subjekt.','Ich bestimme Akkusativ-, Dativ- und Genitivobjekt mit den Fragen Wen oder was? / Wem? / Wessen? und mit der Ersatzprobe.','Ich erkenne ein Präpositionalgefüge an der Präposition und nehme alle zugehörigen Wörter dazu.','Ich erkenne Adverbiale und frage nach Zeit, Ort, Art und Weise und Grund.','Ich weiss, dass ein Attribut zu einem Nomen gehört und kein eigenes Satzglied ist.','Ich bestimme alle Satzglieder eines Satzes in der richtigen Reihenfolge.'],
  cats:C,catTitle:'Welche Themen?',catWord:'Thema',
- types:{fach:{icon:'⌨️',label:'Fachbegriffe schreiben',short:'Den Fachbegriff selber schreiben',instr:'Schreibe den Fachbegriff. Ein kleiner Tippfehler ist nicht schlimm.',hint:'Schau im Überblick der Fachbegriffe nach.',ref:'fachbegriffe'},
+ types:{trennbest:{icon:'✂️',label:'Trennen und bestimmen',short:'Satzglieder abtrennen und benennen',instr:'1. Tippe zwischen die Wörter und trenne die Satzglieder. 2. Wähle einen Namen und tippe jedes Satzglied an.',hint:'Verschiebeprobe: Was beim Umstellen zusammenbleibt, ist ein Satzglied. Finde zuerst das Prädikat.',ref:'vorgehen'},
+  fach:{icon:'⌨️',label:'Fachbegriffe schreiben',short:'Den Fachbegriff selber schreiben',instr:'Schreibe den Fachbegriff. Ein kleiner Tippfehler ist nicht schlimm.',hint:'Schau im Überblick der Fachbegriffe nach.',ref:'fachbegriffe'},
   glied:{label:'Satzglied bestimmen',short:'Subjekt, Prädikat, Objekte, Präpositionalgefüge, Adverbiale',instr:'Welches Satzglied ist markiert?',hint:'Stelle die passende Frage: Wer? Was tut? Wen? Wem? Wo? Wann?',ref:'subjekt'},
   frage:{label:'Fragen zu den Satzgliedern',short:'Welche Frage passt?',instr:'Wähle die richtige Frage.',hint:'Schau in der Theorie nach.',ref:'ao'},
   markieren:{icon:'👆',label:'Satzglied antippen',short:'Wörter im Satz antippen',instr:'Tippe die gesuchten Wörter an.',hint:'Stelle die passende Frage: Wer? Was geschieht? Wen? Wem? Wann? Was für ein …? Beginnt es mit einer Präposition?',ref:'subjekt'}},

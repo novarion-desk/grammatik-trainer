@@ -348,7 +348,7 @@ ol.ex{padding-left:1.4rem}ol.ex li{margin:0 0 1rem;padding-left:.3rem;font-size:
 .chip.tok.right::after{content:' ✓'}.chip.tok.wrong::after{content:' ✗'}
 .f-nomen{--c:#2563eb;--b:#dbeafe;--t:#1e3a8a}.f-verb{--c:#dc2626;--b:#fee2e2;--t:#7f1d1d}.f-adj{--c:#16a34a;--b:#dcfce7;--t:#14532d}.f-pron{--c:#d97706;--b:#fef3c7;--t:#78350f}.f-part{--c:#7c3aed;--b:#ede9fe;--t:#4c1d95}.f-praep{--c:#2563eb;--b:#dbeafe;--t:#1e3a8a}.f-kein{--c:#94a3b8;--b:#f1f5f9;--t:#475569}.f-konj{--c:#db2777;--b:#fce7f3;--t:#831843}.f-adv{--c:#16a34a;--b:#dcfce7;--t:#14532d}.f-interj{--c:#d97706;--b:#fef3c7;--t:#78350f}.f-padv{--c:#16a34a;--b:#dcfce7;--t:#14532d}.f-art{--c:#0891b2;--b:#cffafe;--t:#164e63}
 .f-sg1{--c:#2563eb;--b:#dbeafe;--t:#1e3a8a}.f-sg2{--c:#dc2626;--b:#fee2e2;--t:#7f1d1d}.f-sg3{--c:#16a34a;--b:#dcfce7;--t:#14532d}.f-sg4{--c:#d97706;--b:#fef3c7;--t:#78350f}.f-sg5{--c:#7c3aed;--b:#ede9fe;--t:#4c1d95}.f-sg6{--c:#0891b2;--b:#cffafe;--t:#164e63}.f-sg0{--c:#64748b;--b:#f1f5f9;--t:#334155}
-.f-sj{--c:#2563eb;--b:#dbeafe;--t:#1e3a8a}.f-pr{--c:#dc2626;--b:#fee2e2;--t:#7f1d1d}.f-ak{--c:#16a34a;--b:#dcfce7;--t:#14532d}.f-da{--c:#7c3aed;--b:#ede9fe;--t:#4c1d95}.f-ge{--c:#d97706;--b:#fef3c7;--t:#78350f}.f-pg{--c:#db2777;--b:#fce7f3;--t:#831843}.f-ad{--c:#0d9488;--b:#ccfbf1;--t:#134e4a}
+.f-sj{--c:#2563eb;--b:#dbeafe;--t:#1e3a8a}.f-pr{--c:#dc2626;--b:#fee2e2;--t:#7f1d1d}.f-ak{--c:#16a34a;--b:#dcfce7;--t:#14532d}.f-da{--c:#7c3aed;--b:#ede9fe;--t:#4c1d95}.f-ge{--c:#d97706;--b:#fef3c7;--t:#78350f}.f-pg{--c:#0891b2;--b:#cffafe;--t:#164e63}.f-ad{--c:#db2777;--b:#fce7f3;--t:#831843}
 .f-nk{--c:#2563eb;--b:#dbeafe;--t:#1e3a8a}.f-nr{--c:#d97706;--b:#fef3c7;--t:#78350f}.f-nf{--c:#7c3aed;--b:#ede9fe;--t:#4c1d95}.f-nu{--c:#0d9488;--b:#ccfbf1;--t:#134e4a}
 .f-pn{--c:#0d9488;--b:#ccfbf1;--t:#134e4a}.f-adv{--c:#db2777;--b:#fce7f3;--t:#831843}.f-att{--c:#64748b;--b:#f1f5f9;--t:#334155}
 @media print{.po{display:block!important}.noprint,#merk button,#merk .try{display:none!important}#merk .sol[hidden]{display:block!important}#merk .uw .u{background:var(--b);box-shadow:inset 0 -3px 0 var(--c)}#merk .card{box-shadow:none}}
@@ -560,6 +560,37 @@ function altFor(t){
   }
   t._alt=alt;return alt;
 }
+/* «Trennen und bestimmen»: Stifte je Niveau und Einfärben eines Worts */
+const tbPens=()=>['verb','nom','akk','dat','gen','art','adv','pn'].filter(k=>(k!=='gen'||lv()>=2)&&(k!=='pn'||lv()>=3));
+function tbColor(el,k){['verb','nom','akk','dat','gen','art','adv','pn'].forEach(x=>el.classList.remove('f-'+x));if(k)el.classList.add('f-'+k);el.style.background=k?'var(--b)':'';el.style.borderColor=k?'var(--c)':'';el.style.color=k?'var(--t)':'';}
+/* Satzglieder: «Nur trennen / Nur benennen / Beides» und Auswahl «Was benennen?» */
+const TBN={verb:'Prädikat',nom:'Subjekt',akk:'Akkusativobjekt',dat:'Dativobjekt',gen:'Genitivobjekt',art:'Präpositionalgefüge',adv:'Adverbiale',pn:'Gleichsetzungsnominativ'};
+const TBM=[['trennen','Nur trennen','Trennstriche setzen'],['benennen','Nur benennen','Schon getrennt, bestimmen'],['beides','Beides','Trennen und benennen']];
+function tbCfg(){if(!S.tb)S.tb={m:'beides',ask:new Set(['verb','nom'])};return S.tb;}
+const tbAsk=()=>tbPens().filter(k=>tbCfg().ask.has(k));
+function tbPool(){const c=tbCfg(),ask=tbAsk();return visibleTasks().filter(t=>t.typ==='trennbest'&&(c.m==='trennen'||t.roles.some(r=>ask.indexOf(r)>=0)));}
+function tbCard(){
+  if(S.ch!=='satzglieder'||!visibleTasks().some(t=>t.typ==='trennbest'))return '';
+  const c=tbCfg(),n=tbPool().length,none=c.m!=='trennen'&&!tbAsk().length;
+  return '<div class="card" style="margin-bottom:1rem"><h3 style="margin-top:0">✂️ Satzglieder trennen und benennen</h3>'+
+    '<div class="chk cards">'+TBM.map(m=>'<button class="preset '+(c.m===m[0]?'on':'')+'" data-a="tbmode" data-v="'+m[0]+'" aria-pressed="'+(c.m===m[0])+'"><b>'+m[1]+'</b><span>'+m[2]+'</span></button>').join('')+'</div>'+
+    (c.m==='trennen'?'':'<h3>Was benennen?</h3><div class="brush">'+tbPens().map(k=>{const on=c.ask.has(k);return '<button class="f-'+k+'" data-a="tbask" data-v="'+k+'" aria-pressed="'+on+'" style="'+(on?'':'background:#fff;color:var(--text);opacity:.65')+'">'+(on?'✓ ':'')+TBN[k]+'</button>';}).join('')+'</div>')+
+    (none?'<div class="avail none">Wähle mindestens ein Satzglied.</div>':'')+
+    '<div class="actions" style="justify-content:flex-start"><button class="btn primary" data-a="tbstart" '+(none||!n?'disabled':'')+'>Starten ('+Math.min(8,n)+' Sätze) →</button></div></div>';
+}
+function tbStart(){
+  const c=tbCfg(),ask=tbAsk();
+  const list=shuffle(tbPool()).slice(0,8).sort((a,b)=>a.stufe-b.stufe).map(t=>Object.assign({},t,{sgm:c.m,ask:c.m==='trennen'?[]:ask.slice()}));
+  if(list.length)startRound(list,'Runde');
+}
+const tbWant=(t,i)=>(!t.ask||t.ask.indexOf(t.roles[i])>=0)?t.roles[i]:undefined;
+function tbInstr(t){
+  const m=t.sgm||'beides',all=!t.ask||t.ask.length>=tbPens().length;
+  const nm=all?'jedes Satzglied':(t.ask||[]).map(k=>TBN[k]).join(', ')+'. Die anderen Teile bleiben weiss';
+  if(m==='trennen')return 'Tippe zwischen die Wörter und trenne die Satzglieder.';
+  const p='Wähle einen Namen und tippe an: '+nm+'.';
+  return m==='benennen'?'Die Satzglieder sind schon getrennt. '+p:'1. Tippe zwischen die Wörter und trenne die Satzglieder. 2. '+p;
+}
 const isClick=t=>!!(t.cuts||t.tokens||t.typ==='anmalen'||t.typ==='anmalenlang');
 const canW=t=>!!(t.input||t.w||t.w2);
 const canC=t=>isClick(t)||!!t.opts||!!altFor(t);
@@ -699,7 +730,7 @@ function screenConfig(){
    '<h3>Fragen pro Runde</h3><div class="chk">'+[['5','5'],['10','10'],['15','15'],['20','20'],['custom','Eigene Anzahl']].map(o=>'<label class="'+(c.count===o[0]?'sel':'')+'"><input type="radio" name="count" data-cfg="count" value="'+o[0]+'" '+(c.count===o[0]?'checked':'')+'> '+o[1]+'</label>').join('')+
    (c.count==='custom'?'<input type="number" inputmode="numeric" min="1" max="100" data-cfg="custom" value="'+c.custom+'" aria-label="Eigene Anzahl" style="width:90px;min-height:46px;border:1.5px solid var(--line2);border-radius:.75rem;padding:.3rem .6rem;text-align:center">':'')+'</div></div>';
   if(S.sheet)return sheetConfig(pre,sum,det,info,pool);
-  return '<h2 class="page">'+C().title+': Üben</h2><p class="sub">Was möchtest du üben? Niveau '+S.niv+' ist eingestellt.</p>'+
+  return '<h2 class="page">'+C().title+': Üben</h2><p class="sub">Was möchtest du üben? Niveau '+S.niv+' ist eingestellt.</p>'+tbCard()+
    '<div class="card"><div class="sumline"><span>'+sum+'</span></div>'+det+
    '<div id="avail">'+info+'</div>'+
    '<div class="actions"><button class="btn" data-a="theorie" data-t="'+S.teil+'" data-v="'+S.ch+'">Erst Theorie lesen</button><button class="btn primary" id="startBtn" data-a="start" '+(pool.length===0?'disabled':'')+'>Übung starten →</button><button class="btn sbtn" data-a="ssheet" data-v="preview" title="Vorschau des Blatts mit Lösungen am Schluss" '+(pool.length===0?'disabled':'')+'>🔍 Vorschau</button><button class="btn sbtn" data-a="ssheet" data-v="print" title="Aufgaben als Blatt drucken oder als PDF speichern, Lösungen am Schluss" '+(pool.length===0?'disabled':'')+'>🖨️ Drucken / PDF</button><button class="btn sbtn" data-a="ssheet" data-v="docx" title="Aufgaben als Word-Datei, Lösungen am Schluss" '+(pool.length===0?'disabled':'')+'>📝 Word</button></div></div>';
@@ -728,6 +759,11 @@ function screenRound(){
     const BK=t.brushKeys||CK(),BN=t.brushNames||CN();if(BK.indexOf(R.brush)<0)R.brush=BK[0];
     body='<div class="instr">'+T.instr+'</div><div class="brush">'+BK.map(k=>'<button class="f-'+k+' '+(R.brush===k?'on':'')+'" data-a="brush" data-k="'+k+'">'+BN[k]+'</button>').join('')+'</div>'+
      '<div class="flow">'+t.parts.map((p,i)=>p.f||t.allChips?'<button class="chip" data-a="paint" data-i="'+i+'">'+p.t+'</button>':'<span class="plain">'+p.t+'</span>').join('')+'</div>';
+  }else if(t.typ==='trennbest'){
+    const m=t.sgm||'beides',BK=t.ask&&t.ask.length?t.ask:tbPens();if(BK.indexOf(R.brush)<0)R.brush=BK[0];
+    if(m==='benennen'&&!R.answered)R.sel=new Set(t.bounds);
+    body='<div class="instr">'+tbInstr(t)+'</div><div class="flow cutflow">'+t.tokens.map((x,i)=>'<button class="chip tok" data-a="tbword" data-i="'+i+'">'+x+'</button>'+(i<t.tokens.length-1?'<button class="gap'+(m==='benennen'?' sel':'')+'" '+(m==='benennen'?'disabled':'data-a="cut"')+' data-i="'+i+'" aria-label="Trennstrich nach «'+x+'»"><i></i></button>':'')).join('')+'</div>'+
+      (m==='trennen'?'':'<div class="brush">'+BK.map(k=>'<button class="f-'+k+' '+(R.brush===k?'on':'')+'" data-a="brush" data-k="'+k+'">'+t.names[k]+'</button>').join('')+'</div>');
   }else if(t.cuts){
     body='<div class="instr">'+(t.instr||T.instr)+'</div>'+(t.prompt?'<div class="sbox">'+t.prompt+'</div>':'')+'<div class="flow cutflow'+(t.typ==='ktap'?' kf':'')+'">'+t.tokens.map((x,i)=>'<span class="plain cw">'+x+'</span>'+(i<t.tokens.length-1?'<button class="gap" data-a="cut" data-i="'+i+'" aria-label="Trennstrich nach «'+x+'»"><i></i></button>':'')).join('')+'</div>';
   }else if(t.tokens){
@@ -768,6 +804,16 @@ function checkRound(){
     if(t.allChips){const bad=idx.filter(i=>!t.parts[i].f&&R.paint[i]&&R.paint[i]!=='kein').slice(0,3);
       if(bad.length)xnote=' <span class="typo">Zu viel angemalt: '+bad.map(i=>'«'+esc(t.parts[i].t.replace(/[.,!?;:]+$/,''))+'»').join(', ')+' '+(bad.length>1?'sind':'ist')+' kein Partikel. Probe: Partikel bleiben immer gleich. Lässt sich das Wort verändern, ist es etwas anderes (steigern: schlecht → schlechter = Adjektiv; beugen: Verb; Artikel davor: Nomen).</span>';}
     document.querySelectorAll('.chip,.brush button').forEach(b=>b.disabled=true);
+  }else if(t.typ==='trennbest'){
+    const m=t.sgm||'beides',all=!t.ask||t.ask.length>=tbPens().length;
+    if(m!=='trennen'&&(all?t.tokens.some((_,i)=>!R.paint[i]):!Object.keys(R.paint).length)){document.getElementById('fb').innerHTML='<div class="fb err">'+(all?'Gib zuerst jedem Satzglied einen Namen.':'Benenne zuerst die gesuchten Satzglieder.')+'</div>';return;}
+    const tg=new Set(t.bounds),cutOk=t.bounds.every(i=>R.sel.has(i))&&[...R.sel].every(i=>tg.has(i)),nameOk=m==='trennen'||t.tokens.every((_,i)=>R.paint[i]===tbWant(t,i));ok=cutOk&&nameOk;
+    if(m!=='benennen')document.querySelectorAll('.cutflow .gap').forEach(b=>{const i=Number(b.dataset.i);b.disabled=true;if(R.sel.has(i)&&tg.has(i))b.classList.add('right');else if(R.sel.has(i))b.classList.add('wrong');else if(tg.has(i))b.classList.add('miss');});
+    document.querySelectorAll('.cutflow .chip').forEach(b=>{const i=Number(b.dataset.i),w=tbWant(t,i);b.disabled=true;if(m==='trennen')return;tbColor(b,w||null);if(w||R.paint[i])b.classList.add(R.paint[i]===w?'right':'wrong');});
+    document.querySelectorAll('.brush button').forEach(b=>b.disabled=true);
+    const txt=(cuts,role)=>{let out=[],g=[];t.tokens.forEach((x,i)=>{g.push(x.replace(/\.$/,''));if(cuts.has(i)||i===t.tokens.length-1){const rs=[...new Set(g.map((_,k)=>role(i-g.length+1+k)).filter(Boolean))];out.push(g.join(' ')+(m!=='trennen'&&rs.length?' ('+rs.map(r=>t.names[r]).join('/')+')':''));g=[];}});return out.join(' | ');};
+    mine=txt(R.sel,i=>R.paint[i]);right=txt(tg,i=>tbWant(t,i));
+    xnote=ok?'':'<div style="margin-top:.4rem">'+(m==='trennen'?'Die Trennstriche stimmen noch nicht.':cutOk?'Die Trennung stimmt, aber noch nicht alle Namen.':nameOk?'Die Namen stimmen, aber die Trennstriche noch nicht.':'Trennung und Namen stimmen noch nicht ganz.')+(m==='trennen'?'':' Die Farben zeigen jetzt die Lösung.')+'</div>';
   }else if(t.cuts){
     const tg=new Set(t.cuts);ok=[...tg].every(i=>R.sel.has(i))&&[...R.sel].every(i=>tg.has(i));
     document.querySelectorAll('.gap').forEach(b=>{const i=Number(b.dataset.i);b.disabled=true;if(R.sel.has(i)&&tg.has(i))b.classList.add('right');else if(R.sel.has(i))b.classList.add('wrong');else if(tg.has(i))b.classList.add('miss');});
@@ -796,8 +842,8 @@ function checkRound(){
     document.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;if(R.order[i]===String(t.answer))b.classList.add('right');else if(i===R.choice)b.classList.add('wrong');});
     document.querySelectorAll('.sbox .hl').forEach(h=>{if(t.cats.length===1)h.classList.add('f-'+t.cats[0]);});
   }
-  R.answered=true;R.hist.push({t,ok,mine,right,conf,typo});saveP(ok,t);noteError(t,ok);
-  document.getElementById('fb').innerHTML='<div class="fb '+(ok?'ok':'err')+'"><b>'+(ok?'✓ Richtig!':'✗ Nicht ganz richtig.')+'</b> '+(typo?'<span class="typo">Achte auf die Schreibweise: «'+esc(mine)+'» schreibt man «'+esc(plain(t.answer))+'». Das zählt trotzdem als richtig.</span> ':'')+t.why+xnote+fbX(t,ok,mine,right)+'</div>';
+  R.answered=true;R.hist.push({t,ok,mine,right,conf,typo});saveP(ok,t);if(!t.sgm)noteError(t,ok);
+  document.getElementById('fb').innerHTML='<div class="fb '+(ok?'ok':'err')+'"><b>'+(ok?'✓ Richtig!':'✗ Nicht ganz richtig.')+'</b> '+(typo?'<span class="typo">Achte auf die Schreibweise: «'+esc(mine)+'» schreibt man «'+esc(plain(t.answer))+'». Das zählt trotzdem als richtig.</span> ':'')+(t.sgm==='trennen'?'Die Satzglieder: '+esc(right):t.why)+xnote+fbX(t,ok,mine,right)+'</div>';
   document.getElementById('checkBtn').hidden=true;document.getElementById('nextBtn').hidden=false;revealNext(document.getElementById('nextBtn'));
   {const kb=document.getElementById('kiBtn');if(kb){kb.hidden=false;kb.disabled=false;}}
 }
@@ -996,6 +1042,8 @@ function sheetItem(t){
     q=t.parts.map(p=>p.f?'<u>'+esc(p.t)+'</u>':esc(p.t)).join(' ');
     a=t.parts.filter(p=>p.f).map(p=>esc(p.t.replace(/[.,]$/,''))+' → '+esc((t.brushNames||CN())[p.f])).join('; ');
     instr='Bestimme die unterstrichenen Wörter und schreibe die Bezeichnung darüber.';kind='para';
+  }else if(t.typ==='trennbest'){
+    q=esc(t.tokens.join(' '));a=esc(t.tokens.map((x,i)=>x+(t.bounds.includes(i)?' |':'')).join(' '))+'<br>'+esc(t.why);instr='Trenne die Satzglieder mit Strichen und schreibe unter jedes den Namen.';kind='para';
   }else if(t.cuts){
     q=esc(t.tokens.join(' '));a=esc(t.tokens.map((x,i)=>x+(t.cuts.includes(i)?(t.typ==='ktap'?',':' |'):'')).join(' '));instr=t.typ==='ktap'?'Setze die fehlenden Kommas. Unterstreiche das Signalwort.':(t.instr||instr);kind='para';
   }else if(t.tokens){
@@ -1399,10 +1447,18 @@ document.addEventListener('click',e=>{
    case 'ssheet':studentSheet(v);break;
    case 'start':{const pool=poolFor(S.cfg);if(!pool.length)return;startRound(shuffle(balance(pool).slice(0,wanted(S.cfg))),'Runde');break;}
    case 'pick':{const R=S.R;if(R.answered)return;R.choice=Number(b.dataset.i);document.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');document.getElementById('checkBtn').disabled=false;break;}
+   case 'tbmode':tbCfg().m=v;render();break;
+   case 'tbask':{const c=tbCfg();if(c.ask.has(v))c.ask.delete(v);else c.ask.add(v);render();break;}
+   case 'tbstart':tbStart();break;
    case 'brush':{S.R.brush=b.dataset.k;document.querySelectorAll('.brush button').forEach(x=>x.classList.toggle('on',x===b));break;}
    case 'paint':{const R=S.R;if(R.answered)return;const i=b.dataset.i;(R.tasks[R.i].brushKeys||CK()).forEach(k=>b.classList.remove('f-'+k,'p-'+k));
      if(R.paint[i]===R.brush){delete R.paint[i];}else{R.paint[i]=R.brush;b.classList.add('f-'+R.brush,'p-'+R.brush);}
      const need=R.tasks[R.i].parts.filter(p=>p.f).length;document.getElementById('checkBtn').disabled=Object.keys(R.paint).length<need;break;}
+   case 'tbword':{const R=S.R;if(R.answered||R.tasks[R.i].sgm==='trennen')return;const t=R.tasks[R.i],i=Number(b.dataset.i);let a=i,z=i;
+     while(a>0&&!R.sel.has(a-1))a--;while(z<t.tokens.length-1&&!R.sel.has(z))z++;
+     const off=R.paint[i]===R.brush;
+     for(let k=a;k<=z;k++){if(off)delete R.paint[k];else R.paint[k]=R.brush;tbColor(document.querySelector('.cutflow .chip[data-i="'+k+'"]'),off?null:R.brush);}
+     document.getElementById('checkBtn').disabled=!Object.keys(R.paint).length;break;}
    case 'cut':{const R=S.R;if(R.answered)return;const i=Number(b.dataset.i);if(R.sel.has(i))R.sel.delete(i);else R.sel.add(i);b.classList.toggle('sel',R.sel.has(i));document.getElementById('checkBtn').disabled=false;break;}
    case 'tok':{const R=S.R;if(R.answered)return;const i=Number(b.dataset.i);if(R.sel.has(i))R.sel.delete(i);else R.sel.add(i);b.classList.toggle('sel',R.sel.has(i));document.getElementById('checkBtn').disabled=!R.sel.size;break;}
    case 'card':{const R=S.R;if(!R||R.answered)return;R.bld.push(Number(b.dataset.i));repaintCards();break;}

@@ -353,6 +353,8 @@ function taskHTML(b,t,no,idx){
     const BK=t.brushKeys||c.cats,BN=t.brushNames||c.catName;
     body='<div class="wsbr">'+BK.map(k=>'<button class="wsb f-'+k+'" data-ws="brush" data-c="f-'+k+'">'+BN[k]+'</button>').join('')+'</div>'+
       '<div class="wssent">'+t.parts.map(p=>p.f||t.allChips?'<span class="wsw wsc" data-sol="'+(p.f?'f-'+p.f:'')+'">'+p.t+'</span>':'<span class="wsw">'+p.t+'</span>').join(' ')+'</div>';
+  }else if(t.typ==='trennbest'){
+    body='<div class="wssent wstb">'+t.tokens.map((x,i)=>'<span class="wsw wsc" data-sol="f-'+t.roles[i]+'">'+x+'</span>'+(i<t.tokens.length-1?'<button class="wsgap" data-ws="gap" data-m="|" data-sol="'+(t.bounds.indexOf(i)>=0?1:0)+'" aria-label="Trennstrich setzen"></button>':'')).join('')+'</div>';
   }else if(t.cuts){
     const mark=t.typ==='ktap'?',':'|';
     body=(t.prompt?'<div class="wsp">'+t.prompt+'</div>':'')+'<div class="wssent">'+t.tokens.map((x,i)=>'<span class="wsw">'+x+'</span>'+(i<t.tokens.length-1?'<button class="wsgap" data-ws="gap" data-m="'+mark+'" data-sol="'+(t.cuts.indexOf(i)>=0?1:0)+'" aria-label="Zeichen setzen"></button>':'')).join('')+'</div>';
@@ -482,7 +484,13 @@ function show(){
   const size=n=>{SH.size=Math.max(.7,Math.min(1.8,n));d.style.setProperty('--wsz',SH.size);};
   d.addEventListener('click',e=>{
     const w=e.target.closest('.wsw'),el=e.target.closest('[data-ws]');
-    if(w&&!(w.classList.contains('wsc')&&w.closest('.solved'))){paint(w);return;}
+    if(w&&!(w.classList.contains('wsc')&&w.closest('.solved'))){
+      if(w.closest('.wstb')){/* ganzes Satzglied zwischen zwei Trennstrichen färben */
+        const had=w.classList.contains(SH.brush),grp=[w];
+        for(const dir of ['previousElementSibling','nextElementSibling'])for(let n=w[dir];n&&!(n.classList.contains('wsgap')&&n.classList.contains('set'));n=n[dir])if(n.classList.contains('wsw'))grp.push(n);
+        grp.forEach(x=>{clearCol(x);if(SH.brush!=='x'&&!had)x.classList.add(SH.brush);});
+      }else paint(w);
+      return;}
     if(!el)return;
     const a=el.dataset.ws;
     if(a==='close'){d.close();}
