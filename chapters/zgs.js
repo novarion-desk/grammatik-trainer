@@ -199,8 +199,8 @@ task.push=_p0;
 [
 ['*Anna kocht und singt.',1,'Gemeinsames Satzglied: Anna. Es gehört zu «kocht» und «singt».'],
 ['*Der *Hund bellt und beisst.',1,'Gemeinsames Satzglied: Der Hund.'],
-['*Heute lesen wir und schreiben wir.',2,'Gemeinsames Satzglied: Heute (Zeitangabe für beide Teile).'],
-['*Tim liebt und spielt *Fussball.',2,'Gemeinsam sind das Subjekt «Tim» und das Objekt «Fussball». Beide gehören zu beiden Verben.'],
+['*Den *Hund füttert Mia und streichelt Tim.',2,'Gemeinsames Satzglied: «Den Hund» (Objekt für beide Teile).'],
+['*Am *Abend kocht Ben und liest Eva.',2,'Gemeinsames Satzglied: «Am Abend» (Zeitangabe für beide Teile).'],
 ['*Wir gehen ins Kino und essen Popcorn.',1,'Gemeinsames Satzglied: Wir.']
 ].forEach(m=>{const raw=m[0].split(' '),targets=[];raw.forEach((w,i)=>{if(w[0]==='*')targets.push(i);});task.push({typ:'markieren',stufe:m[1],lv:1,cats:['sg1'],gl:'Gemeinsames Satzglied',tokens:raw.map(w=>w.replace(/^\*/,'')),targets,instr:'Wähle das gemeinsame Satzglied.',why:m[2]});});
 GT.chapter({id:'zgs',teil:'satz',nr:8,title:'Zusammengezogener Satz',big:'Anna kocht und deckt den Tisch',desc:'Gemeinsames Satzglied erkennen und Sätze zusammenziehen',

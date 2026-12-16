@@ -55,12 +55,12 @@ KV.forEach((v,i)=>{
 /* ---------- Ersatzform, wenn Konjunktiv I gleich wie Indikativ ---------- */
 const ERS=[
 ['Die Kinder sagen, sie ___ Hunger.','hätten',['haben','hatten','habe'],'«sie haben» ist im Konjunktiv I gleich wie im Indikativ. Darum nimmt man Konjunktiv II: «hätten».'],
-['Die Eltern sagen, sie ___ morgen.','würden kommen',['kommen','kamen','kommt'],'«sie kommen» ist im Konjunktiv I gleich wie im Indikativ. Ersatz: «würden kommen».'],
+['Die Eltern sagen, sie ___.','würden morgen kommen',['kommen morgen','kamen morgen','kommt morgen'],'«sie kommen» ist im Konjunktiv I gleich wie im Indikativ. Ersatz: «würden kommen».'],
 ['Die Schüler sagen, sie ___ müde.','seien',['sind','waren','sei'],'Bei «sein» gibt es eine eigene Form für die Mehrzahl: «seien».'],
-['Tim und Lena sagen, sie ___ nach Hause.','würden gehen',['gehen','gehe','geht'],'«sie gehen» ist im Konjunktiv I gleich wie im Indikativ. Ersatz: «würden gehen». («gingen» wäre Konjunktiv II, sieht aber aus wie Präteritum.)'],
+['Tim und Lena sagen, sie ___.','würden nach Hause gehen',['gehen nach Hause','gehe nach Hause','geht nach Hause'],'«sie gehen» ist im Konjunktiv I gleich wie im Indikativ. Ersatz: «würden gehen». («gingen» wäre Konjunktiv II, sieht aber aus wie Präteritum.)'],
 ['Wir sagen, wir ___ Zeit.','hätten',['haben','hatten','habe'],'«wir haben» ist im Konjunktiv I gleich wie im Indikativ. Ersatz: «hätten».'],
 ['Die Freunde sagen, sie ___ nicht kommen.','könnten',['können','konnten','könne'],'«sie können» ist im Konjunktiv I gleich wie im Indikativ. Ersatz: «könnten».'],
-['Die Nachbarn sagen, sie ___ den Film.','würden sehen',['sehen','sahen','sieht'],'«sie sehen» ist im Konjunktiv I gleich wie im Indikativ. Ersatz: «würden sehen».']
+['Die Nachbarn sagen, sie ___.','würden den Film sehen',['sehen den Film','sahen den Film','sieht den Film'],'«sie sehen» ist im Konjunktiv I gleich wie im Indikativ. Ersatz: «würden sehen».']
 ];
 ERS.forEach(e=>add({typ:'ersatz',stufe:3,lv:3,cats:['sg3'],prompt:'Welche Form ist richtig? Konjunktiv I oder Ersatzform.',sent:e[0].replace('___',GAP),opts:[e[1]].concat(e[2]),answer:e[1],why:'<b>'+e[1]+'.</b> '+e[3]}));
 
