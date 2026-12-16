@@ -117,7 +117,7 @@ const widgets={
     const chBtn=(c,idx,inField)=>'<button type="button" class="fmchip'+(sel===idx?' sel':'')+(done?(pl[idx]===c.f?' ok':' err'):'')+'" data-i="'+idx+'" data-fm="chip">'+c.t+'</button>';
     const cell=k=>'<div class="fmcell fc-'+k+'" data-f="'+k+'" data-fm="cell"><div class="fmh fh-'+k+'">'+fmt(FN[k])+'</div><div class="fmbody">'+ch.map((c,idx)=>pl[idx]===k?chBtn(c,idx,true):'').join('')+'</div></div>';
     const unplaced=ch.map((c,idx)=>pl[idx]?'':chBtn(c,idx,false)).join('');
-    el.innerHTML='<div class="fmw"><div class="instr">Tippe ein Satzglied an und dann das Feld, in das es gehört. Tippe auf ein gesetztes Satzglied, um es zurückzulegen.</div>'+
+    el.innerHTML='<div class="fmw"><div class="instr">Wähle ein Satzglied und dann das Feld, in das es gehört. Wähle ein gesetztes Satzglied, um es zurückzulegen.</div>'+
      '<div class="fmsent"><span class="pill">Satz</span> '+(s[6]==='a'?'':'<span class="pill" style="background:#fef3c7;color:#92400e">'+(s[6]==='f'?'Entscheidungsfrage':'W-Frage')+'</span> ')+'<b>'+sentText(s)+'</b></div>'+
      '<div class="fmpool" data-fm="pool">'+(unplaced||'<span class="muted">Alle Satzglieder sind gesetzt.</span>')+'</div>'+
      '<div class="fmgrid">'+FK.map(cell).join('')+'</div>'+
@@ -214,7 +214,7 @@ if(GT.wg)GT.wg.tasks(task,{n:320,kinds:{basic:5,konj:2},opt:{pron:.3,adj:.2,det:
 ['*Am *Freitag haben wir Fussball gespielt.',1,'Vorfeld: Am Freitag.'],
 ['*Nach *der *Pause schreiben wir einen Test.',2,'Vorfeld: Nach der Pause (ein Satzglied).'],
 ['*Sein *Handy hat mein Bruder verloren.',2,'Vorfeld: Sein Handy. Das Objekt steht vorne.']
-].forEach(m=>{const raw=m[0].split(' '),targets=[];raw.forEach((w,i)=>{if(w[0]==='*')targets.push(i);});task.push({typ:'markieren',stufe:m[1],lv:1,cats:['fm3'],gl:'Vorfeld',tokens:raw.map(w=>w.replace(/^\*/,'')),targets,instr:'Tippe das Vorfeld an.',why:m[2]});});
+].forEach(m=>{const raw=m[0].split(' '),targets=[];raw.forEach((w,i)=>{if(w[0]==='*')targets.push(i);});task.push({typ:'markieren',stufe:m[1],lv:1,cats:['fm3'],gl:'Vorfeld',tokens:raw.map(w=>w.replace(/^\*/,'')),targets,instr:'Wähle das Vorfeld.',why:m[2]});});
 GT.chapter({id:'feld',teil:'satz',nr:6,title:'Das Feldermodell und die Satzklammer',big:'Vorfeld | Klammer | Mittelfeld | Klammer',desc:'Sätze ins Feldermodell übertragen: Vorfeld, Satzklammer, Mittelfeld, Nachfeld',
  ex:'«Gestern | hat | Anna ihr Handy | verloren.»',
  goals:['Ich nenne die fünf Felder des Feldermodells in der richtigen Reihenfolge.','Ich finde die Personalform und setze sie in die linke Satzklammer.','Ich erkenne zweiteilige Verben und setze den zweiten Teil in die rechte Klammer.','Ich bestimme mit der Verschiebeprobe das Vorfeld: genau ein Satzglied.','Ich übertrage einen Satz in das Feldermodell und trenne die Satzglieder.','Ich schreibe die Fachbegriffe richtig.'],

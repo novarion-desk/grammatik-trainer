@@ -440,7 +440,7 @@ body.pm #merk{position:static!important;margin:0!important}}
 <div><label for="s-scale">Schrift in den Folien</label><select id="s-scale"><option value="0">Normal</option><option value="1">Gross</option><option value="2">Beamer</option></select></div>
 <div><label class="inl"><input type="checkbox" id="s-notes"> Hinweise für mich in den Folien anzeigen</label></div>
 <div><label for="s-school">Kopfzeile auf Ausdrucken</label><input id="s-school" type="text" placeholder="z. B. Klasse 2a · Name"></div>
-<h3>KI für das Übungsblatt</h3>
+<h3>Marty für das Übungsblatt</h3>
 <p class="muted" style="margin:0;font-size:.88rem" id="s-kinfo">Die Schlüssel werden wie im Sek Planer im Lehrerkonto gespeichert. Hast du sie dort schon hinterlegt, siehst du sie hier.</p>
 <div><label for="s-first">Zuerst fragen</label><select id="s-first"><option value="gemini">Google Gemini</option><option value="claude">Anthropic Claude</option><option value="openai">OpenAI ChatGPT</option><option value="mistral">Mistral</option></select></div>
 <div><label for="k-gemini">Google Gemini</label><input id="k-gemini" type="password" autocomplete="off" placeholder="aistudio.google.com/apikey"></div>
@@ -478,8 +478,13 @@ const C=()=>GT.chapters[S.ch],CK=()=>C().cats,CN=()=>C().catName,TY=()=>C().TYPE
 const catTag=k=>'<span class="tag f-'+k+'">'+CN()[k]+'</span>';
 function setCh(t,v){if(t)S.teil=t;if(v&&v!==S.ch){S.ch=v;S.cfg.types=null;S.cfg.cats=null;}}
 const PK='gt-progress';
+/* Bereits bearbeitete Aufgaben (nur auf diesem Gerät): neue kommen zuerst, danach die am längsten zurückliegenden. */
+const SEEN='gt-seen';
+function loadSeen(){try{return JSON.parse(localStorage.getItem(SEEN))||{};}catch(e){return {};}}
+function seenKey(t){const s=errKey('',t);let h=5381;for(let i=0;i<s.length;i++)h=(h*33+s.charCodeAt(i))>>>0;return h.toString(36);}
+function markSeen(list){try{const m=loadSeen(),now=Math.floor(Date.now()/1000);list.forEach(t=>{if(t)m[seenKey(t)]=now;});localStorage.setItem(SEEN,JSON.stringify(m));}catch(e){}}
 function loadP(){try{return JSON.parse(localStorage.getItem(PK))||{};}catch(e){return {};}}
-function saveP(ok,t){try{const P=loadP(),c=P[S.ch]||{a:0,r:0};c.a++;if(ok)c.r++;c.t=Date.now();if(t&&t.cats&&t.cats.length===1){c.s=c.s||{};const q=c.s[t.cats[0]]=c.s[t.cats[0]]||{a:0,r:0};q.a++;if(ok)q.r++;}P[S.ch]=c;localStorage.setItem(PK,JSON.stringify(P));localStorage.setItem('gt-last',S.ch);}catch(e){}}
+function saveP(ok,t){markSeen([t]);try{const P=loadP(),c=P[S.ch]||{a:0,r:0};c.a++;if(ok)c.r++;c.t=Date.now();if(t&&t.cats&&t.cats.length===1){c.s=c.s||{};const q=c.s[t.cats[0]]=c.s[t.cats[0]]||{a:0,r:0};q.a++;if(ok)q.r++;}P[S.ch]=c;localStorage.setItem(PK,JSON.stringify(P));localStorage.setItem('gt-last',S.ch);}catch(e){}}
 const $app=document.getElementById('app'),$head=document.getElementById('head');
 
 const isW=t=>t._m?t._m==='w':!!(t.input||(t.w&&t.opts&&S.cfg.mode==='write'));
@@ -587,9 +592,9 @@ const tbWant=(t,i)=>(!t.ask||t.ask.indexOf(t.roles[i])>=0)?t.roles[i]:undefined;
 function tbInstr(t){
   const m=t.sgm||'beides',all=!t.ask||t.ask.length>=tbPens().length;
   const nm=all?'jedes Satzglied':(t.ask||[]).map(k=>TBN[k]).join(', ')+'. Die anderen Teile bleiben weiss';
-  if(m==='trennen')return 'Tippe zwischen die Wörter und trenne die Satzglieder.';
-  const p='Wähle einen Namen und tippe an: '+nm+'.';
-  return m==='benennen'?'Die Satzglieder sind schon getrennt. '+p:'1. Tippe zwischen die Wörter und trenne die Satzglieder. 2. '+p;
+  if(m==='trennen')return 'Trenne die Satzglieder.';
+  const p='Wähle einen Namen und dann: '+nm+'.';
+  return m==='benennen'?'Die Satzglieder sind schon getrennt. '+p:'1. Trenne die Satzglieder. 2. '+p;
 }
 const isClick=t=>!!(t.cuts||t.tokens||t.typ==='anmalen'||t.typ==='anmalenlang');
 const canW=t=>!!(t.input||t.w||t.w2);
@@ -603,14 +608,14 @@ function pickMode(t){
   return t.opts?'c':(altFor(t).cards?'k':'c');
 }
 function modeNote(c){
-  if(c.mode==='choose'){const n=visibleTasks().filter(t=>!canC(t)).length;return 'Alle Antworten werden angetippt.'+(n?' '+n+' Aufgaben lassen sich nur schreiben und fehlen in diesem Modus.':'');}
-  if(c.mode==='mix')return 'Bei jeder Aufgabe zufällig: schreiben oder antippen.';
-  return 'Du schreibst überall dort, wo es sinnvoll ist. Markieren, Anmalen und Kommasetzen bleiben Antippen.';
+  if(c.mode==='choose'){const n=visibleTasks().filter(t=>!canC(t)).length;return 'Alle Antworten werden gewählt.'+(n?' '+n+' Aufgaben lassen sich nur schreiben und fehlen in diesem Modus.':'');}
+  if(c.mode==='mix')return 'Bei jeder Aufgabe zufällig: schreiben oder wählen.';
+  return 'Du schreibst überall dort, wo es sinnvoll ist. Markieren, Anmalen und Kommasetzen bleiben zum Wählen.';
 }
 const optsOf=t=>t.opts||(altFor(t)&&altFor(t).opts)||[];
 function cardsHTML(R,t){
   const A=altFor(t),used=new Set(R.bld);
-  return '<div id="cardwrap"><div class="build" id="build">'+(R.bld.length?R.bld.map((ci,p)=>'<button class="chip built" data-a="unbuild" data-i="'+p+'">'+esc(A.cards[ci])+'</button>').join(''):'<span class="muted">Tippe unten die Wörter an …</span>')+'</div>'+
+  return '<div id="cardwrap"><div class="build" id="build">'+(R.bld.length?R.bld.map((ci,p)=>'<button class="chip built" data-a="unbuild" data-i="'+p+'">'+esc(A.cards[ci])+'</button>').join(''):'<span class="muted">Wähle unten die Wörter …</span>')+'</div>'+
    '<div class="flow" id="cards">'+R.order.map(ci=>'<button class="chip" data-a="card" data-i="'+ci+'"'+(used.has(ci)?' disabled':'')+'>'+esc(A.cards[ci])+'</button>').join('')+'</div></div>';
 }
 function repaintCards(){
@@ -625,7 +630,7 @@ function poolFor(cfg,all){
   return visibleTasks().filter(t=>types.has(t.typ)&&t.cats.every(f=>cfg.cats.has(f))&&stufeOk(t,cfg.stufe)&&(all||cfg.mode!=='choose'||canC(t)));
 }
 /* Aufgabentypen gleichmässig mischen (damit ein Typ mit vielen Aufgaben nicht alles dominiert) */
-function balance(arr){const g={};arr.forEach(t=>{(g[t.typ]=g[t.typ]||[]).push(t);});const L=shuffle(Object.keys(g)).map(k=>shuffle(g[k]));const out=[];let more=true;while(more){more=false;L.forEach(l=>{if(l.length){out.push(l.shift());more=true;}});}return out;}
+function balance(arr){const g={};arr.forEach(t=>{(g[t.typ]=g[t.typ]||[]).push(t);});const m=loadSeen(),age=t=>m[seenKey(t)]||0;const L=shuffle(Object.keys(g)).map(k=>shuffle(g[k]).sort((a,b)=>age(a)-age(b)));const out=[];let more=true;while(more){more=false;L.forEach(l=>{if(l.length){out.push(l.shift());more=true;}});}return out.sort((a,b)=>age(a)-age(b));} /* zuerst alle neuen, erst dann Wiederholungen */
 function stufeOk(t,s){return s==='mix'?true:t.stufe===Number(s);}
 function wanted(cfg){return cfg.count==='custom'?Math.max(1,Math.min(100,parseInt(cfg.custom,10)||10)):parseInt(cfg.count,10);}
 
@@ -770,12 +775,12 @@ function screenRound(){
     body='<div class="instr">'+(t.instr||T.instr)+'</div>'+(t.prompt?'<div class="sbox">'+t.prompt+'</div>':'')+'<div class="flow">'+t.tokens.map((x,i)=>'<button class="chip tok" data-a="tok" data-i="'+i+'">'+x+'</button>').join('')+'</div>';
   }else if(t._m==='k'){
     const A=altFor(t);if(!R.order||R.order.length!==A.cards.length)R.order=shuffle(A.cards.map((_,i)=>i));if(!R.bld)R.bld=[];
-    body='<div class="instr">'+(t.prompt||T.winstr||'')+' <span class="muted">Tippe die Wörter in der richtigen Reihenfolge an.</span></div>'+(t.sent?'<div class="sbox">'+t.sent+'</div>':'')+cardsHTML(R,t);
+    body='<div class="instr">'+(t.prompt||T.winstr||'')+' <span class="muted">Wähle die Wörter in der richtigen Reihenfolge.</span></div>'+(t.sent?'<div class="sbox">'+t.sent+'</div>':'')+cardsHTML(R,t);
   }else if(isW(t)){
     body='<div class="instr">'+(t.sent&&t.prompt?t.prompt:(T.winstr||T.instr))+'</div><div class="sbox">'+(t.sent||t.prompt)+'</div><input class="wfield" id="wfield" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Deine Antwort" placeholder="Deine Antwort">';
   }else{
     if(!R.order)R.order=shuffle(optsOf(t));
-    body=(!t.opts?'<div class="instr">'+(t.prompt||'')+' <span class="muted">Tippe die richtige Lösung an.</span></div>'+(t.sent?'<div class="sbox">'+t.sent+'</div>':''):'<div class="instr">'+(t.typ==='zuordnen'?T.instr:T.instr)+'</div>'+(t.prompt&&!(!t.sent&&String(t.prompt).replace(/<[^>]+>/g,'').trim()===String(T.instr||'').trim())?'<div class="sbox">'+t.prompt+'</div>'+(t.sent&&String(t.prompt).replace(/<[^>]+>/g,'').indexOf(String(t.sent).replace(/<[^>]+>/g,'').slice(0,15))<0?'<div class="sbox sent2">'+t.sent+'</div>':''):(t.sent?'<div class="sbox">'+t.sent+'</div>':'')))+
+    body=(!t.opts?'<div class="instr">'+(t.prompt||'')+' <span class="muted">Wähle die richtige Lösung.</span></div>'+(t.sent?'<div class="sbox">'+t.sent+'</div>':''):'<div class="instr">'+(t.typ==='zuordnen'?T.instr:T.instr)+'</div>'+(t.prompt&&!(!t.sent&&String(t.prompt).replace(/<[^>]+>/g,'').trim()===String(T.instr||'').trim())?'<div class="sbox">'+t.prompt+'</div>'+(t.sent&&String(t.prompt).replace(/<[^>]+>/g,'').indexOf(String(t.sent).replace(/<[^>]+>/g,'').slice(0,15))<0?'<div class="sbox sent2">'+t.sent+'</div>':''):(t.sent?'<div class="sbox">'+t.sent+'</div>':'')))+
      '<div class="opts">'+R.order.map((o,i)=>{const f=t.optCat&&t.optCat[o];return '<button class="opt '+(f?'fall f-'+f:'')+'" data-a="pick" data-i="'+i+'">'+o+'</button>';}).join('')+'</div>';
   }
   return '<div class="card"><div class="topbar"><button class="btn sm" data-a="stop">‹ Abbrechen</button><div>'+(R.test?'<span class="pill gray">'+C().title+'</span> ':'')+'<span class="pill">'+T.label+'</span> <span class="pill gray">'+['Einfach','Mittel','Schwierig'][t.stufe-1]+(R.test?' · '+fmtP(tPts(t))+' P.':'')+'</span></div>'+
@@ -898,7 +903,7 @@ async function askKI(cx){
     const r=await fetch(KI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({app:'grammatik',mode:'explain',device:kiDevice(),topic:st(C().title)+' – '+st((TY()[t.typ]||{}).label),task,right:st(h.right),mine:h.ok?'':st(h.mine)})});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.answer){box.innerHTML='<div class="ki err">'+esc(j.error||'Marty ist gerade nicht erreichbar.')+'</div>';if(btn)btn.disabled=(r.status===429);}
-    else{box.innerHTML='<div class="ki"><b>💡 Marty erklärt</b><div class="kit">'+esc(String(j.answer).replace(/\*\*|__|^#+\s*/gm,''))+'</div><div class="kin">Marty ist eine KI und kann sich irren. Gib nie Namen oder persönliche Daten ein.'+(typeof j.remaining==='number'?' Noch '+j.remaining+' Fragen heute.':'')+'</div></div>';if(btn)btn.disabled=true;}
+    else{box.innerHTML='<div class="ki"><b>💡 Marty erklärt</b><div class="kit">'+esc(GT.wahl(String(j.answer)).replace(/\*\*|__|^#+\s*/gm,''))+'</div><div class="kin">Marty ist eine KI und kann sich irren. Gib nie Namen oder persönliche Daten ein.'+(typeof j.remaining==='number'?' Noch '+j.remaining+' Fragen heute.':'')+'</div></div>';if(btn)btn.disabled=true;}
   }catch(e){box.innerHTML='<div class="ki err">Keine Verbindung. Versuche es später.</div>';if(btn)btn.disabled=false;}
   kiBusy=false;
 }
@@ -942,7 +947,7 @@ function renderTry(el){
   let t,n=0;do{t=pool[Math.floor(Math.random()*pool.length)];n++;}while(String(t.id)===el.dataset.tid&&pool.length>1&&n<20);
   el.dataset.tid=t.id;el._t=t;
   if(t.cuts){el._sel=new Set();delete el.dataset.done;
-    el.innerHTML='<span class="pill">Probier es aus</span><div class="instr" style="margin-top:.5rem">'+(t.typ==='ktap'?'Tippe zwischen zwei Wörter, wo ein Komma stehen muss. Nenne dann das Signalwort und die Regel.':'Tippe zwischen zwei Wörter, wo ein Satzglied endet.')+'</div><div class="flow cutflow'+(t.typ==='ktap'?' kf':'')+'">'+t.tokens.map((x,i)=>'<span class="plain cw">'+x+'</span>'+(i<t.tokens.length-1?'<button class="gap" data-a="tcut" data-i="'+i+'" aria-label="Trennstrich nach «'+x+'»"><i></i></button>':'')).join('')+'</div><div class="tfb" role="status" aria-live="polite"></div><div class="actions" style="justify-content:flex-start;margin-top:.6rem"><button class="btn primary" data-a="tchk">Überprüfen</button></div>';
+    el.innerHTML='<span class="pill">Probier es aus</span><div class="instr" style="margin-top:.5rem">'+(t.typ==='ktap'?'Setze die fehlenden Kommas. Nenne dann das Signalwort und die Regel.':'Setze nach jedem Satzglied einen Strich.')+'</div><div class="flow cutflow'+(t.typ==='ktap'?' kf':'')+'">'+t.tokens.map((x,i)=>'<span class="plain cw">'+x+'</span>'+(i<t.tokens.length-1?'<button class="gap" data-a="tcut" data-i="'+i+'" aria-label="Trennstrich nach «'+x+'»"><i></i></button>':'')).join('')+'</div><div class="tfb" role="status" aria-live="polite"></div><div class="actions" style="justify-content:flex-start;margin-top:.6rem"><button class="btn primary" data-a="tchk">Überprüfen</button></div>';
     return;}
   if(!t.opts&&t.tokens&&t.targets){el._sel=new Set();delete el.dataset.done;
     el.innerHTML='<span class="pill">Probier es aus</span><div class="instr" style="margin-top:.5rem">'+(t.instr||TY()[t.typ].instr)+'</div><div class="flow tapflow">'+t.tokens.map((x,i)=>'<button class="chip tok" data-a="ttok" data-i="'+i+'">'+x+'</button>').join('')+'</div><div class="tfb" role="status" aria-live="polite"></div><div class="actions" style="justify-content:flex-start;margin-top:.6rem;gap:.5rem"><button class="btn primary" data-a="tchk">Überprüfen</button><button class="btn" data-a="tnext">🔄 Neuer Satz</button></div>';
@@ -964,7 +969,7 @@ function tFixed(t,ch){const f=new Set([1]);const l=ch.length-1;if(l>1&&ch[l].len
 function tMoveHTML(el){
   const t=el._t,ch=tChunks(t),fx=tFixed(t,ch),ord=el._ord||ch.map((_,i)=>i);
   const words=ord.map((ci,p)=>{const ws=ch[ci].slice();if(p===0)ws[0]=ws[0][0].toUpperCase()+ws[0].slice(1);else if(ci===0&&LOWW.has(ws[0].toLowerCase()))ws[0]=ws[0][0].toLowerCase()+ws[0].slice(1);return ws.join(' ');});
-  return '<div class="mvbox"><div class="instr" style="margin-top:.8rem">Jetzt verschieben: Tippe ein Satzglied an. Es springt an den Anfang. Das Verb bleibt an zweiter Stelle.</div><div class="flow mvflow">'+ord.map((ci,p)=>'<button class="mvb'+(fx.has(ci)?' fixed':'')+'" data-a="tmv" data-i="'+ci+'">'+words[p]+'</button>').join('')+'</div><div class="mvsent">'+words.join(' ')+'.</div><div style="margin-top:.5rem"><button class="btn sm" data-a="tmvreset">↺ Ursprünglicher Satz</button></div></div>';
+  return '<div class="mvbox"><div class="instr" style="margin-top:.8rem">Jetzt verschieben: Wähle ein Satzglied. Es springt an den Anfang. Das Verb bleibt an zweiter Stelle.</div><div class="flow mvflow">'+ord.map((ci,p)=>'<button class="mvb'+(fx.has(ci)?' fixed':'')+'" data-a="tmv" data-i="'+ci+'">'+words[p]+'</button>').join('')+'</div><div class="mvsent">'+words.join(' ')+'.</div><div style="margin-top:.5rem"><button class="btn sm" data-a="tmvreset">↺ Ursprünglicher Satz</button></div></div>';
 }
 function tryCut(b){const el=b.closest('[data-w="try"]');if(el.dataset.done)return;const i=Number(b.dataset.i);if(el._sel.has(i))el._sel.delete(i);else el._sel.add(i);b.classList.toggle('sel',el._sel.has(i));}
 function tryTok(b){const el=b.closest('[data-w="try"]');if(el.dataset.done)return;const i=Number(b.dataset.i);if(el._sel.has(i))el._sel.delete(i);else el._sel.add(i);b.classList.toggle('sel',el._sel.has(i));}
@@ -1018,12 +1023,12 @@ const esc=x=>String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').rep
 function sheetConfig(pre,sum,det,info,pool){
   const ai=S.src==='ai';
   const src='<div class="cfg"><h3>Woher kommen die Aufgaben?</h3><div class="chk cards"><label class="'+(!ai?'sel':'')+'"><input type="radio" name="src" data-cfg="src" value="pool" '+(!ai?'checked':'')+'><b>📚 Aus dem Aufgabenpool</b><small>Geprüfte Aufgaben dieses Kapitels, zufällig gemischt</small></label>'+
-   '<label class="'+(ai?'sel':'')+'"><input type="radio" name="src" data-cfg="src" value="ai" '+(ai?'checked':'')+'><b>✨ Mit KI erstellen</b><small>Neue Aufgaben zu den gewählten Themen. Vor dem Einsatz kurz prüfen.</small></label></div>'+
-   (ai?'<h3>Wunsch an die KI (optional)</h3><textarea data-cfg="shint" rows="2" placeholder="z. B. Thema Schule und Sport, Sätze mit Tieren …" style="width:100%;border:1.5px solid var(--line2);border-radius:.75rem;padding:.6rem .8rem;font:inherit">'+esc(S.shint)+'</textarea>':'')+'</div>';
+   '<label class="'+(ai?'sel':'')+'"><input type="radio" name="src" data-cfg="src" value="ai" '+(ai?'checked':'')+'><b>✨ Mit Marty erstellen</b><small>Neue Aufgaben zu den gewählten Themen. Vor dem Einsatz kurz prüfen.</small></label></div>'+
+   (ai?'<h3>Wunsch an Marty (optional)</h3><textarea data-cfg="shint" rows="2" placeholder="z. B. Thema Schule und Sport, Sätze mit Tieren …" style="width:100%;border:1.5px solid var(--line2);border-radius:.75rem;padding:.6rem .8rem;font:inherit">'+esc(S.shint)+'</textarea>':'')+'</div>';
   const err=S.sheetErr?'<div class="avail none" style="margin-top:.6rem">'+S.sheetErr+'</div>':'';
   return '<h2 class="page">'+C().title+': Übungsblatt</h2><p class="sub">Wähle Themen, Aufgabentypen und Schwierigkeit. Danach siehst du das Blatt als Vorschau und druckst es mit Lösungsblatt. Niveau '+S.niv+' ist eingestellt.</p>'+
    '<div class="card">'+src+'<div class="sumline" style="margin-top:.8rem"><span>'+sum+'</span><button class="btn sm" data-a="moreopt">'+(S.cfgOpen?'Einstellungen schliessen':'Einstellungen anpassen')+'</button></div>'+(S.cfgOpen?det:'')+
-   '<div id="avail">'+(ai?'<div class="avail">Die KI erstellt neue Aufgaben zu deiner Auswahl.</div>':info)+'</div>'+err+
+   '<div id="avail">'+(ai?'<div class="avail">Marty erstellt neue Aufgaben zu deiner Auswahl.</div>':info)+'</div>'+err+
    '<div class="actions"><button class="btn" data-a="theorie" data-t="'+S.teil+'" data-v="'+S.ch+'">Theorie ansehen</button><button class="btn" id="pvBtn" data-a="mksheet" data-v="preview" '+((!ai&&pool.length===0)||S.busy?'disabled':'')+'>👁️ Vorschau</button><button class="btn primary" id="mkBtn" data-a="mksheet" data-v="print" '+((!ai&&pool.length===0)||S.busy?'disabled':'')+'>'+(S.busy?'Wird erstellt …':'Übungsblatt erstellen →')+'</button></div></div>';
 }
 /* Übungsblatt für Schüler: Aufgaben aus der aktuellen Auswahl, Lösungen am Schluss (Druck/PDF oder Word) */
@@ -1034,6 +1039,7 @@ function studentSheet(kind){
   o.sol=o.sol.replace('Lösungen für die Lehrperson','Lösungen');
   S.sheetOut=o;
   if(kind==='preview'){S.screen='sheet';render();try{window.scrollTo(0,0);}catch(e){}return;}
+  markSeen(S.sheetPick||[]);
   if(kind==='docx')docxSheet('both');else printSheet('both');
 }
 function sheetItem(t){
@@ -1050,14 +1056,13 @@ function sheetItem(t){
     q=t.tokens.map((x,i)=>t.targets.includes(i)?x:x).join(' ');q=esc(q);
     a=t.targets.map(i=>esc(t.tokens[i])).join(', ');instr=t.instr||instr;kind='para';
   }else{
-    q=(t.prompt&&t.sent?t.prompt+'<br>'+t.sent:(t.sent||t.prompt));a=esc(t.answer);
+    q=(t.prompt&&t.sent&&!GT.starter(t)?t.prompt+'<br>'+t.sent:(t.prompt&&GT.starter(t)?t.prompt:(t.sent||t.prompt)));a=esc(t.answer);
     if(t.input||(t.w))instr=T.winstr||instr;
     else if(t.opts){opts=shuffle(t.opts);}
     if(t.input&&t.prompt&&t.sent)instr=T.instr||'';
     if(opts)kind='opts';
   }
-  instr=instr.replace(/Tippe (.+?) an\.?$/,'Unterstreiche $1.').replace(/Wähle /,'Kreuze an: ');
-  return{typ:t.typ,q,a,opts,kind,instr};
+    return{typ:t.typ,q,a,opts,kind,instr};
 }
 function sheetHTML(items,title){
   const groups=[];items.forEach(it=>{let g=groups.find(x=>x.typ===it.typ);if(!g){g={typ:it.typ,instr:it.instr,list:[]};groups.push(g);}g.list.push(it);});
@@ -1077,11 +1082,9 @@ function sheetHTML(items,title){
   return{ws:'<div class="wsh">'+head+leg+ws+'</div>',sol:'<div class="wsh"><p class="wi">Lösungen für die Lehrperson</p>'+so+'</div>',n};
 }
 function buildPoolSheet(){
-  const pool=shuffle(poolFor(S.cfg,true).slice()),want=wanted(S.cfg);
-  // gleichmässig auf die Aufgabentypen verteilen
-  const byT={};pool.forEach(t=>(byT[t.typ]=byT[t.typ]||[]).push(t));
-  const keys=Object.keys(byT),pick=[];let i=0;
-  while(pick.length<want&&keys.some(k=>byT[k].length)){const k=keys[i++%keys.length];if(byT[k].length)pick.push(byT[k].shift());}
+  const pick=balance(poolFor(S.cfg,true).slice()).slice(0,wanted(S.cfg)); // neue Aufgaben zuerst, gleichmässig auf die Typen
+  pick.sort((x,y)=>x.typ<y.typ?-1:x.typ>y.typ?1:0);
+  S.sheetPick=pick;
   return pick.map(sheetItem);
 }
 async function loadAiKeys(){
@@ -1095,7 +1098,7 @@ async function loadAiKeys(){
   const order=[...new Set([...(Array.isArray(d.aiOrder)?d.aiOrder:[]).filter(x=>P.includes(x)),...P])].filter(p=>keys[p]);
   if(!order.length){
     if(window.SharedKI&&SharedKI.available())return{keys,order:[],shared:true};   // gemeinsamer KI-Zugang (Mistral)
-    throw new Error('Im Konto ist kein KI-Schlüssel gespeichert. Hinterlege ihn im Sek Planer (Einstellungen) mit demselben Konto.');
+    throw new Error('Im Konto ist kein Schlüssel für Marty gespeichert. Hinterlege ihn im Sek Planer (Einstellungen) mit demselben Konto.');
   }
   return{keys,order};
 }
@@ -1133,7 +1136,7 @@ async function askAI(system,user){
       }
     }catch(e){errs.push(p+': '+e.message);}
   }
-  throw new Error('Die KI hat nicht geantwortet. '+errs.slice(0,3).join(' | '));
+  throw new Error('Marty hat nicht geantwortet. '+errs.slice(0,3).join(' | '));
 }
 function aiPrompt(){
   const c=S.cfg,want=wanted(c),types=[...c.types].filter(k=>typesAvailable().includes(k));
@@ -1144,7 +1147,7 @@ function aiPrompt(){
     return {typ:k,q:strip(it.q),a:strip(it.a),opts:it.opts?it.opts.slice(0,4):undefined};
   }).filter(Boolean);
   const tl=types.map(k=>{const T=TY()[k];return '- '+k+': '+T.label+' ('+(T.short||'')+'). Anweisung: '+(T.winstr||T.instr||'');}).join('\n');
-  const system='Du bist eine erfahrene Deutschlehrperson der Sekundarstufe I in der Schweiz (Niveau '+S.niv+', Schülerinnen und Schüler 13 bis 15 Jahre). Du erstellst Grammatik-Übungsaufgaben. Schweizer Rechtschreibung (immer «ss», nie «ß»). Sprache einfach und altersgerecht. Jede Aufgabe hat genau eine korrekte, fachlich gesicherte Lösung. Keine Wiederholungen. Antworte ausschliesslich mit einem JSON-Array, ohne Text davor oder danach.';
+  const system='Du bist eine erfahrene Deutschlehrperson der Sekundarstufe I in der Schweiz (Niveau '+S.niv+', Schülerinnen und Schüler 13 bis 15 Jahre). Du erstellst Grammatik-Übungsaufgaben. Schweizer Rechtschreibung (immer «ss», nie «ß»). Sprache einfach und altersgerecht. Jede Aufgabe hat genau eine korrekte, fachlich gesicherte Lösung. Keine Wiederholungen. Schreibe in Aufträgen immer «Wähle», nie «Tippe» oder «antippen». Antworte ausschliesslich mit einem JSON-Array, ohne Text davor oder danach.';
   const user='Kapitel: '+C().title+'\nThemen: '+cats+'\nSchwierigkeit: '+(c.stufe==='mix'?'gemischt (einfach bis schwierig)':({1:'einfach',2:'mittel',3:'schwierig'})[c.stufe])+'\nAnzahl Aufgaben: genau '+want+', gleichmässig auf die Aufgabentypen verteilt.\nAufgabentypen (Feld «typ»):\n'+tl+'\n'+(S.shint.trim()?'Wunsch der Lehrperson: '+S.shint.trim()+'\n':'')+
    '\nFormat jedes Elements: {"typ":"<Typ>","q":"<Aufgabentext>","a":"<Lösung>","opts":["<4 Antwortmöglichkeiten, nur bei Auswahlaufgaben, die Lösung ist eine davon>"]}\n- Lückenaufgaben: Lücke als ___ schreiben, «a» enthält nur das fehlende Wort.\n- Markieren/Text: «q» ist der Satz oder kurze Text, «a» die gesuchten Wörter, getrennt durch Komma.\n- Frage- und Wissensaufgaben ohne Lücke: «q» ist die Frage.\nBeispiele zur Orientierung (nicht wiederverwenden):\n'+JSON.stringify(ex);
   return{system,user,types};
@@ -1152,17 +1155,17 @@ function aiPrompt(){
 async function buildAiSheet(){
   const {system,user,types}=aiPrompt();
   const txt=await askAI(system,user);
-  const i=txt.indexOf('['),j=txt.lastIndexOf(']');if(i<0||j<i)throw new Error('Die Antwort der KI war nicht lesbar. Bitte nochmals versuchen.');
-  let arr;try{arr=JSON.parse(txt.slice(i,j+1));}catch(e){throw new Error('Die Antwort der KI war nicht lesbar. Bitte nochmals versuchen.');}
+  const i=txt.indexOf('['),j=txt.lastIndexOf(']');if(i<0||j<i)throw new Error('Die Antwort von Marty war nicht lesbar. Bitte nochmals versuchen.');
+  let arr;try{arr=JSON.parse(txt.slice(i,j+1));}catch(e){throw new Error('Die Antwort von Marty war nicht lesbar. Bitte nochmals versuchen.');}
   const out=[];
   arr.forEach(x=>{
     if(!x||!types.includes(x.typ)||!x.q||x.a==null)return;
-    const T=TY()[x.typ]||{},mark=!!(T.instr&&/Tippe/.test(T.instr));
+    const T=TY()[x.typ]||{},mark=!!(T.instr&&/Tippe|Wähle (alle|die Wörter)|[Mm]arkiere/.test(T.instr));
     const a=Array.isArray(x.a)?x.a.join(', '):String(x.a);
     const hasOpts=Array.isArray(x.opts)&&x.opts.length>1;
-    out.push({typ:x.typ,q:esc(x.q).replace(/___/g,'_____'),a:esc(a),opts:hasOpts?shuffle(x.opts.map(String)):null,kind:hasOpts?'opts':(mark?'para':'line'),instr:(mark?T.instr:(hasOpts?(T.instr||''):(T.winstr||T.instr||''))).replace(/Tippe (.+?) an\.?$/,'Unterstreiche $1.')});
+    out.push({typ:x.typ,q:esc(GT.wahl(String(x.q))).replace(/___/g,'_____'),a:esc(a),opts:hasOpts?shuffle(x.opts.map(String)):null,kind:hasOpts?'opts':(mark?'para':'line'),instr:(mark?T.instr:(hasOpts?(T.instr||''):(T.winstr||T.instr||''))).replace(/Tippe (.+?) an\b/,'Wähle $1')});out[out.length-1].instr=GT.wahl(out[out.length-1].instr);
   });
-  if(!out.length)throw new Error('Die KI hat keine brauchbaren Aufgaben geliefert. Bitte nochmals versuchen.');
+  if(!out.length)throw new Error('Marty hat keine brauchbaren Aufgaben geliefert. Bitte nochmals versuchen.');
   return out.slice(0,wanted(S.cfg));
 }
 async function makeSheet(mode){
@@ -1180,7 +1183,7 @@ async function makeSheet(mode){
 function screenSheet(){
   const o=S.sheetOut;if(!o)return screenConfig();
   return '<div class="topbar"><h2 class="page" style="margin:0">'+(S.sheetFrom==='test'?'Übungsprüfung':'Übungsblatt')+': '+esc(o.title)+'</h2><div class="btnrow" style="margin:0"><button class="btn sm" data-a="back">‹ '+(S.sheetFrom==='test'?'Testvorbereitung':S.sheetFrom==='werk'?'Test-Werkstatt':'Einstellungen')+'</button>'+(S.sheetFrom==='werk'?'':'<button class="btn sm" data-a="mksheet" data-v="preview">'+(o.src==='ai'?'Neu erstellen':'Neu mischen')+'</button>')+'</div></div>'+
-   (o.src==='ai'?'<div class="callout noprint">Von der KI erstellt. Bitte die Aufgaben und Lösungen vor dem Einsatz kurz prüfen.</div>':'')+
+   (o.src==='ai'?'<div class="callout noprint">Von Marty erstellt. Bitte die Aufgaben und Lösungen vor dem Einsatz kurz prüfen.</div>':'')+
    '<div class="card"><b>🖨️ Drucken oder als PDF speichern</b><div class="btnrow" style="margin:.5rem 0 .2rem"><button class="btn primary" data-a="psheet" data-v="ws">Arbeitsblatt (PDF / Druck)</button><button class="btn" data-a="psheet" data-v="sol">Lösungsblatt (PDF / Druck)</button><button class="btn" data-a="psheet" data-v="both">Beides (PDF / Druck)</button></div><div class="muted" style="font-size:.85rem">Im Druckdialog bei «Drucker» die Option «Als PDF speichern» wählen.</div>'+
    '<b style="display:block;margin-top:.8rem">📝 Als Word-Datei (.docx) zum Anpassen</b><div class="btnrow" style="margin:.5rem 0 0"><button class="btn" data-a="dsheet" data-v="ws">Arbeitsblatt (.docx)</button><button class="btn" data-a="dsheet" data-v="sol">Lösungsblatt (.docx)</button><button class="btn" data-a="dsheet" data-v="both">Beides (.docx)</button></div></div>'+
    '<div class="card" style="background:#fff"><div class="muted" style="font-size:.8rem;margin-bottom:.4rem">Arbeitsblatt (Vorschau)</div>'+o.ws+'</div>'+
@@ -1188,7 +1191,7 @@ function screenSheet(){
 }
 function printSheet(w){
   const o=S.sheetOut;if(!o)return;
-  const kind=(S.sheetFrom==='test'?'Übungsprüfung':S.src==='ai'?'KI-Übungsblatt':'Übungsblatt');
+  const kind=(S.sheetFrom==='test'?'Übungsprüfung':S.src==='ai'?'Marty-Übungsblatt':'Übungsblatt');
   const a=wrapPrint(kind,o.title,o.ws),b=wrapPrint('Lösungsblatt',o.title,o.sol);
   doPrint(w==='ws'?a:w==='sol'?b:a+b);
 }
@@ -1210,7 +1213,8 @@ function testBuild(){
   testInit();const T=S.test,want=testWanted(),texts=[],pools=[];
   [...T.chs].filter(id=>GT.chapters[id]).forEach(id=>withCh(id,()=>{
     const v=visibleTasks().map(t=>Object.assign({},t,{_ch:id}));
-    texts.push(shuffle(v.filter(t=>t.lang)).slice(0,T.texts));
+    const m=loadSeen(),age=t=>m[seenKey(t)]||0;
+    texts.push(shuffle(v.filter(t=>t.lang)).sort((a,b)=>age(a)-age(b)).slice(0,T.texts));
     pools.push(balance(v.filter(t=>!t.lang)));
   }));
   const cap=Math.floor(want/2),tx=[];let k=0;
@@ -1248,7 +1252,7 @@ function tipsHTML(H){
   const m={};H.filter(h=>!h.ok).forEach(h=>{const c=h.t._ch,r=withCh(c,()=>(TY()[h.t.typ]||{}).ref);if(!r)return;const k=c+'|'+r,x=m[k]=m[k]||{c,r,n:0};x.n++;});
   const L=Object.values(m).sort((a,b)=>b.n-a.n).slice(0,6);
   if(!L.length)return '<div class="callout" style="margin:.8rem 0">🎉 Alles richtig. Es gibt nichts Besonderes zu wiederholen.</div>';
-  return '<h3>💡 Das solltest du anschauen</h3><p class="muted" style="margin:.2rem 0 .5rem">Hier hattest du Fehler. Tippe auf einen Abschnitt, dann siehst du die Theorie dazu.</p><div class="btnrow" style="margin:0 0 1.2rem">'+L.map(x=>{const R0=GT.chapters[x.c].REF.find(y=>y[0]===x.r);return '<button class="btn" data-a="tref" data-c="'+x.c+'" data-v="'+x.r+'">'+esc(GT.chapters[x.c].title)+' › '+esc(R0?R0[1]:x.r)+' ('+x.n+' Fehler)</button>';}).join('')+'</div>';
+  return '<h3>💡 Das solltest du anschauen</h3><p class="muted" style="margin:.2rem 0 .5rem">Hier hattest du Fehler. Wähle einen Abschnitt, dann siehst du die Theorie dazu.</p><div class="btnrow" style="margin:0 0 1.2rem">'+L.map(x=>{const R0=GT.chapters[x.c].REF.find(y=>y[0]===x.r);return '<button class="btn" data-a="tref" data-c="'+x.c+'" data-v="'+x.r+'">'+esc(GT.chapters[x.c].title)+' › '+esc(R0?R0[1]:x.r)+' ('+x.n+' Fehler)</button>';}).join('')+'</div>';
 }
 function screenTestSummary(){
   const R=S.R,H=R.hist;if(!R.t1)R.t1=Date.now();
@@ -1302,7 +1306,7 @@ async function openSettings(){
   document.querySelectorAll('#s-niv input').forEach(r=>r.checked=(r.value===(g.niv||S.niv)));
   $s('s-scale').value=String(g.scale!==undefined?g.scale:S.t.scale);$s('s-notes').checked=g.notes!==undefined?!!g.notes:S.t.notes;$s('s-school').value=g.school||'';
   KEYF.forEach(k=>{$s('k-'+k[0]).value='';$s('k-'+k[0]).disabled=!S.user;});$s('s-first').disabled=!S.user;
-  $s('s-kinfo').textContent=S.user?'Die Schlüssel werden wie im Sek Planer im Lehrerkonto gespeichert. Hast du sie dort schon hinterlegt, siehst du sie hier.':'Die KI-Schlüssel kannst du nur nach der Lehrer-Anmeldung eingeben. Die Demo speichert nichts im Konto.';
+  $s('s-kinfo').textContent=S.user?'Die Schlüssel werden wie im Sek Planer im Lehrerkonto gespeichert. Hast du sie dort schon hinterlegt, siehst du sie hier.':'Die Schlüssel für Marty kannst du nur nach der Lehrer-Anmeldung eingeben. Die Demo speichert nichts im Konto.';
   smsg('');S.sLoaded=false;$s('sreset').textContent='Übungsfortschritt löschen';S.sResetAsk=false;
   try{d.showModal();}catch(e){d.setAttribute('open','');}
   if(!S.user)return;
@@ -1322,20 +1326,20 @@ async function saveSettings(){
   S.niv=niv;S.t.scale=g.scale;S.t.notes=g.notes;S.cfg.types=null;
   let note='Gespeichert.';
   if(S.user){
-    if(!S.sLoaded){smsg('Allgemeine Einstellungen gespeichert. Die KI-Schlüssel wurden nicht geändert, weil die vorhandenen nicht geladen sind. Bitte Einstellungen neu öffnen.');b.disabled=false;render();return;}
+    if(!S.sLoaded){smsg('Allgemeine Einstellungen gespeichert. Die Schlüssel für Marty wurden nicht geändert, weil die vorhandenen nicht geladen sind. Bitte Einstellungen neu öffnen.');b.disabled=false;render();return;}
     const clean=v=>String(v||'').trim().replace(/^["']|["']$/g,'');
     const P=['gemini','claude','openai','mistral'],first=$s('s-first').value;
     const data={ownerUid:S.user.uid,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),preferredAi:first,aiOrder:[...new Set([first,...(S.aiOrderOld||[]).filter(x=>P.includes(x)),...P])]};
     KEYF.forEach(k=>{data[k[1]]=clean($s('k-'+k[0]).value);});
     try{await firebase.firestore().collection('sekSync').doc('apikeys_'+S.user.uid).set(data,{merge:true});}
-    catch(e){note='Allgemeine Einstellungen gespeichert, KI-Schlüssel nicht ('+(e.code||e.message)+').';smsg(note);b.disabled=false;render();return;}
+    catch(e){note='Allgemeine Einstellungen gespeichert, Schlüssel für Marty nicht ('+(e.code||e.message)+').';smsg(note);b.disabled=false;render();return;}
   }
   smsg(note,true);b.disabled=false;render();
 }
 function resetProgressAsk(){
   const b=$s('sreset');
-  if(!S.sResetAsk){S.sResetAsk=true;b.textContent='Wirklich löschen? Nochmals tippen';return;}
-  try{localStorage.removeItem(PK);localStorage.removeItem('gt-last');localStorage.removeItem('gt-errors');}catch(e){}
+  if(!S.sResetAsk){S.sResetAsk=true;b.textContent='Wirklich löschen? Nochmals drücken';return;}
+  try{localStorage.removeItem(PK);localStorage.removeItem('gt-last');localStorage.removeItem('gt-errors');localStorage.removeItem(SEEN);}catch(e){}
   S.sResetAsk=false;b.textContent='Gelöscht';render();
 }
 
@@ -1629,7 +1633,7 @@ function docxMerk(){const t=C().title;exportDocx([{html:C().merk(),title:t,sub:d
 function docxTeach(mode){const [name,inner]=teachInner(mode);const t=C().title;exportDocx([{html:inner,title:t,sub:docxSub(name)}],docxName(name,t));}
 function docxSheet(w){
   const o=S.sheetOut;if(!o)return;
-  const kind=(S.sheetFrom==='test'?'Übungsprüfung':S.src==='ai'?'KI-Übungsblatt':'Übungsblatt'),a={html:o.ws,title:o.title,sub:docxSub(kind)},b={html:o.sol,title:o.title,sub:docxSub('Lösungsblatt')};
+  const kind=(S.sheetFrom==='test'?'Übungsprüfung':S.src==='ai'?'Marty-Übungsblatt':'Übungsblatt'),a={html:o.ws,title:o.title,sub:docxSub(kind)},b={html:o.sol,title:o.title,sub:docxSub('Lösungsblatt')};
   exportDocx(w==='ws'?[a]:w==='sol'?[b]:[a,b],docxName(w==='ws'?kind:w==='sol'?'Loesungsblatt':kind+'_mit_Loesung',o.title));
 }
 document.addEventListener('input',e=>{if(e.target.id==='wfield'){const b=document.getElementById('checkBtn');if(b)b.disabled=!e.target.value.trim();}});
@@ -1698,6 +1702,8 @@ GT.ui={
  tip:t=>'<div class="callout tip">💡 '+t+'</div>',warn:t=>'<div class="callout warn">⚠️ '+t+'</div>',oopsBox:t=>'<div class="callout oops">✗ '+t+'</div>',
  deco:h=>String(h).replace(/<div class="callout"><b>(Merke|Tipp|Faustregel)/g,'<div class="callout tip">💡 <b>$1').replace(/<div class="callout"><b>(Wichtig|Achtung|Vorsicht|Aufpassen)/g,'<div class="callout warn">⚠️ <b>$1')
 };
+/* Satzanfang («… heisst …») gehört nicht zusätzlich zur Frage auf den Ausdruck */
+GT.starter=t=>!!(t.input&&t.prompt&&t.sent&&/…\s*$/.test(t.sent)&&!/class="gap"|___/.test(t.sent));
 GT.reveal=(label,inner)=>'<div><button class="btn sm" data-a="rev" data-l="'+label+'">'+label+'</button><div class="sol" hidden>'+inner+'</div></div>';
 GT.table=(head,rows,cls)=>'<div class="tw"><table class="'+(cls||'')+'"><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
 const ICONS={bestimmen:'🏷️',zuordnen:'🧲',anmalen:'🎨',einsetzen:'✏️',umformen:'🔁',frage:'❓',ersatz:'🔄',artikel:'📰',mehrzahl:'➕',gross:'🔠',komp:'⬆️',stufe:'📶',endung:'✍️',erkennen:'👀',wort:'🧱',personal:'🙋',possessiv:'🏠',praep:'📍',konj:'🔗',adverb:'💨',art:'🧩',rohform:'🔧',zaehlen:'🔢',glied:'🧱',probe:'🧪',satzart:'💬',zeichen:'❗',teilsatz:'🧩',nsart:'🏷️',gefuege:'🪢',komma:'✂️',ja:'✅',person:'🙋',stamm:'🌱',zeit:'🕒',zeitwahl:'🕒',markieren:'🖍️',text:'🔍',wissen:'💡'};
@@ -1705,7 +1711,7 @@ GT.chapter=function(d){
   const lvOf=x=>x.lv||1;
   const cats=Object.keys(d.cats);
   const catName=Object.fromEntries(cats.map(k=>[k,d.cats[k]]));
-  if(!d.types.markieren&&d.tasks.some(t=>t.typ==='markieren'))d.types.markieren={icon:'👆',label:'Im Satz antippen',short:'Die Wörter im Satz antippen',instr:'Tippe die Wörter an.',hint:'Lies den ganzen Satz und prüfe jedes Wort.',ref:d.sections[0].id};
+  if(!d.types.markieren&&d.tasks.some(t=>t.typ==='markieren'))d.types.markieren={icon:'👆',label:'Im Satz markieren',short:'Die Wörter im Satz markieren',instr:'Wähle die Wörter.',hint:'Lies den ganzen Satz und prüfe jedes Wort.',ref:d.sections[0].id};
   const TY={};Object.keys(d.types).forEach(k=>TY[k]=Object.assign({icon:ICONS[k],ref:d.sections[0].id,hint:d.hint||''},d.types[k]));
   let id=1;const TASKS=d.tasks.map(t=>Object.assign({id:id++,lv:t.lv||(t.stufe===3?2:1),cats:t.cats||[cats[0]]},t));
   const SECX=({
@@ -1731,7 +1737,7 @@ GT.chapter=function(d){
     if(h.indexOf('data-w="try"')>=0)return '';
     const u=s.uebung||{},tp=u.tap;
     if(tp){if(!TY.markieren||!TASKS.some(t=>t.typ==='markieren'&&t.gl===tp.own&&t.lv<=lv()))return '';
-      return '<div class="card uebox noprint nopill" style="margin-top:1rem"><h3 style="margin-top:0">Probier es aus</h3><div class="uechips"><button class="btn sm on" data-a="uetype" data-t="markieren" data-ans="'+tp.own+'">👆 '+tp.own+' im Satz antippen</button>'+(tp.all.length>1?'<button class="btn sm" data-a="uepaint">🎨 Alle bisherigen anmalen</button>':'')+'</div>'+GT.tryW('markieren','',tp.own)+(tp.all.length>1?'<div class="try sgp" data-w="sgpaint" data-known="'+tp.all.join(',')+'" hidden></div>':'')+'</div>';}
+      return '<div class="card uebox noprint nopill" style="margin-top:1rem"><h3 style="margin-top:0">Probier es aus</h3><div class="uechips"><button class="btn sm on" data-a="uetype" data-t="markieren" data-ans="'+tp.own+'">👆 '+tp.own+' im Satz wählen</button>'+(tp.all.length>1?'<button class="btn sm" data-a="uepaint">🎨 Alle bisherigen anmalen</button>':'')+'</div>'+GT.tryW('markieren','',tp.own)+(tp.all.length>1?'<div class="try sgp" data-w="sgpaint" data-known="'+tp.all.join(',')+'" hidden></div>':'')+'</div>';}
     let cats=u.cats||'',types=u.types?String(u.types).split(','):null,ans=u.ans||'',tapc=[];
     const m=d.noExSlide?undefined:SECX[s.id];if(m!==undefined){const a=m.split('|');cats=a[0]||'';types=a[1]?a[1].split(','):null;if(a[2])tapc=a[2].split(';');}
     if(!cats&&!types&&!s.uebung&&!tapc.length)return '';
@@ -1745,7 +1751,7 @@ GT.chapter=function(d){
     const rest=tapT?okT.filter(k=>k!==tapT):okT;
     const btn=(k,on,aa)=>'<button class="btn sm'+(on?' on':'')+'" data-a="uetype" data-t="'+k+'" data-ans="'+aa+'">'+(TY[k].icon||'')+' '+(TY[k].label||k)+'</button>';
     let bs=[];
-    tapc.forEach((c,i)=>bs.push('<button class="btn sm'+(i===0?' on':'')+'" data-a="uetype" data-t="markieren" data-ans="'+c+'">👆 '+c+' im Satz antippen</button>'));
+    tapc.forEach((c,i)=>bs.push('<button class="btn sm'+(i===0?' on':'')+'" data-a="uetype" data-t="markieren" data-ans="'+c+'">👆 '+c+' im Satz wählen</button>'));
     if(tapT)bs.push(btn(tapT,true,ans));
     const hasTap=bs.length>0;
     if(rest.length>1)bs.push('<button class="btn sm'+(hasTap?'':' on')+'" data-a="uetype" data-t="'+rest.join(',')+'" data-ans="'+ans+'">Alle Aufgaben</button>');
@@ -1773,13 +1779,13 @@ GT.chapter=function(d){
      if(!s.uebung)return [base];
      const u=s.uebung,tys=String(u.types).split(',').filter(k=>TY[k]);
      const tp=u.tap&&TY.markieren&&TASKS.some(t=>t.typ==='markieren'&&t.gl===u.tap.own)?u.tap:null,A0=u.ans||'';
-     const chips=(tp?'<div class="uechips"><button class="btn sm on" data-a="uetype" data-t="markieren" data-ans="'+tp.own+'">👆 '+tp.own+' im Satz antippen</button>'+(tp.all.length>1?'<button class="btn sm" data-a="uepaint">🎨 Alle bisherigen anmalen</button>':'')+(tys.length>1?'<button class="btn sm" data-a="uetype" data-t="'+tys.join(',')+'" data-ans="'+A0+'">Alle Aufgaben</button>':'')+tys.map(k=>'<button class="btn sm" data-a="uetype" data-t="'+k+'" data-ans="'+A0+'">'+(TY[k].icon||'')+' '+TY[k].label+'</button>').join('')+'</div>':
+     const chips=(tp?'<div class="uechips"><button class="btn sm on" data-a="uetype" data-t="markieren" data-ans="'+tp.own+'">👆 '+tp.own+' im Satz wählen</button>'+(tp.all.length>1?'<button class="btn sm" data-a="uepaint">🎨 Alle bisherigen anmalen</button>':'')+(tys.length>1?'<button class="btn sm" data-a="uetype" data-t="'+tys.join(',')+'" data-ans="'+A0+'">Alle Aufgaben</button>':'')+tys.map(k=>'<button class="btn sm" data-a="uetype" data-t="'+k+'" data-ans="'+A0+'">'+(TY[k].icon||'')+' '+TY[k].label+'</button>').join('')+'</div>':
        (tys.length>1?'<div class="uechips"><button class="btn sm on" data-a="uetype" data-t="'+tys.join(',')+'" data-ans="'+A0+'">Alle Aufgaben</button>'+tys.map(k=>'<button class="btn sm" data-a="uetype" data-t="'+k+'" data-ans="'+A0+'">'+(TY[k].icon||'')+' '+TY[k].label+'</button>').join('')+'</div>':''));
      return [base,{id:s.id+'-ue',title:'Übung: '+(u.title||s.short||s.title),min:u.min||5,lv:u.lv||s.lv,p:'',note:u.note||'Gemeinsam vorne lösen: Klasse antworten lassen, Antwort begründen, dann «Nächste Aufgabe». Oben kann man den Aufgabentyp wählen.',
        html:()=>'<div class="noprint uebox"><div class="callout info" style="margin:0 0 .8rem">👩‍🏫 <b>Gemeinsam üben:</b> Eine Aufgabe nach der anderen. Antwort begründen lassen, dann «Nächste Aufgabe».</div>'+chips+(tp?GT.tryW('markieren','',tp.own)+(tp.all.length>1?'<div class="try sgp" data-w="sgpaint" data-known="'+tp.all.join(',')+'" hidden></div>':''):GT.tryW(tys.join(','),u.cats,u.ans))+'</div>'}];})))
    .concat(ex.length?[{id:'uebungen',printOnly:d.noExSlide,title:'Gemeinsame Übungen',min:12,p:'u',note:'Einzel- oder Partnerarbeit, danach Lösung einblenden. Jede Antwort begründen lassen. Dieselbe Folie gibt es als Übungsblatt zum Drucken.',html:exLive}]:[])
    .concat([{id:'merkblatt',title:'Merkblatt',min:4,p:'hm',note:'Als Merkblatt drucken (Menü «Merkblatt drucken») oder abschreiben lassen.',html:()=>d.merk()},
-            {id:'check',title:'Abschluss-Check',min:5,p:'',note:'Als Exit-Ticket einzeln lösen lassen. Das Ergebnis zeigt, wo noch Lücken sind.',html:()=>'<p class="lead">'+(d.tryTypes?'Trenne die Satzglieder.':'Tippe jeweils die richtige Antwort.')+'</p>'+[1,2,3,4].map(()=>GT.tryW(tryAll,d.checkCats)).join('')}]);
+            {id:'check',title:'Abschluss-Check',min:5,p:'',note:'Als Exit-Ticket einzeln lösen lassen. Das Ergebnis zeigt, wo noch Lücken sind.',html:()=>'<p class="lead">'+(d.tryTypes?'Trenne die Satzglieder.':'Wähle jeweils die richtige Antwort.')+'</p>'+[1,2,3,4].map(()=>GT.tryW(tryAll,d.checkCats)).join('')}]);
   const allT=Object.keys(d.types);
   const PRESETS=[['Alles gemischt','Alle Aufgabentypen',allT]].concat(allT.slice(0,3).map(k=>[d.types[k].label,d.types[k].short||'Nur dieser Typ',[k]]));
   if(d.css){const st=document.createElement('style');st.textContent=d.css;document.head.appendChild(st);}
@@ -1869,7 +1875,8 @@ GT.__test={askKI,KI_ON,S,poolFor,render,visibleTasks,slidesVis,C,altFor,pickMode
 <script src="chapters/niveau-a.js"></script>
 <script src="chapters/glossar.js"></script>
 <script src="chapters/langtext.js"></script>
-<script src="chapters/satzlehre-bereinigen.js"></script>
+<script src="chapters/satzlehre-bereinigen.js"></script><script src="chapters/mehr-aufgaben.js"></script>
+<script src="chapters/feinschliff.js"></script>
 <script src="werkstatt.js"></script>
 <script>if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&!/[?&]demo/.test(location.search)){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 GT.start();</script>

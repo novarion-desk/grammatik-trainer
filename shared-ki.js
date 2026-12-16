@@ -14,9 +14,9 @@
     if (o.messages) body.messages = o.messages; else body.user = o.user || '';
     var r;
     try { r = await fetch(URL_ASK, { method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); }
-    catch (e) { throw new Error('Gemeinsamer KI-Zugang nicht erreichbar (keine Verbindung).'); }
+    catch (e) { throw new Error('Marty ist nicht erreichbar (keine Verbindung).'); }
     var j = {}; try { j = await r.json(); } catch (e) {}
-    if (!r.ok || !j.answer) { var err = new Error(j.error || 'Gemeinsamer KI-Zugang nicht erreichbar (' + r.status + ').'); err.status = r.status; throw err; }
+    if (!r.ok || !j.answer) { var err = new Error(j.error || 'Marty ist nicht erreichbar (' + r.status + ').'); err.status = r.status; throw err; }
     return j;   // { answer, model, used, limit }
   }
   window.SharedKI = { ask: ask, available: available, url: URL_ASK };

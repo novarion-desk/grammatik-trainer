@@ -250,7 +250,7 @@ task.push=_p0;
 ['*Warum kommst du zu spät?',1,'Fragewort: Warum. Es fragt nach dem Grund.'],
 ['*Wo wohnt deine Grossmutter?',2,'Fragewort: Wo. Es fragt nach dem Ort.'],
 ['*Wie lange dauert die Pause?',2,'Fragewort: Wie (lange). Es fragt nach der Dauer.']
-].forEach(m=>{const raw=m[0].split(' '),targets=[];raw.forEach((w,i)=>{if(w[0]==='*')targets.push(i);});task.push({typ:'markieren',stufe:m[1],lv:1,cats:['sg1'],gl:'Fragewort',tokens:raw.map(w=>w.replace(/^\*/,'')),targets,instr:'Tippe das Fragewort an.',why:m[2]});});
+].forEach(m=>{const raw=m[0].split(' '),targets=[];raw.forEach((w,i)=>{if(w[0]==='*')targets.push(i);});task.push({typ:'markieren',stufe:m[1],lv:1,cats:['sg1'],gl:'Fragewort',tokens:raw.map(w=>w.replace(/^\*/,'')),targets,instr:'Wähle das Fragewort.',why:m[2]});});
 GT.chapter({id:'satzarten',teil:'satz',nr:5,title:'Satzarten und Satzbau',big:'Aussage, Frage, Aufforderung',desc:'Grundfunktionen, einfacher und zusammengesetzter Satz, Satzfragment',
  ex:'«Kommst du mit?» · «Komm mit!» · «Wie schön!»',
  goals:['Ich kenne die drei Grundfunktionen der Rede: Aussage, Frage, Aufforderung.','Ich setze das richtige Satzzeichen und forme Sätze um.','Ich erkenne einfache und zusammengesetzte Sätze und zähle die Personalformen.','Ich erkenne Satzfragmente und baue sie zu ganzen Sätzen aus.'],

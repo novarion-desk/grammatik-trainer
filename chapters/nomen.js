@@ -105,7 +105,7 @@ const M=[
 ];
 M.forEach(m=>{
   const raw=m[0].split(' '),tokens=raw.map(w=>w.replace(/^\*/,'')),targets=[];raw.forEach((w,i)=>{if(w[0]==='*')targets.push(i);});
-  task.push({typ:'markieren',stufe:m[1],lv:m[1]===3?2:1,cats:['sg3'],tokens,targets,instr:'Tippe alle Nomen an (auch nominalisierte).',why:m[2]});
+  task.push({typ:'markieren',stufe:m[1],lv:m[1]===3?2:1,cats:['sg3'],tokens,targets,instr:'Wähle alle Nomen (auch nominalisierte).',why:m[2]});
 });
 
 
@@ -119,7 +119,7 @@ const TX=[
 ];
 TX.forEach(m=>{
   const raw=m[0].split(' '),tokens=raw.map(w=>w.replace(/^\*/,'')),targets=[];raw.forEach((w,i)=>{if(w[0]==='*')targets.push(i);});
-  task.push({typ:'text',stufe:m[1],lv:m[1]===3?2:1,cats:['sg3'],tokens,targets,instr:'Tippe alle Nomen im Text an (auch nominalisierte).',why:m[2]});
+  task.push({typ:'text',stufe:m[1],lv:m[1]===3?2:1,cats:['sg3'],tokens,targets,instr:'Wähle alle Nomen im Text (auch nominalisierte).',why:m[2]});
 });
 
 
@@ -168,7 +168,7 @@ const EN=[
 ['Das Schiff *Titanic fuhr über den *Atlantik. Der *Rhein fliesst durch *Basel.',2,'Eigennamen: Titanic (Schiff), Atlantik (Meer), Rhein (Fluss), Basel (Ort).']
 ];
 EN.forEach(m=>{const raw=m[0].split(' '),tokens=raw.map(w=>w.replace(/^\*/,'')),targets=[];raw.forEach((w,i)=>{if(w[0]==='*')targets.push(i);});
-  task.push({typ:'markieren',stufe:m[1],lv:1,cats:['sg4'],tokens,targets,instr:'Tippe alle Eigennamen an.',why:m[2]});});
+  task.push({typ:'markieren',stufe:m[1],lv:1,cats:['sg4'],tokens,targets,instr:'Wähle alle Eigennamen.',why:m[2]});});
 
 /* ---- NEU: Homonyme ---- */
 const HO=[
@@ -290,7 +290,7 @@ const EX=[
 ];
 const merk=()=>T(['Thema','Merksatz'],[['Erkennen','Artikelprobe: der, die, das, ein, eine. Nomen schreibt man gross.'],['Geschlecht','männlich der · weiblich die · sächlich das. Lerne Nomen mit Artikel.'],['Endungen','-ung, -heit, -keit, -schaft, -in → die · -chen, -lein → das'],['Mehrzahl','-e, -e mit Umlaut, -er, -n/-en, -s, nur Umlaut, gleich'],['Gross','Verben und Adjektive werden nach Artikel, beim/zum/im, etwas, nichts, viel, alles zu Nomen.'],['Arten','Nomen nennen Lebewesen, Dinge, Gedachtes · Eigennamen und Gattungsnamen'],['Zusammensetzung','Das letzte Wort bestimmt den Artikel: das Haus → das Schulhaus.'],['Homonyme','Gleiche Schreibung oder Aussprache, andere Bedeutung: die Bank, der See / die See'],['Nur Einzahl / Mehrzahl','Durst, Geduld · Ferien, Eltern'],['Fachwörter','Nomen = Hauptwort · Artikel = Begleiter · Genus = Geschlecht · Numerus = Zahl · Kasus = Fall · deklinieren']]);
 const UEM={'genus':{types:'artikel',cats:'sg1'},'zahl':{types:'mehrzahl,singpl',cats:'sg2'},'gross':{types:'gross',cats:'sg3'},'homonyme':{types:'homonym',cats:'sg5'}};SECS.forEach(s=>{if(UEM[s.id]&&!s.uebung)s.uebung=Object.assign({},UEM[s.id]);});
-if(GT.wg)GT.wg.tasks(task,{n:320,kinds:{basic:5,konj:1,pers:1},opt:{pron:.2,adj:.4,det:{def:.55,indef:.35,poss:.1}},classes:[{gl:'Nomen',cats:['sg3'],lv:1},{gl:'Artikel',cats:['sg1'],lv:1,instr:'Tippe alle Artikel an.'}],perClass:34});
+if(GT.wg)GT.wg.tasks(task,{n:320,kinds:{basic:5,konj:1,pers:1},opt:{pron:.2,adj:.4,det:{def:.55,indef:.35,poss:.1}},classes:[{gl:'Nomen',cats:['sg3'],lv:1},{gl:'Artikel',cats:['sg1'],lv:1,instr:'Wähle alle Artikel.'}],perClass:34});
 /* ---- Erweiterung 23.11.2026 ---- */
 (function(){
 const _p0=task.push.bind(task),_have=new Set(task.map(t=>(t.prompt||'')+'|'+(t.sent||'')+'|'+t.answer));
@@ -315,10 +315,10 @@ GT.chapter({id:'nomen',teil:'wort',nr:2,title:'Nomen',big:'Der Hund, die Katze, 
  types:{artikel:{winstr:'Schreibe den passenden Artikel.',label:'Artikel einsetzen',short:'der, die oder das',instr:'Welcher Artikel passt?',hint:'Prüfe die Endung (-ung, -chen …) und denke an die Hilfen in der Theorie.',ref:'genus'},
   mehrzahl:{winstr:'Schreibe die Mehrzahl.',label:'Mehrzahl bilden',short:'Einzahl und Mehrzahl',instr:'Wähle die richtige Mehrzahl.',hint:'Denke an die Pluralendungen: -e, -er, -en, -s, Umlaut.',ref:'zahl'},
   gross:{winstr:'Schreibe das Wort richtig: gross oder klein.',label:'Gross oder klein',short:'Nominalisierung',instr:'Welche Schreibweise ist richtig?',hint:'Suche ein Signalwort: Artikel, beim, zum, etwas, nichts, viel, alles.',ref:'gross'},
-  text:{icon:'🔍',label:'Nomen im Text',short:'Alle Nomen in einem Text finden',instr:'Tippe alle Nomen im Text an (auch nominalisierte).',hint:'Artikelprobe: Kann ein Artikel davor stehen?',ref:'merkmale'},
+  text:{icon:'🔍',label:'Nomen im Text',short:'Alle Nomen in einem Text finden',instr:'Wähle alle Nomen im Text (auch nominalisierte).',hint:'Artikelprobe: Kann ein Artikel davor stehen?',ref:'merkmale'},
   bilden:{icon:'🛠️',label:'Nomen bilden',short:'Aus Verben und Adjektiven Nomen machen',instr:'Schreibe das Nomen.',hint:'Nomen enden oft auf -ung, -heit, -keit oder entstehen aus dem Verb.',ref:'gross'},
   einzahl:{icon:'1️⃣',label:'Einzahl bilden',short:'Von der Mehrzahl zur Einzahl',instr:'Schreibe die Einzahl.',hint:'Wie heisst das Wort, wenn es nur ein Ding ist?',ref:'zahl'},
-  markieren:{label:'Nomen markieren',short:'Alle Nomen finden',instr:'Tippe alle Nomen an.',hint:'Artikelprobe: Kann ein Artikel davor stehen?',ref:'merkmale'},
+  markieren:{label:'Nomen markieren',short:'Alle Nomen finden',instr:'Wähle alle Nomen.',hint:'Artikelprobe: Kann ein Artikel davor stehen?',ref:'merkmale'},
   wissen:{label:'Wissen',short:'Begriffe und Regeln',instr:'Wähle die richtige Antwort.',hint:'Schau in der Theorie nach.',ref:'arten'},
   begriff:{icon:'📚',label:'Fachbegriffe wählen',short:'Fremdwort und deutsches Wort',instr:'Wähle den richtigen Begriff.',hint:'Schau im Überblick der Fachbegriffe nach.',ref:'fachbegriffe'},
   begriffin:{icon:'⌨️',label:'Fachbegriffe schreiben',short:'Den Fachbegriff selber schreiben',instr:'Schreibe den Fachbegriff. Achte auf Gross- und Kleinschreibung.',hint:'Nomen schreibt man gross, Verben klein.',ref:'fachbegriffe'},

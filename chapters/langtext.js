@@ -1,5 +1,5 @@
 /* Lange Texte: in den Wortlehre-Kapiteln gibt es zusätzlich eine eigene Übung mit einem längeren Text.
-   Wortarten: alle Wortarten anmalen. Nomen, Verb, Adjektiv, Pronomen, Partikel: alle Wörter dieser Wortart antippen. */
+   Wortarten: alle Wortarten anmalen. Nomen, Verb, Adjektiv, Pronomen, Partikel: alle Wörter dieser Wortart wählen. */
 (function(){
 'use strict';
 const GT=window.GT;if(!GT||!GT.chapters)return;
@@ -39,15 +39,15 @@ const TXT=[
 const parse=a=>a.split(' ').map(w=>{const i=w.indexOf('|');const m=w.slice(i+1).match(/^([a-z]+)(.*)$/);return{t:w.slice(0,i)+m[2],f:m[1]};});
 const nextId=c=>c.TASKS.reduce((m,t)=>Math.max(m,t.id||0),0)+1;
 const WA={wortarten:{f:null,type:'anmalenlang'}};
-const SINGLE={nomen:{f:'nomen',cat:'sg3',instr:'Tippe alle Nomen im Text an (auch nominalisierte).',lab:'Nomen'},
-  verb:{f:'verb',cat:'sg4',instr:'Tippe alle Verben im Text an.',lab:'Verben'},
-  adjektiv:{f:'adj',cat:'sg3',instr:'Tippe alle Adjektive im Text an.',lab:'Adjektive'},
-  pronomen:{f:'pron',cat:'sg2',instr:'Tippe alle Pronomen im Text an (auch Artikel).',lab:'Pronomen'},
-  partikel:{f:'part',cat:'sg4',instr:'Tippe alle Partikel im Text an (Präpositionen, Konjunktionen, Adverbien).',lab:'Partikel'}};
+const SINGLE={nomen:{f:'nomen',cat:'sg3',instr:'Wähle alle Nomen im Text (auch nominalisierte).',lab:'Nomen'},
+  verb:{f:'verb',cat:'sg4',instr:'Wähle alle Verben im Text.',lab:'Verben'},
+  adjektiv:{f:'adj',cat:'sg3',instr:'Wähle alle Adjektive im Text.',lab:'Adjektive'},
+  pronomen:{f:'pron',cat:'sg2',instr:'Wähle alle Pronomen im Text (auch Artikel).',lab:'Pronomen'},
+  partikel:{f:'part',cat:'sg4',instr:'Wähle alle Partikel im Text (Präpositionen, Konjunktionen, Adverbien).',lab:'Partikel'}};
 /* Wortarten: alle Wortarten im langen Text anmalen */
 (function(){
   const c=GT.chapters.wortarten;if(!c)return;
-  c.TYPES.anmalenlang={icon:'📄',label:'Langer Text anmalen',short:'Alle Wortarten in einem längeren Text anmalen',instr:'Wähle eine Wortart und tippe alle passenden Wörter im Text an. Male jedes Wort an.',hint:'Wende bei jedem Wort die Probe an: Artikelprobe, Konjugationsprobe, Steigerung. Unveränderliche Wörter sind Partikel.',ref:'proben'};
+  c.TYPES.anmalenlang={icon:'📄',label:'Langer Text anmalen',short:'Alle Wortarten in einem längeren Text anmalen',instr:'Wähle eine Wortart und wähle alle passenden Wörter im Text. Male jedes Wort an.',hint:'Wende bei jedem Wort die Probe an: Artikelprobe, Konjugationsprobe, Steigerung. Unveränderliche Wörter sind Partikel.',ref:'proben'};
   TXT.forEach(a=>{
     const parts=parse(a[1]),cats=[...new Set(parts.map(p=>p.f))];
     c.TASKS.push({id:nextId(c),typ:'anmalenlang',stufe:a[0],lv:a[0]===3?2:1,cats,parts,sent:'',lang:true,why:parts.map(p=>p.t.replace(/[.,]$/,'')+' → '+c.catName[p.f]).join(' · ')});
@@ -79,7 +79,7 @@ const SINGLE={nomen:{f:'nomen',cat:'sg3',instr:'Tippe alle Nomen im Text an (auc
 [3,"[Anna|nom] sitzt [im Park|dat] und liest [ein Buch|akk]. Plötzlich läuft [ein Eichhörnchen|nom] [auf den Weg|akk]. [Anna|nom] gibt [dem Tier|dat] [eine Nuss|akk]. [Das Eichhörnchen|nom] klettert [auf einen Baum|akk] und frisst [die Nuss|akk] [auf dem Ast|dat]."],
 [3,"[Die Schülerin|nom] hilft [ihrem Lehrer|dat] [bei der Arbeit|dat]. Sie trägt [die Hefte|akk] [der Klasse|gen] [ins Zimmer|akk]. [Der Lehrer|nom] dankt [der Schülerin|dat] [für ihre Hilfe|akk]. [Mit dem Lob|dat] [des Lehrers|gen] ist [die Schülerin|nom] zufrieden."]
   ];
-  c.TYPES.anmalenlang={icon:'📄',label:'Fälle im langen Text',short:'Die Fälle der Nomen in einem längeren Text bestimmen',instr:'Wähle einen Fall und tippe jede Nomengruppe im Text an. Die Präposition gehört zur Gruppe.',hint:'Finde zuerst das Verb und frage von dort aus: Wer oder was? Wen oder was? Wem? Wessen? Bei Präpositionen entscheidet die Präposition. Wechselpräpositionen: Wo? → Dativ, Wohin? → Akkusativ.',ref:'proben'};
+  c.TYPES.anmalenlang={icon:'📄',label:'Fälle im langen Text',short:'Die Fälle der Nomen in einem längeren Text bestimmen',instr:'Wähle einen Fall und wähle jede Nomengruppe im Text. Die Präposition gehört zur Gruppe.',hint:'Finde zuerst das Verb und frage von dort aus: Wer oder was? Wen oder was? Wem? Wessen? Bei Präpositionen entscheidet die Präposition. Wechselpräpositionen: Wo? → Dativ, Wohin? → Akkusativ.',ref:'proben'};
   const re=/\[([^\]|]+)\|(nom|gen|dat|akk)\]([.,!?;:]*)/g;
   FT.forEach(a=>{
     const txt=a[1],parts=[];let last=0,m;re.lastIndex=0;
@@ -120,13 +120,13 @@ const brParse=(txt,keys)=>{
 [3,"[Wegen des Regens|ad] [muss|pr] [die Klasse|sj] [im Schulhaus|ad] [bleiben|pr]. [Der Hauswart|sj] [hat|pr] [den Kindern|da] [Tee|ak] [gebracht|pr]. [Alle|sj] [danken|pr] [ihm|da] [herzlich|ad]."],
 [2,"[Die Klasse|sj] [wartet|pr] [vor der Schule|ad] [auf den Bus|pg]. [Mia|sj] [denkt|pr] [an die Ferien|pg]. [Ihr Freund|sj] [hilft|pr] [ihr|da] [am Samstag|ad]."]
   ];
-  c.TYPES.anmalenlang={icon:'📄',label:'Satzglieder im langen Text',short:'Alle Satzglieder in einem längeren Text bestimmen',instr:'Wähle ein Satzglied und tippe alle passenden Wortgruppen im Text an.',hint:'Finde zuerst das Prädikat (alle verbalen Teile). Frage dann: Wer oder was? Wen oder was? Wem? Wessen? Verlangt das Verb die Präposition? Dann Präpositionalgefüge, sonst Adverbiale.',ref:(c.TYPES.glied||c.TYPES.markieren||{}).ref};
+  c.TYPES.anmalenlang={icon:'📄',label:'Satzglieder im langen Text',short:'Alle Satzglieder in einem längeren Text bestimmen',instr:'Wähle ein Satzglied und wähle alle passenden Wortgruppen im Text.',hint:'Finde zuerst das Prädikat (alle verbalen Teile). Frage dann: Wer oder was? Wen oder was? Wem? Wessen? Verlangt das Verb die Präposition? Dann Präpositionalgefüge, sonst Adverbiale.',ref:(c.TYPES.glied||c.TYPES.markieren||{}).ref};
   ST.forEach(a=>{
     const parts=brParse(a[1],BK),cats=['sg2'];
     c.TASKS.push({id:nextId(c),typ:'anmalenlang',stufe:a[0],lv:a[0]===3?2:1,cats,parts,sent:'',lang:true,brushKeys:BK,brushNames:BN,why:parts.filter(p=>p.f).map(p=>p.t.replace(/[.,!?;:]$/,'')+' → '+BN[p.f]).join(' · ')});
   });
 })();
-/* Kommasetzung im langen Text: Kommastellen antippen. Nur Pflichtkommas (Aufzählung, Nebensatz, aber/denn/sondern, Relativsatz, Anrede, um … zu). Komma vor «und»/«oder» in Aufzählungen: keines. */
+/* Kommasetzung im langen Text: Kommastellen wählen. Nur Pflichtkommas (Aufzählung, Nebensatz, aber/denn/sondern, Relativsatz, Anrede, um … zu). Komma vor «und»/«oder» in Aufzählungen: keines. */
 (function(){
   const c=GT.chapters.komma;if(!c)return;
   const KT=[
@@ -150,7 +150,7 @@ const brParse=(txt,keys)=>{
   });
 })();
 /* Nebensätze im langen Text: [Nebensatz|Art]. nk = Konjunktionalsatz, nr = Relativsatz, nf = indirekter Fragesatz, nu = uneingeleiteter Nebensatz.
-   Nebensatz-Kapitel: Art anmalen. Hauptsatz-Nebensatz-Kapitel: alle Wörter der Nebensätze antippen (ohne uneingeleitete Nebensätze). Keine Infinitiv- oder Partizipialsätze. */
+   Nebensatz-Kapitel: Art anmalen. Hauptsatz-Nebensatz-Kapitel: alle Wörter der Nebensätze wählen (ohne uneingeleitete Nebensätze). Keine Infinitiv- oder Partizipialsätze. */
 (function(){
   const NS=[
 [1,"Ich bleibe zu Hause, [weil ich krank bin|nk]. Mein Bruder, [der in der Schule ist|nr], bringt mir die Aufgaben. Er fragt, [ob ich Hunger habe|nf]."],
@@ -173,27 +173,27 @@ const brParse=(txt,keys)=>{
   (function(){
     const c=GT.chapters.nsarten;if(!c)return;
     const BK=['nk','nr','nf','nu'],BN={nk:'Konjunktionalsatz',nr:'Relativsatz',nf:'Indirekter Fragesatz',nu:'Uneingeleiteter Nebensatz'};
-    c.TYPES.anmalenlang={icon:'📄',label:'Nebensätze im langen Text',short:'Die Nebensätze in einem längeren Text nach Art bestimmen',instr:'Wähle eine Nebensatzart und tippe jeden Nebensatz im Text an. Die Hauptsätze bleiben unbemalt.',hint:'Konjunktionalsatz: beginnt mit einer Konjunktion (weil, dass, wenn). Relativsatz: beginnt mit der / die / das und erklärt ein Nomen. Indirekter Fragesatz: beginnt mit ob oder einem Fragewort. Uneingeleitet: ohne Einleitewort.',ref:(c.TYPES.form||{}).ref};
+    c.TYPES.anmalenlang={icon:'📄',label:'Nebensätze im langen Text',short:'Die Nebensätze in einem längeren Text nach Art bestimmen',instr:'Wähle eine Nebensatzart und wähle jeden Nebensatz im Text. Die Hauptsätze bleiben unbemalt.',hint:'Konjunktionalsatz: beginnt mit einer Konjunktion (weil, dass, wenn). Relativsatz: beginnt mit der / die / das und erklärt ein Nomen. Indirekter Fragesatz: beginnt mit ob oder einem Fragewort. Uneingeleitet: ohne Einleitewort.',ref:(c.TYPES.form||{}).ref};
     NS.forEach(a=>{
       const parts=brParse(a[1],BK);
       c.TASKS.push({id:nextId(c),typ:'anmalenlang',stufe:a[0],lv:a[0]===3?2:1,cats:['sg1'],parts,sent:'',lang:true,brushKeys:BK,brushNames:BN,why:parts.filter(p=>p.f).map(p=>p.t.replace(/[.,!?;:]$/,'')+' → '+BN[p.f]).join(' · ')});
     });
   })();
-  /* Hauptsatz und Nebensatz: alle Nebensätze antippen */
+  /* Hauptsatz und Nebensatz: alle Nebensätze wählen */
   (function(){
     const c=GT.chapters['hs-ns'];if(!c)return;
-    c.TYPES.textlang={icon:'📄',label:'Nebensätze im langen Text',short:'Alle Nebensätze in einem längeren Text finden',instr:'Tippe alle Wörter der Nebensätze im Text an.',hint:'Ein Nebensatz beginnt mit einem Einleitewort (Konjunktion oder Relativpronomen) und hat das Verb am Schluss.',ref:(c.TYPES.markieren||{}).ref};
+    c.TYPES.textlang={icon:'📄',label:'Nebensätze im langen Text',short:'Alle Nebensätze in einem längeren Text finden',instr:'Wähle alle Wörter der Nebensätze im Text.',hint:'Ein Nebensatz beginnt mit einem Einleitewort (Konjunktion oder Relativpronomen) und hat das Verb am Schluss.',ref:(c.TYPES.markieren||{}).ref};
     NS.filter(a=>!/\|nu\]/.test(a[1])).concat(HN).forEach(a=>{
       const tokens=[],targets=[];
       const re=/\[([^\]|]+)\|[a-z]+\]|(\S+)/g;let m;
       /* Text Wort für Wort zerlegen: Wörter in Klammern sind Ziele */
       const txt=a[1].replace(/\[([^\]|]+)\|[a-z]+\]/g,(x,g)=>g.split(' ').map(w=>'\u0001'+w).join(' '));
       txt.split(/\s+/).filter(Boolean).forEach(w=>{if(w[0]==='\u0001'){targets.push(tokens.length);tokens.push(w.slice(1));}else tokens.push(w);});
-      c.TASKS.push({id:nextId(c),typ:'textlang',stufe:a[0],lv:a[0]===3?2:1,cats:['sg1'],tokens,targets,instr:'Tippe alle Wörter der Nebensätze im Text an.',lang:true,why:targets.map(i=>tokens[i]).join(' ')});
+      c.TASKS.push({id:nextId(c),typ:'textlang',stufe:a[0],lv:a[0]===3?2:1,cats:['sg1'],tokens,targets,instr:'Wähle alle Wörter der Nebensätze im Text.',lang:true,why:targets.map(i=>tokens[i]).join(' ')});
     });
   })();
 })();
-/* Nomen, Verb, Adjektiv, Pronomen, Partikel: langer Text, alle Wörter der Wortart antippen */
+/* Nomen, Verb, Adjektiv, Pronomen, Partikel: langer Text, alle Wörter der Wortart wählen */
 Object.keys(SINGLE).forEach(id=>{
   const c=GT.chapters[id],S=SINGLE[id];if(!c)return;
   c.TYPES.textlang={icon:'📄',label:S.lab+' im langen Text',short:'Alle '+S.lab+' in einem längeren Text finden',instr:S.instr,hint:(c.TYPES.text&&c.TYPES.text.hint)||'Wende die Probe an.',ref:(c.TYPES.text&&c.TYPES.text.ref)||c.TYPES.markieren&&c.TYPES.markieren.ref};
@@ -204,12 +204,12 @@ Object.keys(SINGLE).forEach(id=>{
   });
 });
 /* Partikel: langer Text, jede Partikelart hat eine eigene Farbe (Präposition, Konjunktion, Adverb, Interjektion).
-   Alle Wörter lassen sich antippen (auch «Kein Partikel»). Die Texte sind unmarkiert gespeichert und werden mit einer Wortliste automatisch bestimmt.
+   Alle Wörter lassen sich wählen (auch «Kein Partikel»). Die Texte sind unmarkiert gespeichert und werden mit einer Wortliste automatisch bestimmt.
    Beim Schreiben neuer Texte mehrdeutige Wörter meiden: auf/an/ab/um als Verbzusatz, «zu» vor Verben oder Adjektiven, da, so, wie, bis, während. */
 (function(){
   const c=GT.chapters.partikel;if(!c)return;
   const BK=['praep','konj','padv','interj','kein'],BN={praep:'Präposition',konj:'Konjunktion',padv:'Adverb',interj:'Interjektion',kein:'Kein Partikel'};
-  c.TYPES.anmalenlang={icon:'🎨',label:'Partikel im langen Text anmalen',short:'Alle Wörter einer Partikelart zuordnen (mit Farben)',instr:'Wähle eine Farbe und tippe die Wörter im Text an. Jede Partikelart hat ihre eigene Farbe. Alle anderen Wörter lässt du weiss oder malst sie grau («Kein Partikel»).',hint:'Präposition: steht vor einem Nomen (mit der Klasse). Konjunktion: verbindet Sätze (und, weil). Adverb: Wo? Wann? Wie? Warum? Interjektion: Ausruf (ach, aua).',ref:'merkmale'};
+  c.TYPES.anmalenlang={icon:'🎨',label:'Partikel im langen Text anmalen',short:'Alle Wörter einer Partikelart zuordnen (mit Farben)',instr:'Wähle eine Farbe und wähle die Wörter im Text. Jede Partikelart hat ihre eigene Farbe. Alle anderen Wörter lässt du weiss oder malst sie grau («Kein Partikel»).',hint:'Präposition: steht vor einem Nomen (mit der Klasse). Konjunktion: verbindet Sätze (und, weil). Adverb: Wo? Wann? Wie? Warum? Interjektion: Ausruf (ach, aua).',ref:'merkmale'};
   const L={praep:'mit in nach von aus bei zu zum zur im am vom beim ins ans aufs auf an über unter vor hinter neben zwischen für gegen ohne durch um wegen trotz seit statt',
     konj:'und oder aber denn sondern weil dass obwohl damit wenn ob als nachdem bevor sobald falls',
     padv:'nicht heute gestern jetzt bald oft manchmal immer nie dort hier draussen drinnen oben unten links rechts dann danach davor später früher schon noch wieder gern leider vielleicht sehr plötzlich sofort endlich zuerst zuletzt darum deshalb deswegen trotzdem zurück hinauf hinunter hinaus herein überall nirgends kaum fast nur auch bestimmt wirklich dabei dafür dazu davon abends morgens mittags nachts eigentlich bereits ständig unbedingt ausserdem dennoch jedoch vorne hinten',

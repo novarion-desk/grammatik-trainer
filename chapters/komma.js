@@ -67,7 +67,7 @@ const J2=[
 ];
 J2.forEach(j=>task.push({typ:'ja',stufe:j[2],lv:j[2]===3?2:1,cats:[j[3]],sent:j[0].replace(/___ ?/g,'<span class="gap">_</span> '),opts:['Komma setzen','Kein Komma'],answer:j[1]?'Komma setzen':'Kein Komma',why:'<b>'+(j[1]?'Komma setzen.':'Kein Komma.')+'</b> '+j[4]}));
 
-/* Kommas antippen: Sätze aus Bausteinen (fast unbegrenzt viele Beispiele). Satz ohne Kommas, Kommastellen antippen, dann Signalwort und Regel. */
+/* Kommas setzen: Sätze aus Bausteinen (fast unbegrenzt viele Beispiele). Satz ohne Kommas, Kommastellen wählen, dann Signalwort und Regel. */
 const KT=[];
 const kcap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const kwords=s=>s.trim().split(/\s+/);
@@ -298,7 +298,7 @@ GT.chapter({id:'komma',teil:'satz',nr:10,title:'Kommasetzung',big:'Ich weiss, da
  ex:'«Ich weiss, dass er kommt.»',
  goals:['Ich setze das Komma in Aufzählungen.','Ich setze das Komma zwischen Haupt- und Nebensatz.','Ich setze Kommas beim Relativsatz, bei der Anrede und beim Ausruf.'],
  cats:C,catTitle:'Welche Themen?',catWord:'Thema',
- types:{ktap:{icon:'👆',label:'Kommas antippen',short:'Wo steht ein Komma?',instr:'Tippe zwischen zwei Wörter, wo ein Komma stehen muss.',hint:'Suche das Einleitewort (weil, dass, der …) oder die Aufzählung. Davor oder danach steht das Komma.',ref:'haupt-neben'},
+ types:{ktap:{icon:'👆',label:'Kommas setzen',short:'Wo steht ein Komma?',instr:'Setze die fehlenden Kommas.',hint:'Suche das Einleitewort (weil, dass, der …) oder die Aufzählung. Davor oder danach steht das Komma.',ref:'haupt-neben'},
   komma:{label:'Richtigen Satz wählen',short:'Welcher Satz ist richtig?',instr:'Welcher Satz ist richtig geschrieben?',hint:'Suche den Nebensatz, die Aufzählung oder den Einschub.',ref:'haupt-neben'},
   ja:{label:'Komma oder nicht',short:'Komma setzen?',instr:'Muss ein Komma stehen?',hint:'Beginnt ein Nebensatz? Ist es eine Aufzählung?',ref:'haupt-neben'},
   schreiben:{icon:'✏️',label:'Sätze verbinden',short:'Selber schreiben mit Komma',instr:'Schreibe den ganzen Satz. Achte auf die Kommas.',winstr:'Schreibe den ganzen Satz. Achte auf die Kommas.',hint:'Wo beginnt der Nebensatz, wo endet er? Im Nebensatz steht das Verb am Schluss.',ref:'haupt-neben'},

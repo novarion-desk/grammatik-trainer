@@ -360,9 +360,9 @@ const CLS={
  'Rechte Satzklammer':{test:t=>t.f==='Rechte Satzklammer',q:'Die rechte Satzklammer enthält die übrigen Verbteile (Partizip, Infinitiv, Verbzusatz).'},
  'Nachfeld':{test:t=>t.f==='Nachfeld',q:'Das Nachfeld steht nach der rechten Klammer, zum Beispiel ein Nebensatz.'}
 };
-const INSTR={'Nomen':'Tippe alle Nomen an.','Verb':'Tippe alle Verben an (auch Hilfsverben und Verbzusätze).','Adjektiv':'Tippe alle Adjektive an.','Artikel':'Tippe alle Artikel an.','Präposition':'Tippe alle Präpositionen an.','Konjunktion':'Tippe alle Konjunktionen an.','Adverb':'Tippe alle Adverbien an.','Vorfeld':'Tippe alle Wörter im Vorfeld an.','Mittelfeld':'Tippe alle Wörter im Mittelfeld an.','Nachfeld':'Tippe alle Wörter im Nachfeld an.','Linke Satzklammer':'Tippe die linke Satzklammer an (das gebeugte Verb).','Rechte Satzklammer':'Tippe die rechte Satzklammer an (die übrigen Verbteile).','Pronomen':'Tippe alle Pronomen an (auch die Artikel).','Verbale Teile':'Tippe alle Teile des Verbs an.','Nebensatz':'Tippe alle Wörter des Nebensatzes an.','Hauptsatz':'Tippe alle Wörter des Hauptsatzes an.',
- 'Einleitewort':'Tippe das Einleitewort des Nebensatzes an.','Relativsatz':'Tippe alle Wörter des Relativsatzes an.','Nominativ':'Tippe alle Wörter im Nominativ an (Wer oder was?).','Genitiv':'Tippe alle Wörter im Genitiv an (Wessen?).',
- 'Dativ':'Tippe alle Wörter im Dativ an (Wem?).','Akkusativ':'Tippe alle Wörter im Akkusativ an (Wen oder was?).','Partikel':'Tippe alle Partikel an (Präpositionen, Konjunktionen, Adverbien).'};
+const INSTR={'Nomen':'Wähle alle Nomen.','Verb':'Wähle alle Verben (auch Hilfsverben und Verbzusätze).','Adjektiv':'Wähle alle Adjektive.','Artikel':'Wähle alle Artikel.','Präposition':'Wähle alle Präpositionen.','Konjunktion':'Wähle alle Konjunktionen.','Adverb':'Wähle alle Adverbien.','Vorfeld':'Wähle alle Wörter im Vorfeld.','Mittelfeld':'Wähle alle Wörter im Mittelfeld.','Nachfeld':'Wähle alle Wörter im Nachfeld.','Linke Satzklammer':'Wähle die linke Satzklammer (das gebeugte Verb).','Rechte Satzklammer':'Wähle die rechte Satzklammer (die übrigen Verbteile).','Pronomen':'Wähle alle Pronomen (auch die Artikel).','Verbale Teile':'Wähle alle Teile des Verbs.','Nebensatz':'Wähle alle Wörter des Nebensatzes.','Hauptsatz':'Wähle alle Wörter des Hauptsatzes.',
+ 'Einleitewort':'Wähle das Einleitewort des Nebensatzes.','Relativsatz':'Wähle alle Wörter des Relativsatzes.','Nominativ':'Wähle alle Wörter im Nominativ (Wer oder was?).','Genitiv':'Wähle alle Wörter im Genitiv (Wessen?).',
+ 'Dativ':'Wähle alle Wörter im Dativ (Wem?).','Akkusativ':'Wähle alle Wörter im Akkusativ (Wen oder was?).','Partikel':'Wähle alle Partikel (Präpositionen, Konjunktionen, Adverbien).'};
 
 /* Satz erzeugen: Rückgabe {toks:[Text], tags, ...} */
 function sentence(kind,opt){
@@ -393,7 +393,7 @@ function tasks(task,spec){
       if(tg.length===g.toks.length)return;
       let txt='';tg.forEach((k,j)=>{txt+=(j===0?'':(k===tg[j-1]+1?' ':' … '))+g.text[k].replace(/[.,?!]+$/,'');});
       count[c.gl]=(count[c.gl]||0)+1;
-      task.push({typ:'markieren',stufe:Math.min(3,(g.lv||1)+(tg.length>3?1:0)),lv:Math.max(c.lv||1,g.lv>2?2:1),cats:c.cats,gl:c.gl,tokens:g.text.slice(),targets:tg,instr:c.instr||INSTR[c.gl]||('Tippe alle Wörter der Wortart «'+c.gl+'» an.'),why:'<b>'+c.gl+':</b> «'+txt+'». '+CLS[c.gl].q});
+      task.push({typ:'markieren',stufe:Math.min(3,(g.lv||1)+(tg.length>3?1:0)),lv:Math.max(c.lv||1,g.lv>2?2:1),cats:c.cats,gl:c.gl,tokens:g.text.slice(),targets:tg,instr:c.instr||INSTR[c.gl]||('Wähle alle Wörter der Wortart «'+c.gl+'».'),why:'<b>'+c.gl+':</b> «'+txt+'». '+CLS[c.gl].q});
     });
   }
 }

@@ -83,7 +83,7 @@ const M=[
 const MI={nomen:'Nomen',verb:'Verben',adj:'Adjektive',pron:'Pronomen',part:'Partikel'};
 M.forEach(m=>{
   const raw=m[1].split(' '),tokens=raw.map(w=>w.replace(/^\*/,'')),targets=[];raw.forEach((w,i)=>{if(w[0]==='*')targets.push(i);});
-  task.push({typ:'markieren',stufe:m[2],lv:m[2]===3?2:1,cats:[m[0]],tokens,targets,instr:'Tippe alle '+MI[m[0]]+' an und prüfe.',why:m[3]});
+  task.push({typ:'markieren',stufe:m[2],lv:m[2]===3?2:1,cats:[m[0]],tokens,targets,instr:'Wähle alle '+MI[m[0]]+' und prüfe.',why:m[3]});
 });
 // Wissen
 const Z=[
@@ -262,8 +262,8 @@ GT.chapter({id:'wortarten',teil:'wort',nr:1,title:'Die fünf Wortarten',big:'Nom
  goals:['Ich kenne die fünf Wortarten: Nomen, Verb, Adjektiv, Pronomen und Partikel.','Ich weiss, welche Wortarten sich verändern und welche nicht.','Ich kann Wortarten mit Proben bestimmen (Artikelprobe, Konjugationsprobe, Steigerungsprobe, Ersatzprobe).','Ich kann Wortarten in Sätzen erkennen und bestimmen.','Ich kenne die Merkmale der Wortarten (veränderbar, konjugierbar, deklinierbar, steigerbar).','Ich kenne die Fachbegriffe: Zeitwort, Eigenschaftswort, Hauptwort, Fürwort, Begleiter.'],
  writeAny:['bestimmen'], cats:N,catTitle:'Welche Wortarten?',catWord:'Wortart',
  types:{bestimmen:{label:'Wortart bestimmen',short:'Wort im Satz bestimmen',instr:'Welche Wortart hat das markierte Wort?',hint:'Mache die Proben: Verändert es sich? Artikel davor? Konjugieren? Steigern? Ersetzt es ein Nomen?',ref:'proben'},
-  anmalen:{icon:'🎨',label:'Wortarten im Text',short:'Alle Wortarten in einem Text anmalen',instr:'Wähle eine Wortart und tippe die passenden Wörter an.',hint:'Wende bei jedem Wort die Probe an: Artikelprobe, Konjugationsprobe, Steigerung.',ref:'proben'},
-  markieren:{label:'Wörter markieren',short:'Alle Wörter einer Wortart finden',instr:'Tippe die passenden Wörter an.',hint:'Wende bei jedem Wort die passende Probe an.',ref:'proben'},
+  anmalen:{icon:'🎨',label:'Wortarten im Text',short:'Alle Wortarten in einem Text anmalen',instr:'Wähle eine Wortart und wähle die passenden Wörter.',hint:'Wende bei jedem Wort die Probe an: Artikelprobe, Konjugationsprobe, Steigerung.',ref:'proben'},
+  markieren:{label:'Wörter markieren',short:'Alle Wörter einer Wortart finden',instr:'Wähle die passenden Wörter.',hint:'Wende bei jedem Wort die passende Probe an.',ref:'proben'},
   zuordnen:{label:'Wissen und Proben',short:'Begriffe, Proben und Merkmale',instr:'Wähle die richtige Antwort.',hint:'Schau in die Steckbriefe der fünf Wortarten.',ref:'steckbriefe'},
   begriff:{icon:'📚',label:'Fachbegriffe wählen',short:'Fremdwort und deutsches Wort',instr:'Wähle den richtigen Begriff.',hint:'Schau im Überblick der Fachbegriffe nach.',ref:'fachbegriffe'},
   begriffin:{icon:'⌨️',label:'Fachbegriffe schreiben',short:'Den Fachbegriff selber schreiben',instr:'Schreibe den Fachbegriff. Achte auf Gross- und Kleinschreibung.',hint:'Nomen schreibt man gross, Verben klein.',ref:'fachbegriffe'}},

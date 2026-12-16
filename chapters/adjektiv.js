@@ -115,7 +115,7 @@ const M=[
 ];
 M.forEach(m=>{
   const raw=m[0].split(' '),tokens=raw.map(w=>w.replace(/^\*/,'')),targets=[];raw.forEach((w,i)=>{if(w[0]==='*')targets.push(i);});
-  task.push({typ:'markieren',stufe:m[1],lv:m[1]===3?2:1,cats:['sg3'],tokens,targets,instr:'Tippe alle Adjektive an.',why:m[2]});
+  task.push({typ:'markieren',stufe:m[1],lv:m[1]===3?2:1,cats:['sg3'],tokens,targets,instr:'Wähle alle Adjektive.',why:m[2]});
 });
 
 
@@ -131,7 +131,7 @@ const TX=[
 ];
 TX.forEach(m=>{
   const raw=m[0].split(' '),tokens=raw.map(w=>w.replace(/^\*/,'')),targets=[];raw.forEach((w,i)=>{if(w[0]==='*')targets.push(i);});
-  task.push({typ:'text',stufe:m[1],lv:m[1]===3?2:1,cats:['sg3'],tokens,targets,instr:'Tippe alle Adjektive im Text an.',why:m[2]});
+  task.push({typ:'text',stufe:m[1],lv:m[1]===3?2:1,cats:['sg3'],tokens,targets,instr:'Wähle alle Adjektive im Text.',why:m[2]});
 });
 
 
@@ -241,9 +241,9 @@ GT.chapter({id:'adjektiv',teil:'wort',nr:5,title:'Adjektiv',big:'Ein kleiner Hun
   endung:{winstr:'Schreibe das Adjektiv mit der richtigen Endung.',label:'Endung einsetzen',short:'Adjektiv vor dem Nomen',instr:'Welche Form passt in die Lücke?',hint:'Welches Geschlecht und welchen Fall hat das Nomen?',ref:'endungen'},
   erkennen:{label:'Adjektive erkennen',short:'Adjektiv oder nicht?',instr:'Wähle die richtige Antwort.',hint:'Steigerungsprobe: schön, schöner, am schönsten.',ref:'merkmale'},
   wort:{label:'Gegenteile und Wortbildung',short:'un-, -lich, -ig …',instr:'Wähle die richtige Antwort.',hint:'Schau in der Wortbildung nach.',ref:'wortbildung'},
-  text:{icon:'🔍',label:'Adjektive im Text',short:'Alle Adjektive in einem Text finden',instr:'Tippe alle Adjektive im Text an.',hint:'Wie ist das Nomen? Das Wort davor beschreibt es.',ref:'merkmale'},
+  text:{icon:'🔍',label:'Adjektive im Text',short:'Alle Adjektive in einem Text finden',instr:'Wähle alle Adjektive im Text.',hint:'Wie ist das Nomen? Das Wort davor beschreibt es.',ref:'merkmale'},
   gegenteil:{icon:'↔️',label:'Gegenteile',short:'Das Gegenteil eines Adjektivs schreiben',instr:'Schreibe das Gegenteil.',hint:'Mit welchem Wort kannst du das Gegenteil ausdrücken?',ref:'wortbildung'},
   ableiten:{icon:'🌱',label:'Adjektive bilden',short:'Aus Nomen Adjektive machen',instr:'Schreibe das Adjektiv.',hint:'Endungen: -ig, -lich, -isch, -bar, -sam.',ref:'wortbildung'},
-  markieren:{label:'Adjektive markieren',short:'Alle Adjektive finden',instr:'Tippe alle Adjektive an.',hint:'Wie ist das Nomen? Das Wort davor beschreibt es.',ref:'merkmale'}},
+  markieren:{label:'Adjektive markieren',short:'Alle Adjektive finden',instr:'Wähle alle Adjektive.',hint:'Wie ist das Nomen? Das Wort davor beschreibt es.',ref:'merkmale'}},
  sections:SECS,tasks:task,exercises:EX,merk});
 })();

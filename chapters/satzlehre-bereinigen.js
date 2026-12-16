@@ -51,7 +51,7 @@ for(let i=T.length-1;i>=0;i--){const t=T[i],q=String(t.prompt||''),w=(t.tokens||
   if(/Was ist das Prädikat|das Prädikat zu finden|im Nebensatz|Wie nennt man «hat|verbale Wortkette noch|Wozu braucht man verbale|Rohform des Satzes/.test(q)||(t.typ==='markieren'&&w.includes(',')))T.splice(i,1);}
 const R=[['Wie viele Teile hat das Prädikat?','Wie viele verbale Teile hat der Satz?'],['Welches Wort gehört zum Prädikat?','Welche Wörter sind verbale Teile?'],
  ['Schreibe das ganze Prädikat (alle Verbteile).','Schreibe alle verbalen Teile.'],['Welcher Teil des Prädikats','Welcher verbale Teil'],['Wo steht der zweite Teil des Prädikats im Aussagesatz?','Wo stehen die übrigen verbalen Teile im Aussagesatz?'],
- ['enthält das Prädikat ein Modalverb','steht ein Modalverb'],['Tippe alle Teile des Prädikats an.','Tippe alle verbalen Teile an.'],['Das Prädikat besteht aus zwei Teilen','Zwei verbale Teile'],['Das Prädikat besteht aus','Verbale Teile:'],
+ ['enthält das Prädikat ein Modalverb','steht ein Modalverb'],['Wähle alle Teile des Prädikats.','Wähle alle verbalen Teile.'],['Das Prädikat besteht aus zwei Teilen','Zwei verbale Teile'],['Das Prädikat besteht aus','Verbale Teile:'],
  ['Zum Prädikat gehören alle Verbteile','Alle verbalen Teile'],['gehören zum Prädikat','sind verbale Teile'],['gehört zum Prädikat','ist ein verbaler Teil'],['Das Prädikat:','Verbale Teile:'],['bilden zusammen das Prädikat','sind verbale Teile'],
  ['Woran erkennt man die Infinitiv','Woran erkennt man den Infinitiv'],['sie endet meist auf -en','er endet meist auf -en']];
 const fix=s=>typeof s==='string'?R.reduce((a,r)=>a.split(r[0]).join(r[1]),s):s;
@@ -59,7 +59,7 @@ const low=s=>typeof s==='string'?s.replace(/^(Den|Ihre|Heute|Die)\b/,m=>m.toLowe
 T.forEach(t=>{['prompt','instr','why','answer'].forEach(k=>{if(k in t)t[k]=fix(t[k]);});if(t.opts)t.opts=t.opts.map(fix);
   if(/verbale Wortkette gehört/.test(t.prompt||'')){const f=s=>low(s).replace(/^die Handys ausschalten$/,'ihre Handys ausschalten');t.answer=f(t.answer);t.opts=t.opts.map(f);t.why=String(t.why).replace('Die Handys ausschalten','ihre Handys ausschalten');}});
 const ty=c.TYPES;
-Object.assign(ty.markieren,{label:'Verbale Teile markieren',short:'Alle verbalen Teile finden',instr:'Tippe alle verbalen Teile an.',hint:'Suche alle Verbformen im Satz.'});
+Object.assign(ty.markieren,{label:'Verbale Teile markieren',short:'Alle verbalen Teile finden',instr:'Wähle alle verbalen Teile.',hint:'Suche alle Verbformen im Satz.'});
 Object.assign(ty.praedikat,{label:'Verbale Teile schreiben',short:'Alle verbalen Teile notieren',instr:'Schreibe alle verbalen Teile in der Reihenfolge des Satzes.'});
 ty.zaehlen.short='Wie viele verbale Teile hat der Satz?';
 const T2=[['Die richtige Rohform','Den richtigen Infinitiv'],['die richtige Rohform','den richtigen Infinitiv'],['Die Rohform','Der Infinitiv'],['die Rohform','den Infinitiv'],['in der Rohform','im Infinitiv'],['Rohform','Infinitiv']];

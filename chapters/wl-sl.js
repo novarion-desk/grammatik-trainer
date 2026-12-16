@@ -34,11 +34,11 @@ const A=[
 A.forEach(a=>task.push({typ:'wissen',stufe:a[5],lv:1,cats:[a[4]],prompt:a[0],opts:a[1],answer:a[2],why:a[3]}));
 
 const Z=[
-['Tippe das <b>Verb</b> an: «Anna liest ein Buch.»',['Anna','liest','ein','Buch'],'liest','«liest» ist das Verb (Prädikat).',1],
-['Tippe das <b>Nomen</b> an: «Der Hund bellt laut.»',['Der','Hund','bellt','laut'],'Hund','«Hund» ist ein Nomen.',1],
-['Tippe das <b>Adjektiv</b> an: «Das rote Auto fährt schnell.»',['Das','rote','Auto','fährt'],'rote','«rote» beschreibt das Auto.',2],
-['Tippe das <b>Partikel</b> an: «Wir spielen draussen.»',['Wir','spielen','draussen','–'],'draussen','«draussen» ist ein Adverb (Partikel).',2],
-['Tippe das <b>Pronomen</b> an: «Er kauft Brot.»',['Er','kauft','Brot'],'Er','«Er» ersetzt ein Nomen.',1]
+['Wähle das <b>Verb</b>: «Anna liest ein Buch.»',['Anna','liest','ein','Buch'],'liest','«liest» ist das Verb (Prädikat).',1],
+['Wähle das <b>Nomen</b>: «Der Hund bellt laut.»',['Der','Hund','bellt','laut'],'Hund','«Hund» ist ein Nomen.',1],
+['Wähle das <b>Adjektiv</b>: «Das rote Auto fährt schnell.»',['Das','rote','Auto','fährt'],'rote','«rote» beschreibt das Auto.',2],
+['Wähle das <b>Partikel</b>: «Wir spielen draussen.»',['Wir','spielen','draussen','–'],'draussen','«draussen» ist ein Adverb (Partikel).',2],
+['Wähle das <b>Pronomen</b>: «Er kauft Brot.»',['Er','kauft','Brot'],'Er','«Er» ersetzt ein Nomen.',1]
 ];
 Z.forEach(z=>task.push({typ:'wort',stufe:z[4],lv:1,cats:['sg2'],prompt:z[0],opts:z[1].filter(x=>x!=='–'),answer:z[2],why:z[3]}));
 
@@ -88,8 +88,8 @@ const A3=[
 ];
 A3.forEach(a=>task.push({typ:'wissen',stufe:a[5],lv:a[5]===3?2:1,cats:[a[4]],prompt:a[0],opts:a[1],answer:a[2],why:a[3]}));
 [
-["fach",1,"sg4","Das konjugierte Verb heisst mit dem Fachwort …","Das Verb, das sich nach der Person richtet, heisst …","Personalform",["Die Personalform"],true,"Personalform = Verb, das sich nach Person und Zahl richtet."],
-["fach",1,"sg4","Die Grundform des Verbs heisst …","Die Grundform des Verbs heisst …","Infinitiv",["Der Infinitiv"],true,"Infinitiv = Grundform (lachen, spielen)."]
+["fach",1,"sg4","Wie heisst das Verb, das an Person, Zeit und Modus angepasst ist?","Es heisst …","Personalform",["Die Personalform"],true,"Personalform = Verb, angepasst an Person, Zeit und Modus."],
+["fach",1,"sg4","Wie heisst die Grundform des Verbs?","Sie heisst …","Infinitiv",["Der Infinitiv"],true,"Infinitiv = Grundform (lachen, spielen)."]
 ].forEach(r=>task.push({typ:r[0],stufe:r[1],lv:1,cats:[r[2]],input:true,prompt:r[3],sent:r[4],answer:r[5],accept:r[6]||[],strict:!!r[7],why:'<b>'+r[5]+'</b> '+r[8]}));
 
 const SECS=[
@@ -161,14 +161,14 @@ const A4=[
 ];
 A4.forEach(a=>task.push({typ:'wissen',stufe:a[5],lv:a[5]===3?2:1,cats:[a[4]],prompt:a[0],opts:a[1],answer:a[2],why:a[3]}));
 [
-['Tippe das <b>Verb</b> an: «Mia singt ein Lied.»',['Mia','singt','ein','Lied'],'singt','«singt» ist das Verb.',1],
-['Tippe das <b>Nomen</b> an: «Der Lehrer öffnet das Fenster.»',['Der','Lehrer','öffnet','das'],'Lehrer','«Lehrer» ist ein Nomen.',1],
-['Tippe das <b>Adjektiv</b> an: «Das kleine Kind spielt.»',['Das','kleine','Kind','spielt'],'kleine','«kleine» beschreibt das Kind.',1],
-['Tippe das <b>Pronomen</b> an: «Wir lesen ein Buch.»',['Wir','lesen','ein','Buch'],'Wir','«Wir» steht für Personen.',1],
-['Tippe den <b>Artikel</b> an: «Der Hund schläft.»',['Der','Hund','schläft'],'Der','«Der» ist der Artikel.',1],
-['Tippe die <b>Personalform</b> an: «Tim hat gestern Pizza gegessen.»',['Tim','hat','gestern','Pizza'],'hat','«hat» ist die Personalform, «gegessen» das Partizip.',2],
-['Tippe die <b>Präposition</b> an: «Das Buch liegt auf dem Tisch.»',['Das','Buch','liegt','auf'],'auf','«auf» ist eine Präposition (Partikel).',2],
-['Tippe die <b>Konjunktion</b> an: «Ich bleibe zu Hause, weil ich krank bin.»',['Ich','bleibe','weil','krank'],'weil','«weil» verbindet zwei Teilsätze.',2]
+['Wähle das <b>Verb</b>: «Mia singt ein Lied.»',['Mia','singt','ein','Lied'],'singt','«singt» ist das Verb.',1],
+['Wähle das <b>Nomen</b>: «Der Lehrer öffnet das Fenster.»',['Der','Lehrer','öffnet','das'],'Lehrer','«Lehrer» ist ein Nomen.',1],
+['Wähle das <b>Adjektiv</b>: «Das kleine Kind spielt.»',['Das','kleine','Kind','spielt'],'kleine','«kleine» beschreibt das Kind.',1],
+['Wähle das <b>Pronomen</b>: «Wir lesen ein Buch.»',['Wir','lesen','ein','Buch'],'Wir','«Wir» steht für Personen.',1],
+['Wähle den <b>Artikel</b>: «Der Hund schläft.»',['Der','Hund','schläft'],'Der','«Der» ist der Artikel.',1],
+['Wähle die <b>Personalform</b>: «Tim hat gestern Pizza gegessen.»',['Tim','hat','gestern','Pizza'],'hat','«hat» ist die Personalform, «gegessen» das Partizip.',2],
+['Wähle die <b>Präposition</b>: «Das Buch liegt auf dem Tisch.»',['Das','Buch','liegt','auf'],'auf','«auf» ist eine Präposition (Partikel).',2],
+['Wähle die <b>Konjunktion</b>: «Ich bleibe zu Hause, weil ich krank bin.»',['Ich','bleibe','weil','krank'],'weil','«weil» verbindet zwei Teilsätze.',2]
 ].forEach(z=>task.push({typ:'wort',stufe:z[4],lv:1,cats:['sg2'],prompt:z[0],opts:z[1],answer:z[2],why:z[3]}));
 [
 ['fach',1,'sg4','Welches Satzglied sagt, wer oder was etwas tut?','Das ist das …','Subjekt',['Das Subjekt'],true,'Subjekt (Wer oder was?).'],
@@ -184,6 +184,29 @@ task.forEach(t=>{const q=t.prompt||'';
  if(q.includes('die <b>Personalform</b>?')||q.includes('ist die Personalform')||q.includes('erkennst du die <b>Personalform</b>'))t.cats.push('ue3');});
 })();
 
+/* ---- Schwierig (16.12.2026) ---- */
+[
+['Welches Wort ist die <b>Personalform</b>? «Nach dem Training will Lena noch etwas essen.»',['will','essen','Training','noch'],'will','«will» ändert sich mit der Person (ich will, du willst). «essen» steht im Infinitiv.','sg3'],
+['Welches Wort ist die <b>Personalform</b>? «Morgen werden wir unsere Grosseltern besuchen.»',['werden','besuchen','Morgen','Grosseltern'],'werden','«werden» passt zu «wir». «besuchen» ist hier der Infinitiv: ich werde besuchen.','sg3'],
+['Welches Wort ist die <b>Personalform</b>? «Gerufen hat er mich nicht.»',['hat','Gerufen','er','nicht'],'hat','Die Personalform steht nicht immer beim Subjekt am Anfang: ich habe, er hat.','sg3'],
+['Welches Wort ist die <b>Personalform</b>? «Der Koffer muss bis heute Abend gepackt sein.»',['muss','sein','gepackt','Koffer'],'muss','«muss» ändert sich (die Koffer müssen). «gepackt sein» bleibt gleich.','sg3'],
+['Welches Wort ist die <b>Personalform</b>? «Die lachenden Kinder rennen über den Platz.»',['rennen','lachenden','Kinder','Platz'],'rennen','«lachenden» kommt von «lachen», ist hier aber ein Adjektiv. «rennen» passt sich der Person an.','sg3'],
+['Welche Wortgruppe ist <b>kein</b> Satz?',['Das laut bellende Tier im Garten','Das Tier bellt laut.','Bellt das Tier?','Bell nicht so laut!'],'Das laut bellende Tier im Garten','«bellende» ist keine Personalform. Es fehlt ein Verb, das sich nach der Person richtet.','sg3'],
+['Welcher Satz hat <b>zwei</b> Personalformen?',['Er singt, während sie tanzt.','Er will heute lange singen.','Sie hat gestern viel getanzt.','Wir werden bald gehen.'],'Er singt, während sie tanzt.','«singt» und «tanzt» sind beide Personalformen. In den anderen Sätzen gibt es nur eine.','sg3'],
+['Wie viele Personalformen hat der Satz? «Wir haben gegessen und wollen nun schlafen.»',['2','1','3','4'],'2','«haben» und «wollen». «gegessen» und «schlafen» ändern sich nicht mit der Person.','sg3'],
+['In welchem Satz steht die Personalform <b>ganz am Anfang</b>?',['Kommst du morgen mit?','Du kommst morgen mit.','Morgen kommst du mit.','Wann kommst du mit?'],'Kommst du morgen mit?','Bei dieser Frage steht «Kommst» an erster Stelle.','sg3'],
+['Ist «Schliess bitte das Fenster!» ein Satz?',['Ja, «Schliess» ist eine Personalform.','Nein, es steht nicht da, wer etwas tut.','Nein, «Schliess» ist der Infinitiv.','Nein, eine Aufforderung ist nie ein Satz.'],'Ja, «Schliess» ist eine Personalform.','Bei der Aufforderung ist «du» mitgemeint.','sg3'],
+['Was ist der <b>Infinitiv</b> von «du wärst»?',['sein','waren','wäre','gewesen'],'sein','«wärst» ist eine Form von «sein».','sg3'],
+['Welche Frage gehört zur <b>Satzlehre</b>?',['Welche Wörter im Satz gehören zusammen?','Welche Wortart ist «dem»?','In welchem Fall steht das Nomen «Baum»?','Wie heisst die Mehrzahl von «Baum»?'],'Welche Wörter im Satz gehören zusammen?','Die Satzlehre untersucht den Bau des Satzes. Die anderen Fragen betreffen ein einzelnes Wort.','sg1'],
+['Welche Frage gehört <b>nicht</b> zur Wortlehre?',['Welches Satzglied ist «am Abend»?','Welche Zeitform hat «ging»?','Welches Geschlecht hat «Auto»?','Wie steigert man «gut»?'],'Welches Satzglied ist «am Abend»?','Satzglieder gehören zur Satzlehre.','sg1'],
+['«Der Hund bellt.» Welche Aussage stimmt?',['«Hund» ist ein Nomen, «der Hund» ist das Subjekt.','«Hund» ist ein Subjekt, «der Hund» ist ein Nomen.','«Hund» ist die Personalform.','«bellt» ist ein Nomen und das Subjekt.'],'«Hund» ist ein Nomen, «der Hund» ist das Subjekt.','Nomen ist die Wortart (Wortlehre), Subjekt das Satzglied (Satzlehre).','sg1']
+].forEach(a=>task.push({typ:'wissen',stufe:3,lv:2,cats:[a[4]],prompt:a[0],opts:a[1],answer:a[2],why:'<b>'+a[2]+(/[.?]$/.test(a[2])?'':'.')+'</b> '+a[3]}));
+[
+['Wähle die <b>Personalform</b>: «Am Sonntag durfte ich lange schlafen.»',['durfte','schlafen','Sonntag','lange'],'durfte','«durfte» passt sich an (du durftest). «schlafen» ist der Infinitiv.'],
+['Wähle das <b>Adjektiv</b>: «Das Lachen der netten Nachbarin hört man oft.»',['netten','Lachen','oft','hört'],'netten','«netten» beschreibt die Nachbarin. «Lachen» ist hier ein Nomen.'],
+['Wähle das <b>Pronomen</b>: «Gestern hat uns der Trainer gelobt.»',['uns','Gestern','Trainer','gelobt'],'uns','«uns» ist ein Personalpronomen.']
+].forEach(z=>task.push({typ:'wort',stufe:3,lv:2,cats:['sg2'],prompt:z[0],opts:z[1],answer:z[2],why:'<b>'+z[2]+'.</b> '+z[3]}));
+
 GT.chapter({id:'wl-sl',teil:'satz',nr:1,title:'Wortlehre und Satzlehre',big:'Wörter und Sätze untersuchen',desc:'Wortart oder Satzglied: was ist der Unterschied?',
  ex:'«[Der kleine Hund] ['+mk('verb','bellt')+'] [laut].»',
  goals:['Ich kann erklären, was Wortlehre und Satzlehre untersuchen.','Ich kann entscheiden, ob etwas ein Satz ist, und es begründen.','Ich kann die Personalform finden.'],
@@ -194,7 +217,7 @@ GT.chapter({id:'wl-sl',teil:'satz',nr:1,title:'Wortlehre und Satzlehre',big:'Wö
   zaehlen:{icon:'🔢',label:'Satzglieder zählen',short:'Wie viele Satzglieder hat der Satz?',instr:'Schreibe die Zahl.',hint:'Mache die Verschiebeprobe: Was lässt sich zusammen verschieben?',ref:'unterschied'},
 wissen:{label:'Wissen',short:'Wortlehre oder Satzlehre',instr:'Wähle die richtige Antwort.',hint:'Wortart = Was ist das Wort? Satzglied = Welche Aufgabe hat es?',ref:'unterschied'},
   fach:{icon:'⌨️',label:'Fachbegriffe schreiben',short:'Den Fachbegriff selber schreiben',instr:'Schreibe den Fachbegriff. Ein kleiner Tippfehler ist nicht schlimm.',hint:'Wortlehre = Morphologie, Satzlehre = Syntax.',ref:'unterschied'},
-  wort:{label:'Wortart bestimmen',short:'Einzelne Wörter bestimmen',instr:'Tippe das richtige Wort an.',hint:'Wortarten: Nomen, Verb, Adjektiv, Pronomen, Partikel.',ref:'unterschied'}},
+  wort:{label:'Wortart bestimmen',short:'Einzelne Wörter bestimmen',instr:'Wähle das richtige Wort.',hint:'Wortarten: Nomen, Verb, Adjektiv, Pronomen, Partikel.',ref:'unterschied'}},
  sections:SECS,tasks:task,exercises:EX,merk});
 GT.chapters['wl-sl'].glossar=true; /* kein Glossar in diesem Kapitel */
 })();

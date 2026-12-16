@@ -160,8 +160,8 @@ TP.forEach(p=>{
   let toks,tb,tr;
   if(p[2]==='BR'){toks=B.concat(R);tb=B.map((_,i)=>i);tr=R.map((_,i)=>B.length+i);}
   else{toks=R.concat(B);tr=R.map((_,i)=>i);tb=B.map((_,i)=>R.length+i);}
-  add({typ:'markieren',stufe:1,lv:1,cats:['sg1'],gl:'Redebegleitsatz',tokens:toks,targets:tb,instr:'Tippe den Redebegleitsatz an.',why:'<b>Redebegleitsatz:</b> «'+tb.map(i=>toks[i]).join(' ').replace(/[.:,]$/,'')+'». Er sagt, wer spricht.'});
-  add({typ:'markieren',stufe:1,lv:1,cats:['sg1'],gl:'Wörtliche Rede',tokens:toks,targets:tr,instr:'Tippe die wörtliche Rede an (mit Anführungszeichen).',why:'<b>Wörtliche Rede:</b> '+tr.map(i=>toks[i]).join(' ')+' – das Gesagte steht in Anführungszeichen.'});
+  add({typ:'markieren',stufe:1,lv:1,cats:['sg1'],gl:'Redebegleitsatz',tokens:toks,targets:tb,instr:'Wähle den Redebegleitsatz.',why:'<b>Redebegleitsatz:</b> «'+tb.map(i=>toks[i]).join(' ').replace(/[.:,]$/,'')+'». Er sagt, wer spricht.'});
+  add({typ:'markieren',stufe:1,lv:1,cats:['sg1'],gl:'Wörtliche Rede',tokens:toks,targets:tr,instr:'Wähle die wörtliche Rede (mit Anführungszeichen).',why:'<b>Wörtliche Rede:</b> '+tr.map(i=>toks[i]).join(' ')+' – das Gesagte steht in Anführungszeichen.'});
 });
 
 /* ---------- Theorie ---------- */
@@ -239,7 +239,7 @@ GT.chapter({id:'rede',teil:'satz',nr:13,title:'Direkte und indirekte Rede',big:'
  goals:['Ich unterscheide direkte und indirekte Rede.','Ich setze die Zeichen in der direkten Rede richtig.','Ich bilde den Konjunktiv I.','Ich forme direkte in indirekte Rede um (ab B).'],
  write:['konj'],cats:C,catTitle:'Welche Themen?',catWord:'Thema',
  types:{
-  markieren:{icon:'👆',label:'Im Satz antippen',short:'Redebegleitsatz und wörtliche Rede finden',instr:'Tippe an.',hint:'Die wörtliche Rede steht in Anführungszeichen.',ref:'was'},
+  markieren:{icon:'👆',label:'Im Satz wählen',short:'Redebegleitsatz und wörtliche Rede finden',instr:'Wähle aus.',hint:'Die wörtliche Rede steht in Anführungszeichen.',ref:'was'},
   erkenne:{icon:'🔎',label:'Direkt oder indirekt?',short:'Rede erkennen',instr:'Wähle die richtige Antwort.',hint:'Anführungszeichen? Konjunktiv I?',ref:'was'},
   zeichen:{icon:'✏️',label:'Zeichensetzung',short:'Anführungszeichen, Komma, Doppelpunkt',instr:'Welcher Satz ist richtig?',hint:'Wo steht der Redebegleitsatz?',ref:'zeichen'},
   konj:{icon:'🔤',winstr:'Schreibe die passende Form des Konjunktivs I.',label:'Konjunktiv I',short:'Die richtige Form wählen',instr:'Welche Form passt?',hint:'Stamm des Infinitivs + e.',ref:'konj'},

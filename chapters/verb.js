@@ -44,7 +44,7 @@ const M=[
 ];
 M.forEach(m=>{
   const raw=m[0].split(' '),tokens=raw.map(w=>w.replace(/^\*/,'')),targets=[];raw.forEach((w,i)=>{if(w[0]==='*')targets.push(i);});
-  task.push({typ:'markieren',stufe:m[1],lv:m[1]===3?2:1,cats:['sg4'],tokens,targets,instr:'Tippe alle Teile des Verbs an.',why:m[2]});
+  task.push({typ:'markieren',stufe:m[1],lv:m[1]===3?2:1,cats:['sg4'],tokens,targets,instr:'Wähle alle Teile des Verbs.',why:m[2]});
 });
 
 /* Einsetzen: Verb in Klammer in die verlangte Zeitform setzen (selber schreiben). [Satz mit ___, Infinitiv, Zeit, Antwort, Stufe, Hinweis, accept[]] */
@@ -150,7 +150,7 @@ const TX=[
 ];
 TX.forEach(m=>{
   const raw=m[0].split(' '),tokens=raw.map(w=>w.replace(/^\*/,'')),targets=[];raw.forEach((w,i)=>{if(w[0]==='*')targets.push(i);});
-  task.push({typ:'text',stufe:m[1],lv:m[1]===3?2:1,cats:['sg4'],tokens,targets,instr:'Tippe alle Verben im Text an.',why:m[2]});
+  task.push({typ:'text',stufe:m[1],lv:m[1]===3?2:1,cats:['sg4'],tokens,targets,instr:'Wähle alle Verben im Text.',why:m[2]});
 });
 
 /* Wissen */
@@ -278,9 +278,9 @@ GT.chapter({id:'verb',teil:'wort',nr:4,title:'Verb',big:'Er lacht. Er lachte. Er
   einsetzen:{icon:'✏️',label:'Einsetzen',short:'Verb in die verlangte Zeitform schreiben',instr:'Schreibe die Verbform.',hint:'Welche Zeitform? Zuerst Hilfsverb oder Stammform überlegen.',ref:'zeiten'},
   umformen:{icon:'🔁',label:'Umformen',short:'Satz in eine andere Zeitform schreiben',instr:'Schreibe den ganzen Satz in der verlangten Zeitform.',hint:'Setze nur das Verb um. Achte auf haben/sein und das Partizip II.',ref:'zeiten'},
   zeitwahl:{icon:'🕒',label:'Zeit wählen',short:'Welche Zeitform passt zur Situation?',instr:'Welche Zeitform passt?',hint:'Mündlich oder schriftlich? Vorher, jetzt oder später?',ref:'zeiten'},
-  text:{icon:'🔍',label:'Verben im Text',short:'Alle Verben in einem Text finden',instr:'Tippe alle Verben im Text an.',hint:'Konjugationsprobe: Kann ich das Wort nach der Person verändern?',ref:'merkmale'},
+  text:{icon:'🔍',label:'Verben im Text',short:'Alle Verben in einem Text finden',instr:'Wähle alle Verben im Text.',hint:'Konjugationsprobe: Kann ich das Wort nach der Person verändern?',ref:'merkmale'},
   befehl:{icon:'❗',label:'Befehlsform',short:'Aufforderungen mit «du» bilden',instr:'Schreibe die Befehlsform.',hint:'Bei einigen Verben wechselt das e zu i: Lies! Gib!',ref:'modi'},
-  markieren:{label:'Verbteile markieren',short:'Alle Teile des Verbs finden',instr:'Tippe alle Teile des Verbs an.',hint:'Suche Hilfsverb, Modalverb, Partizip, Infinitiv und abgetrennte Vorsilbe.',ref:'zeiten'},
+  markieren:{label:'Verbteile markieren',short:'Alle Teile des Verbs finden',instr:'Wähle alle Teile des Verbs.',hint:'Suche Hilfsverb, Modalverb, Partizip, Infinitiv und abgetrennte Vorsilbe.',ref:'zeiten'},
   wissen:{label:'Wissen',short:'Zeitformen, Verbarten, Befehlsform',instr:'Wähle die richtige Antwort.',hint:'Schau in der Theorie nach.',ref:'zeiten'}},
  sections:SECS,tasks:task,exercises:EX,merk});
 })();

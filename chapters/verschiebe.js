@@ -47,7 +47,7 @@ const F2=[
 ['Wie viele Satzglieder hat «Ich habe mein Handy zu Hause vergessen.»?',['4','5','3','6'],'4','Ich · habe … vergessen · mein Handy · zu Hause.','sg1',2]
 ];
 F2.forEach(f=>task.push({typ:'frage',stufe:f[5],lv:f[5]===3?2:1,cats:[f[4]],prompt:f[0],opts:f[1],answer:f[2],why:f[3]}));
-/* ---- NEU: Satzglieder trennen (zwischen zwei Wörtern antippen) ---- */
+/* ---- NEU: Satzglieder trennen (Strich zwischen zwei Wörtern) ---- */
 const TR=[
 ['Anna | liest | ein Buch .',1,''],
 ['Der Hund | bellt | laut .',1,''],
@@ -66,7 +66,7 @@ const TR=[
 TR.forEach(t=>{
   const words=[],cuts=[];
   t[0].split(' ').forEach(w=>{if(w==='|'){cuts.push(words.length-1);}else if(w!=='.'){words.push(w);}});
-  task.push({typ:'trenn',stufe:t[1],lv:t[1]===3?2:1,cats:['sg1'],tokens:words,cuts,instr:'Tippe zwischen zwei Wörter, wo eine Satzgliedgrenze liegt.',why:'Die Satzglieder: '+t[0].replace(' .','.')+t[2]});
+  task.push({typ:'trenn',stufe:t[1],lv:t[1]===3?2:1,cats:['sg1'],tokens:words,cuts,instr:'Setze dort einen Strich, wo ein Satzglied endet.',why:'Die Satzglieder: '+t[0].replace(' .','.')+t[2]});
 });
 
 /* INPUT-AUFGABEN (selber schreiben) */
@@ -117,7 +117,7 @@ const TR2=[
 ];
 TR2.forEach(t=>{const words=[],cuts=[];
   t[0].split(' ').forEach(w=>{if(w==='|'){cuts.push(words.length-1);}else if(w!=='.'){words.push(w);}});
-  task.push({typ:'trenn',stufe:t[1],lv:t[1]===3?2:1,cats:['sg1'],tokens:words,cuts,instr:'Tippe zwischen zwei Wörter, wo eine Satzgliedgrenze liegt.',why:'Die Satzglieder: '+t[0].replace(' .','.')+t[2]});});
+  task.push({typ:'trenn',stufe:t[1],lv:t[1]===3?2:1,cats:['sg1'],tokens:words,cuts,instr:'Setze dort einen Strich, wo ein Satzglied endet.',why:'Die Satzglieder: '+t[0].replace(' .','.')+t[2]});});
 /* Weitere Aufgaben zum Zählen */
 [
 ['Wie viele Satzglieder hat «Anna lacht.»?',['2','1','3','4'],'2','Anna · lacht.',1],
@@ -164,7 +164,7 @@ const SECS=[
  html:()=>'<div style="display:flex;gap:.8rem;align-items:center;padding:.8rem 1rem;border-radius:12px;background:#dbeafe;border:2px solid #2563eb;color:#1e3a8a"><span style="font-size:2.2rem">🔀</span><div><b style="font-size:1.15rem">Was zusammenbleibt, ist ein Satzglied.</b></div></div><p class="lead" style="margin-top:.8rem">Mit der <b>Verschiebeprobe</b> (auch <b>Umstellprobe</b>) findest du die Satzglieder: Was beim Umstellen zusammenbleibt, ist <b>ein</b> Satzglied.</p>'+
  GT.ui.chips([['Der kleine Hund','f-nom'],['bellt','f-verb'],['laut','f-adv']])+GT.ui.chips([['Laut','f-adv'],['bellt','f-verb'],['der kleine Hund','f-nom']])+GT.ui.chips([['Bellt','f-verb'],['der kleine Hund','f-nom'],['laut','f-adv'],'(Frage)'])+
  '<div class="callout"><b>Regeln:</b> 1. Das konjugierte Verb (die Personalform) bleibt im Aussagesatz an zweiter Stelle. 2. Wörter, die zusammenbleiben, sind <b>ein</b> Satzglied. 3. Der Satz muss danach noch Sinn ergeben.</div><div class="callout info">📖 <b>Im Lehrmittel heisst das …</b> «Vorfeldprobe». Gemeint ist dasselbe: Du verschiebst ein Satzglied an den Anfang des Satzes.</div>'},
-{id:'abtrennen',title:'Satzglieder abtrennen',short:'Satzglieder abtrennen',min:10,note:'Die drei Sätze stehen auch im Handout. Vorne zwischen zwei Wörter tippen und so den Strich setzen, die Klasse zeichnet mit. «Neue Sätze» bringt drei weitere zum Üben.',
+{id:'abtrennen',title:'Satzglieder abtrennen',short:'Satzglieder abtrennen',min:10,note:'Die drei Sätze stehen auch im Handout. Vorne zwischen zwei Wörtern den Strich setzen, die Klasse zeichnet mit. «Neue Sätze» bringt drei weitere zum Üben.',
  html:()=>ABKOPF+'<div class="abx" data-r="0">'+abZeilen(0)+'<div class="btnrow noprint"><button class="btn sm primary" data-ab="ok">Überprüfen</button><button class="btn sm" data-ab="leer">Striche löschen</button><button class="btn sm" data-ab="neu">🔄 Neue Sätze</button></div><p class="ab-msg" aria-live="polite"></p></div>'+ABFUSS,
  print:()=>ABKOPF+ABSAETZE[0].map(z=>'<p style="font-size:1.3rem;line-height:2.8;word-spacing:.9em;margin:.2rem 0;white-space:nowrap">'+z.replace(/ \|/g,'')+'</p>').join('')+GT.ui.deco(ABFUSS)}
 ];
@@ -197,7 +197,7 @@ task.push=function(t){const k=(t.prompt||'')+'|'+(t.sent||'')+'|'+t.answer;if(_h
 ].forEach(t=>{
   const words=[],cuts=[];
   t[0].split(' ').forEach(w=>{if(w==='|'){cuts.push(words.length-1);}else if(w!=='.'){words.push(w);}});
-  task.push({typ:'trenn',stufe:t[1],lv:t[1]===3?2:1,cats:['sg1'],tokens:words,cuts,instr:'Tippe zwischen zwei Wörter, wo eine Satzgliedgrenze liegt.',why:'Die Satzglieder: '+t[0].replace(' .','.')+t[2]});
+  task.push({typ:'trenn',stufe:t[1],lv:t[1]===3?2:1,cats:['sg1'],tokens:words,cuts,instr:'Setze dort einen Strich, wo ein Satzglied endet.',why:'Die Satzglieder: '+t[0].replace(' .','.')+t[2]});
 });
 [
 ['Welche Umstellung ist richtig? «Mia spielt heute Klavier.»',['Heute spielt Mia Klavier.','Heute Mia spielt Klavier.','Klavier Mia spielt heute.','Mia heute Klavier spielt.'],'Heute spielt Mia Klavier.','Die Personalform «spielt» bleibt an zweiter Stelle.','sg2',1],
@@ -231,14 +231,14 @@ task.push=_p0;
 ['Wir spielen *im *Park Fussball.',1,'wo wir spielen','Verschiebbar: im Park. Im Park spielen wir Fussball.'],
 ['Er schenkt *seiner *Mutter Blumen.',2,'wem er Blumen schenkt','Verschiebbar: seiner Mutter. Seiner Mutter schenkt er Blumen.'],
 ['Der Bus fährt *um *7 *Uhr ab.',2,'wann der Bus abfährt','Verschiebbar: um 7 Uhr. Um 7 Uhr fährt der Bus ab.']
-].forEach(m=>{const raw=m[0].split(' '),targets=[];raw.forEach((w,i)=>{if(w[0]==='*')targets.push(i);});task.push({typ:'markieren',stufe:m[1],lv:1,cats:['sg2'],gl:'Satzglied zum Verschieben',tokens:raw.map(w=>w.replace(/^\*/,'')),targets,instr:'Tippe das Satzglied an, das sagt, '+m[2]+'. Du kannst es an den Anfang verschieben.',why:m[3]});});
+].forEach(m=>{const raw=m[0].split(' '),targets=[];raw.forEach((w,i)=>{if(w[0]==='*')targets.push(i);});task.push({typ:'markieren',stufe:m[1],lv:1,cats:['sg2'],gl:'Satzglied zum Verschieben',tokens:raw.map(w=>w.replace(/^\*/,'')),targets,instr:'Wähle das Satzglied, das sagt, '+m[2]+'. Du kannst es an den Anfang verschieben.',why:m[3]});});
 GT.chapter({id:'verschiebe',teil:'satz',nr:2,title:'Die Verschiebeprobe',big:'Der Hund | bellt | laut',desc:'Satzglieder durch Umstellen finden und abtrennen',
  ex:'«Der Hund | bellt | laut.»',
  goals:['Ich kann einen Satz umstellen.','Ich kann mit der Verschiebeprobe die Satzglieder abtrennen.'],
  noExSlide:true,
  tryTypes:'trenn',
  cats:C,catTitle:'Welche Themen?',catWord:'Thema',
- types:{trenn:{icon:'✂️',label:'Satzglieder trennen',short:'Zwischen zwei Wörtern antippen',instr:'Tippe zwischen zwei Wörter, wo eine Satzgliedgrenze liegt.',hint:'Was beim Umstellen zusammenbleibt, ist ein Satzglied. Das Verb kann aus zwei Teilen bestehen.',ref:'abtrennen'},
+ types:{trenn:{icon:'✂️',label:'Satzglieder trennen',short:'Zwischen zwei Wörtern antippen',instr:'Setze dort einen Strich, wo ein Satzglied endet.',hint:'Was beim Umstellen zusammenbleibt, ist ein Satzglied. Das Verb kann aus zwei Teilen bestehen.',ref:'abtrennen'},
   probe:{label:'Zählen und Umstellen',short:'Satzglieder zählen, richtig umstellen',instr:'Wähle die richtige Antwort.',hint:'Was beim Umstellen zusammenbleibt, ist ein Satzglied.',ref:'probe'},
   umstellen:{icon:'🔀',label:'Satz umstellen',short:'Mit einem anderen Satzglied beginnen',instr:'Schreibe den umgestellten Satz.',hint:'Das konjugierte Verb bleibt an zweiter Stelle.',ref:'probe'},
   fach:{icon:'⌨️',label:'Fachbegriffe schreiben',short:'Den Fachbegriff selber schreiben',instr:'Schreibe den Fachbegriff. Ein kleiner Tippfehler ist nicht schlimm.',hint:'Denk an die Verschiebeprobe.',ref:'abtrennen'}},

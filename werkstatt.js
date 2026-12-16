@@ -197,16 +197,16 @@ function blockHTML(b,i){
     '<label class="wschk"><input type="checkbox" data-wsf="intro" data-b="'+i+'" '+(b.intro?'checked':'')+'> Titelfolie mit «Worum geht’s?»</label>'+sl+zf+
     '<div class="wsrows">'+rows+'</div><div class="btnrow">'+btn('ws-mix','＋ 5 gemischt','data-v="'+i+'"')+btn('ws-list',(open?'▾ Aufgaben ausblenden':'▸ Aufgaben mit Lösungen ansehen'),'data-v="'+b.bid+'"')+'</div>'+list+'</div>';
 }
-const KIMODES=[['pruef','Nur geprüfte','Die KI wählt nur aus den vorhandenen Aufgaben und Folien aus.'],
-  ['beides','Beides','Zuerst geprüfte Aufgaben. Was fehlt, schreibt die KI selbst (✨). ✨-Aufgaben bitte vor dem Unterricht kontrollieren.'],
-  ['ki','Nur KI','Alle Aufgaben schreibt die KI selbst (✨), höchstens 20. Bitte alle kontrollieren. Theorie-Folien bleiben die geprüften.']];
+const KIMODES=[['pruef','Nur geprüfte','Marty wählt nur aus den vorhandenen Aufgaben und Folien aus.'],
+  ['beides','Beides','Zuerst geprüfte Aufgaben. Was fehlt, schreibt Marty selbst (✨). ✨-Aufgaben bitte vor dem Unterricht kontrollieren.'],
+  ['ki','Nur KI','Alle Aufgaben schreibt Marty selbst (✨), höchstens 20. Bitte alle kontrollieren. Theorie-Folien bleiben die geprüften.']];
 const kiMode=()=>{if(!W.ki.mode){const m=get('gt-ki-modus','beides');W.ki.mode=KIMODES.some(x=>x[0]===m)?m:'beides';}return W.ki.mode;};
 /* selbst geschriebene Aufgabe der KI prüfen und ins Format der App bringen (null = unbrauchbar) */
-const KILABEL={'ki-schreiben':'Schreiben','ki-auswahl':'Auswählen','ki-antippen':'Antippen',ktap:'Kommas setzen'};
+const KILABEL={'ki-schreiben':'Schreiben','ki-auswahl':'Auswählen','ki-antippen':'Wählen',ktap:'Kommas setzen'};
 const clean=(x,n)=>String(x==null?'':x).replace(/<\/?[a-z][^>]*>/gi,'').replace(/[<>&]/g,'').trim().slice(0,n||300);
 function kiTask(a){
   if(!a)return null;
-  const art=a.art,prompt=clean(a.auftrag),satz=clean(a.satz,500),sol=clean(a.loesung),why=clean(a.erklaerung,400);
+  const art=a.art,prompt=window.GT.wahl(clean(a.auftrag)),satz=clean(a.satz,500),sol=clean(a.loesung),why=window.GT.wahl(clean(a.erklaerung,400));
   const t={ki:true,lv:1,stufe:1,cats:[],why:why};
   if(art==='schreiben'){
     if(!prompt||!sol)return null;
@@ -228,8 +228,8 @@ function kiTask(a){
 }
 function kiHTML(){
   const k=W.ki;
-  if(!k.open)return '<div class="btnrow">'+btn('ws-kiopen','✨ Mit KI zusammenstellen','','')+'</div>'+(k.note?'<div class="callout info">'+k.note+'</div>':'');
-  return '<div class="card"><b>✨ Mit KI zusammenstellen</b><p class="muted" style="margin:.2rem 0 .5rem">Beschreibe dein Ziel und was du möchtest. Bitte keine Namen von Schülerinnen und Schülern eingeben.</p>'+
+  if(!k.open)return '<div class="btnrow">'+btn('ws-kiopen','✨ Mit Marty zusammenstellen','','')+'</div>'+(k.note?'<div class="callout info">'+k.note+'</div>':'');
+  return '<div class="card"><b>✨ Mit Marty zusammenstellen</b><p class="muted" style="margin:.2rem 0 .5rem">Beschreibe dein Ziel und was du möchtest. Bitte keine Namen von Schülerinnen und Schülern eingeben.</p>'+
     '<div class="wsopts" style="margin:0 0 .3rem"><span>Aufgaben <span class="seg">'+KIMODES.map(m=>'<button data-a="ws-kimode" data-v="'+m[0]+'" class="'+(kiMode()===m[0]?'on':'')+'" '+(k.busy?'disabled':'')+'>'+m[1]+'</button>').join('')+'</span></span></div>'+
     '<p class="muted" style="margin:0 0 .5rem;font-size:.85rem">'+KIMODES.find(m=>m[0]===kiMode())[2]+'</p>'+
     '<textarea class="wfield" data-wsf="ki" rows="4" placeholder="z. B. Einstieg: Wortlehre und Satzlehre unterscheiden. Zuerst ein paar Folien, dann 5 Sätze Umformen ins Perfekt und 3 Satzglieder-Aufgaben.">'+esc(k.text)+'</textarea>'+
@@ -270,9 +270,9 @@ function catalog(niv){
     return '## '+c[1]+' | '+c[0]+' ('+(ch.teil==='wort'?'Wortlehre':'Satzlehre')+'): '+c[2]+'\n Aufgaben: '+types+z+'\n Folien: '+theory(c[1],niv).map(s=>s.id+'='+plain(s.title)).join('; ');
   }).join('\n');
 }
-const KINEU=' Eigene Aufgaben stehen je Block im Feld "neu": [{"art":"schreiben","auftrag":"…","satz":"…","loesung":"…","auch":["…"],"erklaerung":"…"},{"art":"auswahl","auftrag":"…","satz":"…","optionen":["…","…"],"loesung":"…","erklaerung":"…"},{"art":"antippen","auftrag":"Tippe … an.","satz":"Der *Hund bellt.","erklaerung":"…"},{"art":"komma","satz":"Ich bleibe, weil es regnet.","erklaerung":"…"}]. '+
+const KINEU=' Eigene Aufgaben stehen je Block im Feld "neu": [{"art":"schreiben","auftrag":"…","satz":"…","loesung":"…","auch":["…"],"erklaerung":"…"},{"art":"auswahl","auftrag":"…","satz":"…","optionen":["…","…"],"loesung":"…","erklaerung":"…"},{"art":"antippen","auftrag":"Wähle …","satz":"Der *Hund bellt.","erklaerung":"…"},{"art":"komma","satz":"Ich bleibe, weil es regnet.","erklaerung":"…"}]. '+
   'Bei "antippen" steht ein * vor jedem gesuchten Wort. Bei "komma" ist "satz" der richtig geschriebene Satz mit allen Kommas. Bei "auswahl" ist genau eine Option richtig und "loesung" steht wörtlich in "optionen". '+
-  'Höchstens 20 eigene Aufgaben. Schweizer Rechtschreibung (ss statt ß), Anführungszeichen «…», passend zum Niveau, grammatisch einwandfrei und eindeutig lösbar. Begriffe wie im Katalog.';
+  'Höchstens 20 eigene Aufgaben. Schweizer Rechtschreibung (ss statt ß), Anführungszeichen «…», passend zum Niveau, grammatisch einwandfrei und eindeutig lösbar. In Aufträgen immer «Wähle», nie «Tippe» oder «antippen». Begriffe wie im Katalog.';
 const kiSys=mode=>mode==='pruef'?KISYS:KISYS.replace(' und schreibst selbst keine Aufgaben','')
   .replace('Du darfst NUR Kapitel, Aufgabentypen und Folien aus dem Katalog verwenden',mode==='ki'?'Verwende nur Kapitel und Folien aus dem Katalog. Lass "aufgaben" leer und schreibe alle Aufgaben selbst':'Verwende nur Kapitel und Folien aus dem Katalog. Nimm für "aufgaben" zuerst die Aufgabentypen aus dem Katalog; nur was dort fehlt (Art, Thema oder Anzahl), schreibst du selbst')+KINEU;
 const KISYS='Du stellst für eine Lehrperson (Sekundarschule, Deutsch-Grammatik) einen Unterrichtsablauf zusammen. Du darfst NUR Kapitel, Aufgabentypen und Folien aus dem Katalog verwenden und schreibst selbst keine Aufgaben. Antworte NUR mit JSON, ohne Text davor oder danach: '+
@@ -309,12 +309,12 @@ async function kiRun(){
   const niv=W.cur.niv,mode=kiMode();k.busy=true;k.err='';k.note='';A.render();
   try{
     const out=await A.askAI(kiSys(mode),'Niveau '+niv+' (A ist das höchste).\n\nKATALOG:\n'+catalog(niv)+'\n\nAUFTRAG DER LEHRPERSON:\n'+wish.slice(0,1200));
-    let p;try{p=JSON.parse(String(out).slice(String(out).indexOf('{'),String(out).lastIndexOf('}')+1));}catch(e){throw new Error('Die KI-Antwort war nicht lesbar. Bitte nochmals versuchen.');}
+    let p;try{p=JSON.parse(String(out).slice(String(out).indexOf('{'),String(out).lastIndexOf('}')+1));}catch(e){throw new Error('Die Antwort von Marty war nicht lesbar. Bitte nochmals versuchen.');}
     const r=fromPlan(p,niv,mode);if(!r.f.blocks.length)throw new Error('Daraus liess sich kein Ablauf bilden. Beschreibe Thema und Aufgaben genauer.');
     if(real(W.cur))W.flows.unshift(r.f);else W.flows[W.flows.indexOf(W.cur)]=r.f;
     W.cur=r.f;W.view='edit';W.adding=false;k.open=false;
     const hin=String(p.hinweis||'').trim();
-    k.note='✨ Neuer Ablauf erstellt. Bitte kurz kontrollieren.'+(r.own?'<br><b>'+r.own+' Aufgaben hat die KI selbst geschrieben (✨). Bitte Lösungen prüfen.</b>':'')+(r.bad?'<br>'+r.bad+' unbrauchbare KI-Aufgaben weggelassen.':'')+(r.miss.length?'<br>Nicht genug passende Aufgaben: '+r.miss.map(esc).join(', '):'')+(hin?'<br>KI: '+esc(hin):'');
+    k.note='✨ Neuer Ablauf erstellt. Bitte kurz kontrollieren.'+(r.own?'<br><b>'+r.own+' Aufgaben hat Marty selbst geschrieben (✨). Bitte Lösungen prüfen.</b>':'')+(r.bad?'<br>'+r.bad+' unbrauchbare Marty-Aufgaben weggelassen.':'')+(r.miss.length?'<br>Nicht genug passende Aufgaben: '+r.miss.map(esc).join(', '):'')+(hin?'<br>Marty: '+esc(hin):'');
     save();
   }catch(e){k.err=esc(e.message||e);}
   k.busy=false;if(S.screen==='werk')A.render();
@@ -362,7 +362,7 @@ function taskHTML(b,t,no,idx){
     body=(t.prompt?'<div class="wsp">'+t.prompt+'</div>':'')+'<div class="wssent">'+t.tokens.map((x,i)=>'<span class="wsw wsc" data-sol="'+(t.targets.indexOf(i)>=0?'t':'')+'">'+x+'</span>').join(' ')+'</div>';
   }else{
     const same=t.prompt&&!t.sent&&plain(t.prompt)===plain(instr);
-    if(t.input&&!t.opts){instr=(t.sent&&t.prompt)?t.prompt:(T.winstr||instr);body='<div class="wssent paint">'+(t.sent||t.prompt)+'</div>';}
+    if(t.input&&!t.opts){instr=(t.sent&&t.prompt)?t.prompt:(T.winstr||instr);body='<div class="wssent paint">'+(GT.starter(t)?t.prompt:(t.sent||t.prompt))+'</div>';if(GT.starter(t))instr=T.instr||instr;}
     else body=(t.prompt&&!same?'<div class="wssent paint">'+t.prompt+'</div>':'')+(t.sent&&plain(t.prompt).indexOf(plain(t.sent).slice(0,15))<0?'<div class="wssent paint">'+t.sent+'</div>':(t.sent&&!t.prompt?'<div class="wssent paint">'+t.sent+'</div>':''));
     if(t.opts)body+='<div class="wsopt">'+shuffle(t.opts).map(o=>'<button class="wso" data-ws="opt" data-sol="'+(String(o)===String(t.answer)?1:0)+'">'+o+'</button>').join('')+'</div>';
     else body+='<input class="wsin" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Antwort der Klasse" placeholder="Antwort der Klasse …">';

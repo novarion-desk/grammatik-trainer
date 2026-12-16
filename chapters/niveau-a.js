@@ -1,6 +1,6 @@
 /* Niveau A (26.11.2026): anspruchsvolle Aufgaben, nur in Niveau A sichtbar (lv 3).
    Muss nach den Kapiteln und vor glossar.js/langtext.js geladen werden.
-   Hilfen: W = Auswahl [Antwort, Falsche …], I = selber schreiben, M = antippen (* vor jedem gesuchten Wort),
+   Hilfen: W = Auswahl [Antwort, Falsche …], I = selber schreiben, M = wählen (* vor jedem gesuchten Wort),
    T = trennen (| hinter dem Wort). */
 (function(){
 'use strict';
@@ -26,8 +26,8 @@ C='wortarten';
 ['Er kommt [morgens] immer zu spät.','Partikel','part','«morgens» ist ein Adverb und lässt sich nicht verändern.'],
 ['[Wer] hat das Fenster geöffnet?','Pronomen','pron','«Wer» ist ein Fragepronomen.']
 ].forEach(a=>W('bestimmen',a[2],'',a[0],WAO(a[1]),a[3]));
-M('markieren','nomen','Tippe alle Nomen an (auch nominalisierte).','Beim *Aufräumen fand *Lena nichts *Wichtiges ausser einem alten *Foto.','Nomen: Aufräumen, Lena, Wichtiges, Foto.');
-M('markieren','verb','Tippe alle Teile der Verben an.','Der Brief *ist erst gestern *abgeschickt *worden.','Verbteile: ist, abgeschickt, worden.');
+M('markieren','nomen','Wähle alle Nomen (auch nominalisierte).','Beim *Aufräumen fand *Lena nichts *Wichtiges ausser einem alten *Foto.','Nomen: Aufräumen, Lena, Wichtiges, Foto.');
+M('markieren','verb','Wähle alle Teile der Verben.','Der Brief *ist erst gestern *abgeschickt *worden.','Verbteile: ist, abgeschickt, worden.');
 
 C='nomen';
 [['Er wünscht dir alles ___.',['Gute','gute'],'Nach «alles» wird das Adjektiv zum Nomen.'],
@@ -148,7 +148,7 @@ const EL=a=>[a].concat(['unterordnende Konjunktion','Relativpronomen oder Relati
 I('verbinden','sg2','Verbinde mit «obwohl». Der Nebensatz steht vorne. Setze das Komma.','Er war krank. Er kam zur Schule.','Obwohl er krank war, kam er zur Schule.','Nach dem vorangestellten Nebensatz folgt direkt das Verb.');
 I('verbinden','sg2','Verbinde mit «bevor». Der Nebensatz steht am Schluss. Setze das Komma.','Wasch dir die Hände. Du isst.','Wasch dir die Hände, bevor du isst.','Im Nebensatz steht das Verb am Schluss.');
 I('verbinden','sg2','Füge den zweiten Satz als Relativsatz mit «die» in den ersten ein.','Die Frau winkt uns. Sie wohnt nebenan.','Die Frau, die nebenan wohnt, winkt uns.','Der eingeschobene Relativsatz steht zwischen zwei Kommas.');
-M('markieren','sg1','Tippe alle Wörter des Nebensatzes an.','Der Hund, *den *wir *gestern *sahen, gehört Lea.','Relativsatz: «den wir gestern sahen».');
+M('markieren','sg1','Wähle alle Wörter des Nebensatzes.','Der Hund, *den *wir *gestern *sahen, gehört Lea.','Relativsatz: «den wir gestern sahen».');
 
 C='zgs';
 [[['Ich besuche meine Tante und helfe ihr.','Ich besuche und helfe meiner Tante.','Ich besuche und helfe meine Tante.','Ich besuche meiner Tante und helfe sie.'],'«besuchen» verlangt den Akkusativ, «helfen» den Dativ.'],

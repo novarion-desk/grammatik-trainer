@@ -118,7 +118,7 @@ const V=[
 ];
 V.forEach(v=>task.push({typ:'probe',stufe:v[5],lv:v[5]===3?2:1,cats:[v[4]],prompt:v[0],opts:v[1],answer:v[2],why:v[3]}));
 
-/* Markieren: Subjekt antippen */
+/* Markieren: Subjekt wählen */
 const M=[
 ['*Der *Hund bellt laut.',1,'Subjekt: Der Hund.'],
 ['*Anna liest ein Buch.',1,'Subjekt: Anna.'],
@@ -129,7 +129,7 @@ const M=[
 ];
 M.forEach(m=>{
   const raw=m[0].split(' '),targets=[];raw.forEach((w,i)=>{if(w[0]==='*')targets.push(i);});
-  task.push({typ:'markieren',stufe:m[1],lv:m[1]===3?2:1,cats:['sg2'],tokens:raw.map(w=>w.replace(/^\*/,'')),targets,instr:'Tippe alle Wörter des Subjekts an (Wer oder was?).',why:m[2]});
+  task.push({typ:'markieren',stufe:m[1],lv:m[1]===3?2:1,cats:['sg2'],tokens:raw.map(w=>w.replace(/^\*/,'')),targets,instr:'Wähle alle Wörter des Subjekts (Wer oder was?).',why:m[2]});
 });
 
 
@@ -190,7 +190,7 @@ const F2=[
 ];
 F2.forEach(f=>task.push({typ:'frage',stufe:f[5],lv:f[5]===3?2:1,cats:[f[4]],prompt:f[0],opts:f[1],answer:f[2],why:f[3]}));
 
-/* ---- NEU: Satzglieder trennen (zwischen zwei Wörtern antippen) ---- */
+/* ---- NEU: Satzglieder trennen (Strich zwischen zwei Wörtern) ---- */
 const TR=[
 ['Anna | liest | ein Buch .',1,''],
 ['Der Hund | bellt | laut .',1,''],
@@ -209,7 +209,7 @@ const TR=[
 TR.forEach(t=>{
   const words=[],cuts=[];
   t[0].split(' ').forEach(w=>{if(w==='|'){cuts.push(words.length-1);}else if(w!=='.'){words.push(w);}});
-  task.push({typ:'trenn',stufe:t[1],lv:t[1]===3?2:1,cats:['sg1'],tokens:words,cuts,instr:'Tippe zwischen zwei Wörter, wo eine Satzgliedgrenze liegt.',why:'Die Satzglieder: '+t[0].replace(' .','.')+t[2]});
+  task.push({typ:'trenn',stufe:t[1],lv:t[1]===3?2:1,cats:['sg1'],tokens:words,cuts,instr:'Setze dort einen Strich, wo ein Satzglied endet.',why:'Die Satzglieder: '+t[0].replace(' .','.')+t[2]});
 });
 
 /* INPUT-AUFGABEN (selber schreiben) */
@@ -233,7 +233,7 @@ const M2=[
 ];
 M2.forEach(m=>{
   const raw=m[0].split(' '),targets=[];raw.forEach((w,i)=>{if(w[0]==='*')targets.push(i);});
-  task.push({typ:'markieren',stufe:m[1],lv:m[1]===3?2:1,cats:[m[3]==='pg'||m[3]==='adv'?'sg4':'sg5'],tokens:raw.map(w=>w.replace(/^\*/,'')),targets,instr:m[3]==='adv'?'Tippe das Adverbiale an (Wann? Wo? Wie? Warum?).':m[3]==='pg'?'Tippe alle Wörter des Präpositionalgefüges an.':'Tippe alle Attribute an (Was für ein …?). Der Artikel zählt nicht dazu.',why:m[2]});
+  task.push({typ:'markieren',stufe:m[1],lv:m[1]===3?2:1,cats:[m[3]==='pg'||m[3]==='adv'?'sg4':'sg5'],tokens:raw.map(w=>w.replace(/^\*/,'')),targets,instr:m[3]==='adv'?'Wähle das Adverbiale (Wann? Wo? Wie? Warum?).':m[3]==='pg'?'Wähle alle Wörter des Präpositionalgefüges.':'Wähle alle Attribute (Was für ein …?). Der Artikel zählt nicht dazu.',why:m[2]});
 });
 
 const INP2=[
@@ -261,7 +261,7 @@ INP2.forEach(r=>task.push({typ:r[0],stufe:r[1],lv:r[1]===3?2:1,cats:[r[2]],input
 for(let i=task.length-1;i>=0;i--){const t=task[i];
   if(t.typ==='trenn'||t.typ==='probe'||t.typ==='umstellen'||(t.typ==='frage'&&t.cats[0]==='sg1')||(t.typ==='fach'&&t.answer==='Verschiebeprobe'))task.splice(i,1);
 }
-/* Neu: Satzglieder im Satz antippen */
+/* Neu: Satzglieder im Satz wählen */
 const M3=[
 ['Die Katze *schläft auf dem Sofa.',1,'p','Prädikat: schläft.'],
 ['Lena *schreibt einen Brief.',1,'p','Prädikat: schreibt.'],
@@ -281,7 +281,7 @@ const M3=[
 ['*Gestern spielte der Junge Fussball.',2,'adv','Wann? – gestern: Adverbiale.'],
 ['Wir treffen uns *morgen *Abend im Schwimmbad.',3,'adv','Wann? – morgen Abend: Adverbiale (ohne Präposition).']
 ];
-const MI={p:['sg2','Tippe alle Wörter des Prädikats an (alle Teile des Verbs).'],ao:['sg3','Tippe alle Wörter des Akkusativobjekts an (Wen oder was?).'],do:['sg3','Tippe alle Wörter des Dativobjekts an (Wem?).'],adv:['sg4','Tippe das Adverbiale an (Wann? Wo? Wie? Warum?).']};
+const MI={p:['sg2','Wähle alle Wörter des Prädikats (alle Teile des Verbs).'],ao:['sg3','Wähle alle Wörter des Akkusativobjekts (Wen oder was?).'],do:['sg3','Wähle alle Wörter des Dativobjekts (Wem?).'],adv:['sg4','Wähle das Adverbiale (Wann? Wo? Wie? Warum?).']};
 M3.forEach(m=>{const raw=m[0].split(' '),targets=[];raw.forEach((w,i)=>{if(w[0]==='*')targets.push(i);});
   task.push({typ:'markieren',stufe:m[1],lv:m[1]===3?2:1,cats:[MI[m[2]][0]],tokens:raw.map(w=>w.replace(/^\*/,'')),targets,instr:MI[m[2]][1],why:m[3]});});
 const SGI=[
@@ -303,8 +303,8 @@ const SL=(k,emo,name,frage,lead,steps,head,rows,callouts)=>
  callouts.map(c=>'<div class="callout" style="margin-top:.7rem;background:var(--b);border-color:var(--c);color:var(--t)">'+c+'</div>').join('')+'</div>';
 const MKS=(k,t)=>mk(k,t);
 
-/* ===== Satzgenerator für «Satzglied antippen» (Folien und Schüler): unbegrenzt viele Sätze aus Bausteinen ===== */
-const GL_INSTR={'Subjekt':'Tippe alle Wörter des Subjekts an (Wer oder was?).','Prädikat':'Tippe alle Wörter des Prädikats an (alle Teile des Verbs).','Akkusativobjekt':'Tippe alle Wörter des Akkusativobjekts an (Wen oder was?).','Dativobjekt':'Tippe alle Wörter des Dativobjekts an (Wem?).','Präpositionalgefüge':'Tippe alle Wörter des Präpositionalgefüges an (das Verb verlangt die Präposition).','Adverbiale':'Tippe alle Adverbiale an (Wann? Wo? Wie? Warum?).','Genitivobjekt':'Tippe alle Wörter des Genitivobjekts an (Wessen?).','Gleichsetzungsnominativ':'Tippe alle Wörter des Gleichsetzungsnominativs an (zweiter Nominativ nach sein, werden, bleiben).','Attribut':'Tippe alle Attribute an (Was für ein …?). Der Artikel zählt nicht dazu.'};
+/* ===== Satzgenerator für «Satzglied wählen» (Folien und Schüler): unbegrenzt viele Sätze aus Bausteinen ===== */
+const GL_INSTR={'Subjekt':'Wähle alle Wörter des Subjekts (Wer oder was?).','Prädikat':'Wähle alle Wörter des Prädikats (alle Teile des Verbs).','Akkusativobjekt':'Wähle alle Wörter des Akkusativobjekts (Wen oder was?).','Dativobjekt':'Wähle alle Wörter des Dativobjekts (Wem?).','Präpositionalgefüge':'Wähle alle Wörter des Präpositionalgefüges (das Verb verlangt die Präposition).','Adverbiale':'Wähle alle Adverbiale (Wann? Wo? Wie? Warum?).','Genitivobjekt':'Wähle alle Wörter des Genitivobjekts (Wessen?).','Gleichsetzungsnominativ':'Wähle alle Wörter des Gleichsetzungsnominativs (zweiter Nominativ nach sein, werden, bleiben).','Attribut':'Wähle alle Attribute (Was für ein …?). Der Artikel zählt nicht dazu.'};
 const GL_Q={'Subjekt':'Frage: Wer oder was …?','Prädikat':'Das Prädikat besteht aus allen Verbteilen.','Akkusativobjekt':'Frage: Wen oder was …?','Dativobjekt':'Frage: Wem …?','Präpositionalgefüge':'Das Verb verlangt diese Präposition.','Adverbiale':'Es sagt wann, wo, wie oder warum.','Genitivobjekt':'Frage: Wessen …? Es hängt am Verb.','Gleichsetzungsnominativ':'Nominativ nach sein, werden, bleiben. Es setzt das Subjekt gleich.','Attribut':'Frage: Was für ein …? Attribute beschreiben den Kern (Nomen) näher. Der Artikel zählt nicht dazu.'};
 const GL_CAT={'Subjekt':'sg2','Prädikat':'sg2','Akkusativobjekt':'sg3','Dativobjekt':'sg3','Präpositionalgefüge':'sg4','Adverbiale':'sg4','Genitivobjekt':'sg3','Gleichsetzungsnominativ':'sg2','Attribut':'sg5'};
 /* Alte Aufgaben «markieren»: Satzglied aus der Anweisung ableiten */
@@ -434,14 +434,14 @@ function genSatzRoh(allowed){
   g.perfekt=perfekt;return g;
 }
 const SGKEY={'Prädikat':'verb','Subjekt':'nom','Akkusativobjekt':'akk','Dativobjekt':'dat','Präpositionalgefüge':'art','Adverbiale':'adv','Genitivobjekt':'gen','Gleichsetzungsnominativ':'pn','Attribut':'att'};
-/* Widget: mehrere Satzglieder im selben Satz anmalen (Pinsel oben, Wort antippen) */
+/* Widget: mehrere Satzglieder im selben Satz anmalen (Pinsel oben, Wort wählen) */
 const sgpaint=el=>{
   const known=(el.dataset.known||'').split(',').filter(Boolean).filter(k=>(LVG[k]||1)<=GT.lv()),allowed=new Set(known);
   const truth=i=>(allowed.has('Attribut')&&g.attr[i])?'Attribut':g.roles[i];
   let g,paint,brush,done;
   const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');
   function draw(){
-    el.innerHTML='<span class="pill">Probier es aus</span><div class="instr" style="margin-top:.5rem">Wähle oben ein Satzglied und tippe dann im Satz die Wörter an, die dazu gehören. Jedes Wort bekommt eine Farbe.'+(allowed.has('Attribut')?' Der Kern (das Nomen) bekommt die Farbe des Satzglieds, Beifügungen wie Adjektive sind Attribute; der Artikel bekommt die Farbe des Satzglieds.':'')+'</div>'+
+    el.innerHTML='<span class="pill">Probier es aus</span><div class="instr" style="margin-top:.5rem">Wähle oben ein Satzglied und dann im Satz die Wörter, die dazu gehören. Jedes Wort bekommt eine Farbe.'+(allowed.has('Attribut')?' Der Kern (das Nomen) bekommt die Farbe des Satzglieds, Beifügungen wie Adjektive sind Attribute; der Artikel bekommt die Farbe des Satzglieds.':'')+'</div>'+
      '<div class="brush">'+known.map(k=>'<button class="f-'+SGKEY[k]+(brush===k?' on':'')+'" data-k="'+k+'">'+k+'</button>').join('')+'</div>'+
      '<div class="flow">'+g.toks.map((x,i)=>{const pk=paint[i],cl=pk?' f-'+SGKEY[pk]+' p-'+SGKEY[pk]:'';return '<button class="chip tok'+cl+'" data-i="'+i+'"'+(pk?' style="background:var(--b);border-color:var(--c);color:var(--t)"':'')+'>'+esc(x)+'</button>';}).join('')+'</div>'+
      '<div class="tfb" role="status" aria-live="polite"></div><div class="actions" style="justify-content:flex-start;margin-top:.6rem;gap:.5rem"><button class="btn primary" data-x="chk">Überprüfen</button><button class="btn" data-x="new">🔄 Neuer Satz</button></div>';
@@ -617,11 +617,11 @@ GT.chapter({id:'satzglieder',teil:'satz',nr:4,title:'Die Satzglieder benennen',b
  goals:['Ich kann Prädikat, Subjekt, Akkusativ- und Dativobjekt bestimmen.','Ich kann Nominal- und Präpositionalgruppen unterscheiden.','Ich kann Präpositionalgefüge und Adverbiale unterscheiden.','Ich kann Genitivobjekt, Gleichsetzungsnominativ und Attribut erkennen.'],
  noExSlide:true,
  cats:C,catTitle:'Welche Themen?',catWord:'Thema',
- types:{trennbest:{icon:'✂️',label:'Trennen und bestimmen',short:'Satzglieder abtrennen und benennen',instr:'1. Tippe zwischen die Wörter und trenne die Satzglieder. 2. Wähle einen Namen und tippe jedes Satzglied an.',hint:'Verschiebeprobe: Was beim Umstellen zusammenbleibt, ist ein Satzglied. Finde zuerst das Prädikat.',ref:'vorgehen'},
+ types:{trennbest:{icon:'✂️',label:'Trennen und bestimmen',short:'Satzglieder abtrennen und benennen',instr:'1. Trenne die Satzglieder. 2. Wähle einen Namen und dann jedes Satzglied dazu.',hint:'Verschiebeprobe: Was beim Umstellen zusammenbleibt, ist ein Satzglied. Finde zuerst das Prädikat.',ref:'vorgehen'},
   fach:{icon:'⌨️',label:'Fachbegriffe schreiben',short:'Den Fachbegriff selber schreiben',instr:'Schreibe den Fachbegriff. Ein kleiner Tippfehler ist nicht schlimm.',hint:'Schau im Merkblatt nach.',ref:'vorgehen'},
   glied:{label:'Satzglied bestimmen',short:'Subjekt, Prädikat, Objekte, Präpositionalgefüge, Adverbiale',instr:'Welches Satzglied ist markiert?',hint:'Stelle die passende Frage: Wer? Was tut? Wen? Wem? Wo? Wann?',ref:'subjekt'},
   frage:{label:'Fragen zu den Satzgliedern',short:'Welche Frage passt?',instr:'Wähle die richtige Frage.',hint:'Schau in der Theorie nach.',ref:'ao'},
-  markieren:{icon:'👆',label:'Satzglied antippen',short:'Wörter im Satz antippen',instr:'Tippe die gesuchten Wörter an.',hint:'Stelle die passende Frage: Wer? Was geschieht? Wen? Wem? Wann? Was für ein …? Beginnt es mit einer Präposition?',ref:'subjekt'}},
+  markieren:{icon:'👆',label:'Satzglied wählen',short:'Wörter im Satz wählen',instr:'Wähle die gesuchten Wörter.',hint:'Stelle die passende Frage: Wer? Was geschieht? Wen? Wem? Wann? Was für ein …? Beginnt es mit einer Präposition?',ref:'subjekt'}},
  sections:SECS,tasks:task,exercises:EX,merk,widgets:{sgpaint:sgpaint}});
 GT.chapters['satzglieder'].glossar=true;
 })();

@@ -73,7 +73,7 @@ const M=[
 ];
 M.forEach(m=>{
   const raw=m[0].split(' '),targets=[];raw.forEach((w,i)=>{if(w[0]==='*')targets.push(i);});
-  task.push({typ:'markieren',stufe:m[1],lv:1,cats:['sg1'],tokens:raw.map(w=>w.replace(/^\*/,'')),targets,instr:'Tippe alle Wörter des Nebensatzes an.',why:m[2]});
+  task.push({typ:'markieren',stufe:m[1],lv:1,cats:['sg1'],tokens:raw.map(w=>w.replace(/^\*/,'')),targets,instr:'Wähle alle Wörter des Nebensatzes.',why:m[2]});
 });
 
 
@@ -245,6 +245,6 @@ GT.chapter({id:'hs-ns',teil:'satz',nr:7,title:'Hauptsatz, Nebensatz und Satzgef�
   fach:{icon:'⌨️',label:'Fachbegriffe schreiben',short:'Den Fachbegriff selber schreiben',instr:'Schreibe den Fachbegriff. Ein kleiner Tippfehler ist nicht schlimm.',hint:'Schau im Überblick der Fachbegriffe nach.',ref:'fachbegriffe'},
   gefuege:{label:'Satzverbindung oder Satzgefüge',short:'Satzbau',instr:'Welcher Satzbau liegt vor?',hint:'Hauptsatz + Hauptsatz = Satzverbindung. Hauptsatz + Nebensatz = Satzgefüge.',ref:'verbindung'},
   verbinden:{icon:'🪢',label:'Sätze verbinden',short:'Zwei Sätze zu einem Satzgefüge machen',instr:'Schreibe den neuen Satz mit Komma.',hint:'Die Konjunktion leitet den Nebensatz ein. Das Verb rückt ans Ende.',ref:'verbindung'},
-  markieren:{label:'Nebensatz markieren',short:'Nebensatz finden',instr:'Tippe alle Wörter des Nebensatzes an.',hint:'Der Nebensatz beginnt mit einer Konjunktion.',ref:'haupt'}},
+  markieren:{label:'Nebensatz markieren',short:'Nebensatz finden',instr:'Wähle alle Wörter des Nebensatzes.',hint:'Der Nebensatz beginnt mit einer Konjunktion.',ref:'haupt'}},
  sections:SECS,tasks:task,exercises:EX,merk});
 })();

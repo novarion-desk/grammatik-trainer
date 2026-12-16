@@ -240,7 +240,7 @@ task.push=_p0;
 ['Sie weiss, *dass er kommt.',1,'Einleitewort: dass.'],
 ['*Obwohl es regnet, gehen wir hinaus.',1,'Einleitewort: Obwohl. Es leitet den vorangestellten Nebensatz ein.'],
 ['Sag mir, *wann du kommst.',2,'Einleitewort: wann (Fragewort im indirekten Fragesatz).']
-].forEach(m=>{const raw=m[0].split(' '),targets=[];raw.forEach((w,i)=>{if(w[0]==='*')targets.push(i);});task.push({typ:'markieren',stufe:m[1],lv:1,cats:['sg1'],gl:'Einleitewort',tokens:raw.map(w=>w.replace(/^\*/,'')),targets,instr:'Tippe das Einleitewort des Nebensatzes an.',why:m[2]});});
+].forEach(m=>{const raw=m[0].split(' '),targets=[];raw.forEach((w,i)=>{if(w[0]==='*')targets.push(i);});task.push({typ:'markieren',stufe:m[1],lv:1,cats:['sg1'],gl:'Einleitewort',tokens:raw.map(w=>w.replace(/^\*/,'')),targets,instr:'Wähle das Einleitewort des Nebensatzes.',why:m[2]});});
 GT.chapter({id:'nsarten',teil:'satz',nr:9,title:'Arten der Nebensätze',big:'Ich weiss, dass er kommt',desc:'Formale Arten, Relativsatz, Infinitivsatz und Bedeutung',
  ex:'«Sie hofft, die Prüfung zu bestehen.»',
  goals:['Ich unterscheide die sechs formalen Nebensatzarten.','Ich forme uneingeleitete und eingeleitete Nebensätze um.','Ich erkenne Relativsätze und Infinitivsätze.','Ich bestimme die Bedeutung von Nebensätzen (Zeit, Grund, Bedingung …).','Ich wandle überladene Sätze um (ab B).'],

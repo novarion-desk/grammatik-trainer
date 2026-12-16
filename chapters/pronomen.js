@@ -395,7 +395,7 @@ const TX=[
 ];
 TX.forEach(m=>{
   const raw=m[0].split(' '),tokens=raw.map(w=>w.replace(/^\*/,'')),targets=[];raw.forEach((w,i)=>{if(w[0]==='*')targets.push(i);});
-  task.push({typ:'text',stufe:m[1],lv:m[1]===3?2:1,cats:['sg2'],tokens,targets,instr:'Tippe alle Pronomen im Text an (auch Artikel).',why:m[2]});
+  task.push({typ:'text',stufe:m[1],lv:m[1]===3?2:1,cats:['sg2'],tokens,targets,instr:'Wähle alle Pronomen im Text (auch Artikel).',why:m[2]});
 });
 
 /* ---------- 15. Selber schreiben ---------- */
@@ -411,16 +411,16 @@ INP.forEach(r=>task.push({typ:r[0],stufe:r[1],lv:r[1]===3?2:1,cats:[r[2]],input:
 if(GT.wg){
   const ALL=['sg1','sg2','sg3','sg4','sg5','sg6'];
   const run=(kinds,opt,classes,per,n)=>GT.wg.tasks(task,{n:n||260,kinds:kinds,opt:opt,classes:classes,perClass:per||30});
-  run({basic:4,pers:2,poss:2,es:1,konj:1},{pron:.45,det:{def:.35,indef:.2,poss:.3,dem:.15}},[{gl:'Pronomen',cats:ALL,lv:1,instr:'Tippe alle Pronomen an (auch die Artikel).'}],34);
-  run({basic:4,pers:1,refl:1,dem:2,ind:1,konj:1},{pron:.4,det:{def:.3,indef:.15,poss:.25,dem:.3}},[{gl:'Pronomen',cats:ALL,lv:2,instr:'Tippe alle Pronomen an (auch die Artikel).'}],26);
-  run({basic:5,konj:1,pers:1},{pron:.15,det:{def:.6,indef:.4}},[{gl:'Artikel',cats:['sg1'],lv:1,instr:'Tippe alle Artikel an.'}],34);
-  run({pers:4,basic:3,konj:1},{pron:.65,det:{def:.5,indef:.3,poss:.1,dem:.1}},[{gl:'Personalpronomen',cats:['sg2'],lv:1,instr:'Tippe alle Personalpronomen an.'}],34);
-  run({poss:5,basic:2},{pron:.2,det:{poss:.7,def:.2,indef:.1}},[{gl:'Possessivpronomen',cats:['sg3'],lv:1,instr:'Tippe alle Possessivpronomen an.'}],34);
-  run({refl:5},{pron:.1,det:{def:.5,indef:.3,poss:.2}},[{gl:'Reflexivpronomen',cats:['sg4'],lv:2,instr:'Tippe alle Reflexivpronomen an.'}],28);
-  run({dem:4,basic:1},{pron:.2,det:{def:.3,indef:.2,dem:.5}},[{gl:'Demonstrativpronomen',cats:['sg5'],lv:2,instr:'Tippe alle Demonstrativpronomen an.'}],28);
-  run({ind:5},{pron:.2,det:{def:.5,indef:.3,poss:.2}},[{gl:'Indefinitpronomen',cats:['sg5'],lv:2,instr:'Tippe alle Indefinitpronomen an.'}],28);
-  run({frg:5},{pron:.1,det:{def:.5,indef:.3,poss:.2}},[{gl:'Fragepronomen',cats:['sg5'],lv:2,instr:'Tippe alle Fragepronomen an.'}],28);
-  run({rel:5},{pron:.2,det:{def:.5,indef:.3,poss:.2}},[{gl:'Relativpronomen',cats:['sg6'],lv:3,instr:'Tippe alle Relativpronomen an.'}],28);
+  run({basic:4,pers:2,poss:2,es:1,konj:1},{pron:.45,det:{def:.35,indef:.2,poss:.3,dem:.15}},[{gl:'Pronomen',cats:ALL,lv:1,instr:'Wähle alle Pronomen (auch die Artikel).'}],34);
+  run({basic:4,pers:1,refl:1,dem:2,ind:1,konj:1},{pron:.4,det:{def:.3,indef:.15,poss:.25,dem:.3}},[{gl:'Pronomen',cats:ALL,lv:2,instr:'Wähle alle Pronomen (auch die Artikel).'}],26);
+  run({basic:5,konj:1,pers:1},{pron:.15,det:{def:.6,indef:.4}},[{gl:'Artikel',cats:['sg1'],lv:1,instr:'Wähle alle Artikel.'}],34);
+  run({pers:4,basic:3,konj:1},{pron:.65,det:{def:.5,indef:.3,poss:.1,dem:.1}},[{gl:'Personalpronomen',cats:['sg2'],lv:1,instr:'Wähle alle Personalpronomen.'}],34);
+  run({poss:5,basic:2},{pron:.2,det:{poss:.7,def:.2,indef:.1}},[{gl:'Possessivpronomen',cats:['sg3'],lv:1,instr:'Wähle alle Possessivpronomen.'}],34);
+  run({refl:5},{pron:.1,det:{def:.5,indef:.3,poss:.2}},[{gl:'Reflexivpronomen',cats:['sg4'],lv:2,instr:'Wähle alle Reflexivpronomen.'}],28);
+  run({dem:4,basic:1},{pron:.2,det:{def:.3,indef:.2,dem:.5}},[{gl:'Demonstrativpronomen',cats:['sg5'],lv:2,instr:'Wähle alle Demonstrativpronomen.'}],28);
+  run({ind:5},{pron:.2,det:{def:.5,indef:.3,poss:.2}},[{gl:'Indefinitpronomen',cats:['sg5'],lv:2,instr:'Wähle alle Indefinitpronomen.'}],28);
+  run({frg:5},{pron:.1,det:{def:.5,indef:.3,poss:.2}},[{gl:'Fragepronomen',cats:['sg5'],lv:2,instr:'Wähle alle Fragepronomen.'}],28);
+  run({rel:5},{pron:.2,det:{def:.5,indef:.3,poss:.2}},[{gl:'Relativpronomen',cats:['sg6'],lv:3,instr:'Wähle alle Relativpronomen.'}],28);
 }
 
 /* ---------- Theorie ---------- */
@@ -430,7 +430,7 @@ const SECS=[
  html:()=>'<div class="grid2"><div class="card"><h3>Pronomen ersetzen oder begleiten</h3><p><b>Anna</b> kommt. → <b>Sie</b> lacht. (ersetzt)</p><p><b>Mein</b> Hund bellt. (begleitet)</p></div>'+
  '<div class="card"><h3>Warum Pronomen?</h3><p>Ohne Pronomen klingt es seltsam:</p><p class="muted">«Anna sagt, dass Anna Annas Tasche vergessen hat.»</p><p>Mit Pronomen: «Anna sagt, dass <b>sie ihre</b> Tasche vergessen hat.»</p></div></div>'+
  '<div class="callout">Pronomen verändern sich nach <b>Fall</b>, <b>Geschlecht</b> und <b>Zahl</b>: er – ihn – ihm – sein.</div>'+
- '<div class="callout info">Im Lehrmittel gehören auch die <b>Artikel</b> zu den Pronomen (Begleiter). Darum tippst du bei «alle Pronomen» auch «der», «die», «das», «ein», «eine» an.</div>'},
+ '<div class="callout info">Im Lehrmittel gehören auch die <b>Artikel</b> zu den Pronomen (Begleiter). Darum wählst du bei «alle Pronomen» auch «der», «die», «das», «ein», «eine» an.</div>'},
 {id:'begleiter',title:'Begleiter und Stellvertreter',short:'Begleiter / Stellvertreter',min:6,note:'Zentrale Unterscheidung: Steht das Wort vor einem Nomen (Begleiter) oder allein (Stellvertreter)? Dieselben Wörter können beides sein.',
  html:()=>GT.ui.vs(GT.ui.V('bl','Begleiter (vor dem Nomen)',['<b>Der</b> Hund bellt.','<b>Mein</b> Hund bellt.','<b>Dieser</b> Hund bellt.','<b>Kein</b> Hund bellt.']),GT.ui.V('gr','Stellvertreter (allein)',['<b>Er</b> bellt.','Das ist <b>meiner</b>.','<b>Dieser</b> bellt.','<b>Keiner</b> bellt.']))+
  '<div class="callout"><b>Begleiter</b> stehen vor dem Nomen. <b>Stellvertreter</b> stehen allein und ersetzen das Nomen. Beide gehören zu den Pronomen.</div>'},
@@ -525,13 +525,13 @@ SECS.forEach(s=>{if(UEM[s.id]&&!s.uebung)s.uebung=Object.assign({},UEM[s.id]);})
 ['*Der Hund bellt, weil *er Hunger hat.',1,'«Der» ist hier Artikel und zählt zu den Pronomen. «er» ersetzt den Hund.'],
 ['Wir sehen *uns morgen.',2,'Pronomen: uns. «Wir» ist auch ein Pronomen.'],
 ['*Dieses Haus gefällt *mir.',2,'Pronomen: Dieses (Begleiter) und mir (Stellvertreter).']
-].forEach(m=>{const raw=m[0].split(' '),targets=[];raw.forEach((w,i)=>{if(w[0]==='*')targets.push(i);});task.push({typ:'markieren',stufe:m[1],lv:1,cats:['sg2'],gl:'Pronomen',tokens:raw.map(w=>w.replace(/^\*/,'')),targets,instr:'Tippe alle Pronomen an.',why:m[2]});});
+].forEach(m=>{const raw=m[0].split(' '),targets=[];raw.forEach((w,i)=>{if(w[0]==='*')targets.push(i);});task.push({typ:'markieren',stufe:m[1],lv:1,cats:['sg2'],gl:'Pronomen',tokens:raw.map(w=>w.replace(/^\*/,'')),targets,instr:'Wähle alle Pronomen.',why:m[2]});});
 GT.chapter({id:'pronomen',teil:'wort',nr:6,title:'Pronomen',big:'Er gibt ihr sein Buch',desc:'Artikel und Pronomen: ersetzen und begleiten',
  ex:'«'+mk('pron','Er')+' gibt '+mk('pron','ihr')+' '+mk('pron','sein')+' Buch.»',
  goals:['Ich unterscheide Begleiter und Stellvertreter.','Ich erkenne und setze bestimmte und unbestimmte Artikel ein.','Ich ersetze Nomen durch Personalpronomen in der richtigen Form.','Ich wähle das richtige Possessivpronomen (Besitzer und Endung).','Ich kenne Reflexiv-, Demonstrativ-, Frage-, Indefinit- und Relativpronomen.'],
  write:['personal','possessiv','reflexiv','artikelein','hoeflich'], strict:['hoeflich'], cats:C,catTitle:'Welche Themen?',catWord:'Thema',
  types:{
-  markieren:{icon:'👆',label:'Im Satz antippen',short:'Die Wörter der geübten Wortart finden',instr:'Tippe alle Pronomen an.',hint:'Pronomen ersetzen oder begleiten ein Nomen.',ref:'merkmale'},
+  markieren:{icon:'👆',label:'Im Satz wählen',short:'Die Wörter der geübten Wortart finden',instr:'Wähle alle Pronomen.',hint:'Pronomen ersetzen oder begleiten ein Nomen.',ref:'merkmale'},
   artikel:{label:'Artikel erkennen',short:'bestimmt oder unbestimmt',instr:'Wähle die richtige Antwort.',hint:'bestimmt: der, die, das · unbestimmt: ein, eine.',ref:'artikel'},
   artikelein:{icon:'🅰️',winstr:'Schreibe den passenden Artikel.',label:'Artikel einsetzen',short:'Den richtigen Artikel wählen',instr:'Welcher Artikel passt?',hint:'Geschlecht, Zahl und Fall des Nomens beachten.',ref:'artikel'},
   personal:{winstr:'Schreibe das passende Pronomen.',label:'Personalpronomen',short:'Nomen ersetzen',instr:'Welches Pronomen passt?',hint:'Geschlecht, Zahl und Fall des Nomens beachten. Wen? → Akk. Wem? → Dat.',ref:'personal'},
@@ -547,6 +547,6 @@ GT.chapter({id:'pronomen',teil:'wort',nr:6,title:'Pronomen',big:'Er gibt ihr sei
   wissen:{label:'Wissen',short:'Pronomenarten und Regeln',instr:'Wähle die richtige Antwort.',hint:'Schau in der Theorie nach.',ref:'vorgehen'},
   begriff:{icon:'📚',label:'Fachbegriffe wählen',short:'Fremdwort und deutsches Wort',instr:'Wähle den richtigen Begriff.',hint:'Schau bei den Fachbegriffen nach.',ref:'fachbegriffe'},
   begriffin:{icon:'⌨️',label:'Fachbegriffe schreiben',short:'Den Fachbegriff selber schreiben',instr:'Schreibe den Fachbegriff. Achte auf die Schreibweise.',hint:'Fachbegriffe sind Nomen und werden gross geschrieben.',ref:'fachbegriffe'},
-  text:{icon:'🔍',label:'Pronomen im Text',short:'Alle Pronomen in einem Text finden',instr:'Tippe alle Pronomen im Text an (auch Artikel).',hint:'Pronomen ersetzen oder begleiten ein Nomen. Artikel gehören auch dazu.',ref:'merkmale'}},
+  text:{icon:'🔍',label:'Pronomen im Text',short:'Alle Pronomen in einem Text finden',instr:'Wähle alle Pronomen im Text (auch Artikel).',hint:'Pronomen ersetzen oder begleiten ein Nomen. Artikel gehören auch dazu.',ref:'merkmale'}},
  sections:SECS,tasks:task,exercises:EX,merk});
 })();

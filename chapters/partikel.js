@@ -198,7 +198,7 @@ const M=[
 ];
 M.forEach(m=>{
   const raw=m[0].split(' '),targets=[];raw.forEach((w,i)=>{if(w[0]==='*')targets.push(i);});
-  task.push({typ:'markieren',stufe:m[1],lv:m[1]===3?2:1,cats:['sg4'],tokens:raw.map(w=>w.replace(/^\*/,'')),targets,instr:'Tippe alle Partikel an (Präpositionen, Konjunktionen, Adverbien).',why:m[2]});
+  task.push({typ:'markieren',stufe:m[1],lv:m[1]===3?2:1,cats:['sg4'],tokens:raw.map(w=>w.replace(/^\*/,'')),targets,instr:'Wähle alle Partikel (Präpositionen, Konjunktionen, Adverbien).',why:m[2]});
 });
 
 
@@ -212,7 +212,7 @@ const TX=[
 ];
 TX.forEach(m=>{
   const raw=m[0].split(' '),tokens=raw.map(w=>w.replace(/^\*/,'')),targets=[];raw.forEach((w,i)=>{if(w[0]==='*')targets.push(i);});
-  task.push({typ:'text',stufe:m[1],lv:m[1]===3?2:1,cats:['sg4'],tokens,targets,instr:'Tippe alle Partikel im Text an.',why:m[2]});
+  task.push({typ:'text',stufe:m[1],lv:m[1]===3?2:1,cats:['sg4'],tokens,targets,instr:'Wähle alle Partikel im Text.',why:m[2]});
 });
 
 
@@ -339,7 +339,7 @@ GT.chapter({id:'partikel',teil:'wort',nr:7,css:PVCSS,title:'Partikel',big:'Und, 
   konj:{label:'Konjunktion einsetzen',short:'und, aber, weil, obwohl',instr:'Welche Konjunktion passt?',hint:'Grund (weil), Gegensatz (obwohl, aber), Zweck (damit), Bedingung (wenn).',ref:'konj'},
   adverb:{label:'Adverbien',short:'Wann? Wo? Wie? Warum?',instr:'Wähle die richtige Antwort.',hint:'Stelle die passende Frage.',ref:'adverb'},
   art:{label:'Partikelart bestimmen',short:'Adverb, Präposition, Konjunktion oder Interjektion',instr:'Welche Partikelart ist das markierte Wort?',hint:'Vor einem Nomen: Präposition. Verbindet Sätze: Konjunktion. Beantwortet Wann/Wo/Wie: Adverb. Drückt ein Gefühl aus: Interjektion.',ref:'merkmale'},
-  text:{icon:'🔍',label:'Partikel im Text',short:'Alle Partikel in einem Text finden',instr:'Tippe alle Partikel im Text an.',hint:'Partikel verändern sich nicht.',ref:'merkmale'},
+  text:{icon:'🔍',label:'Partikel im Text',short:'Alle Partikel in einem Text finden',instr:'Wähle alle Partikel im Text.',hint:'Partikel verändern sich nicht.',ref:'merkmale'},
   adverbgeg:{icon:'↔️',label:'Adverbien: Gegenteile',short:'Adverbien mit gegenteiliger Bedeutung',instr:'Schreibe das Gegenteil.',hint:'Adverbien nennen Ort, Zeit oder Art. Welches Wort passt als Gegensatz?',ref:'adverb'},
   konjart:{label:'Konjunktionen: neben- oder unterordnend',short:'Nebenordnend oder unterordnend',instr:'Ist die Konjunktion nebenordnend oder unterordnend?',hint:'Bleibt das konjugierte Verb (Personalform) an zweiter Stelle, ist sie nebenordnend. Steht es am Ende, ist sie unterordnend.',ref:'konj'},
   konjstellung:{icon:'🔗',label:'Verbstellung nach Konjunktionen',short:'Welcher Satz ist richtig?',instr:'Welcher Satz ist richtig?',hint:'Nach weil, dass, obwohl … steht das konjugierte Verb am Ende. Nach und, aber, denn, oder bleibt es an zweiter Stelle.',ref:'konj'},
@@ -348,6 +348,6 @@ GT.chapter({id:'partikel',teil:'wort',nr:7,css:PVCSS,title:'Partikel',big:'Und, 
   interjein:{icon:'⌨️',label:'Interjektionen schreiben',short:'Eine passende Interjektion selber schreiben',instr:'Schreibe eine passende Interjektion.',hint:'Welches Gefühl hat die Person? Schmerz, Freude, Ekel?',ref:'interj'},
   wechsel:{icon:'↔️',label:'Wechselpräpositionen einsetzen',short:'auf dem / auf den, im / ins',instr:'Welche Form passt? Frage: Wo oder Wohin?',hint:'Wo? Dativ. Wohin? Akkusativ.',ref:'wechsel'},
   wechselfall:{icon:'📍',label:'Wo oder Wohin? Fall bestimmen',short:'Dativ oder Akkusativ',instr:'Welcher Fall steht nach der Wechselpräposition?',hint:'Wo? Dativ. Wohin? Akkusativ.',ref:'wechsel'},
-  markieren:{label:'Partikel markieren',short:'Alle Partikel finden',instr:'Tippe alle Partikel an.',hint:'Partikel verändern sich nicht.',ref:'merkmale'}},
+  markieren:{label:'Partikel markieren',short:'Alle Partikel finden',instr:'Wähle alle Partikel.',hint:'Partikel verändern sich nicht.',ref:'merkmale'}},
  sections:SECS,tasks:task,exercises:EX,merk});
 })();

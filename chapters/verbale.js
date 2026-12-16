@@ -69,7 +69,7 @@ const M=[
 ];
 M.forEach(m=>{
   const raw=m[0].split(' '),targets=[];raw.forEach((w,i)=>{if(w[0]==='*')targets.push(i);});
-  task.push({typ:'markieren',stufe:m[1],lv:m[1]===3?2:1,cats:['sg2'],tokens:raw.map(w=>w.replace(/^\*/,'')),targets,instr:'Tippe alle Teile des Prädikats an.',why:m[2]});
+  task.push({typ:'markieren',stufe:m[1],lv:m[1]===3?2:1,cats:['sg2'],tokens:raw.map(w=>w.replace(/^\*/,'')),targets,instr:'Wähle alle Teile des Prädikats.',why:m[2]});
 });
 
 
@@ -171,7 +171,7 @@ const EX=[
 ];
 const merk=()=>T(['Begriff','Merksatz'],[['Infinitiv','Grundform des Verbs: lachen, gehen, aufstehen'],['Verbale Teile','Personalform, Infinitiv, Partizip, Verbzusatz'],['Stellung','Aussagesatz: Personalform an zweiter Stelle, andere Teile am Schluss'],['Verbale Wortkette','Subjekt (wer etwas tut) streichen, Verb im Infinitiv ans Ende: dem Kind ein Buch schenken']]);
 const UEM={'rohform':{types:'rohform',cats:'sg1',title:'Infinitiv bilden'},'teile':{types:'markieren,zaehlen',cats:'sg2',title:'Verbale Teile finden'},'wortkette':{types:'wortkette',cats:'sg4',title:'Wortkette bilden'}};SECS.forEach(s=>{if(UEM[s.id]&&!s.uebung)s.uebung=Object.assign({},UEM[s.id]);});
-[[1,'Der Hund *bellt.'],[1,'Anna *liest ein Buch.'],[1,'Wir *spielen im Park Fussball.'],[1,'Der Bus *kommt heute pünktlich.'],[1,'Meine Schwester *singt gern.'],[1,'Am Abend *kocht mein Vater.'],[1,'Die Kinder *warten auf den Zug.'],[1,'*Kommst du morgen?'],[2,'Er *hat den Schlüssel *gesucht.'],[2,'Wir *haben gestern lange *geschlafen.'],[2,'Lena *ist mit dem Velo *gekommen.'],[2,'Die Klasse *wird bald *verreisen.'],[2,'Tim *muss noch *lernen.'],[2,'Ich *will heute früh *schlafen.'],[2,'Du *darfst mit uns *essen.'],[2,'Sie *kann sehr gut *zeichnen.'],[2,'Der Zug *fährt um acht Uhr *ab.'],[2,'Mia *räumt ihr Zimmer *auf.'],[2,'Wir *laden unsere Freunde *ein.'],[2,'Der Film *fängt gleich *an.'],[2,'*Hast du die Aufgabe *verstanden?'],[2,'Nach der Pause *schreiben wir einen Test.'],[3,'Wir *müssen morgen früh *aufstehen.'],[3,'Er *hat seine Mutter *angerufen.'],[3,'Sie *hat gestern nicht *kommen *wollen.'],[3,'Das Velo *ist gestern *repariert *worden.'],[3,'Du *hättest früher *fragen *sollen.'],[3,'Er *wird wohl *eingeschlafen *sein.'],[3,'Die Schüler *haben das Zimmer *aufgeräumt.'],[3,'Ich *möchte dich gern *besuchen.']].forEach(m=>{const raw=m[1].split(' '),targets=[];raw.forEach((w,i)=>{if(w[0]==='*')targets.push(i);});task.push({typ:'markieren',stufe:m[0],lv:1,cats:['sg2'],gl:'Verbale Teile',tokens:raw.map(w=>w.replace(/^\*/,'')),targets,instr:'Tippe alle verbalen Teile an.',why:'Verbale Teile: '+targets.map(i=>raw[i].slice(1).replace(/[.?!]$/,'')).join(' · ')+'.'});});
+[[1,'Der Hund *bellt.'],[1,'Anna *liest ein Buch.'],[1,'Wir *spielen im Park Fussball.'],[1,'Der Bus *kommt heute pünktlich.'],[1,'Meine Schwester *singt gern.'],[1,'Am Abend *kocht mein Vater.'],[1,'Die Kinder *warten auf den Zug.'],[1,'*Kommst du morgen?'],[2,'Er *hat den Schlüssel *gesucht.'],[2,'Wir *haben gestern lange *geschlafen.'],[2,'Lena *ist mit dem Velo *gekommen.'],[2,'Die Klasse *wird bald *verreisen.'],[2,'Tim *muss noch *lernen.'],[2,'Ich *will heute früh *schlafen.'],[2,'Du *darfst mit uns *essen.'],[2,'Sie *kann sehr gut *zeichnen.'],[2,'Der Zug *fährt um acht Uhr *ab.'],[2,'Mia *räumt ihr Zimmer *auf.'],[2,'Wir *laden unsere Freunde *ein.'],[2,'Der Film *fängt gleich *an.'],[2,'*Hast du die Aufgabe *verstanden?'],[2,'Nach der Pause *schreiben wir einen Test.'],[3,'Wir *müssen morgen früh *aufstehen.'],[3,'Er *hat seine Mutter *angerufen.'],[3,'Sie *hat gestern nicht *kommen *wollen.'],[3,'Das Velo *ist gestern *repariert *worden.'],[3,'Du *hättest früher *fragen *sollen.'],[3,'Er *wird wohl *eingeschlafen *sein.'],[3,'Die Schüler *haben das Zimmer *aufgeräumt.'],[3,'Ich *möchte dich gern *besuchen.']].forEach(m=>{const raw=m[1].split(' '),targets=[];raw.forEach((w,i)=>{if(w[0]==='*')targets.push(i);});task.push({typ:'markieren',stufe:m[0],lv:1,cats:['sg2'],gl:'Verbale Teile',tokens:raw.map(w=>w.replace(/^\*/,'')),targets,instr:'Wähle alle verbalen Teile.',why:'Verbale Teile: '+targets.map(i=>raw[i].slice(1).replace(/[.?!]$/,'')).join(' · ')+'.'});});
 /* ---- Erweiterung 23.11.2026 ---- */
 (function(){
 const _p0=task.push.bind(task),_have=new Set(task.map(t=>(t.prompt||'')+'|'+(t.sent||'')+'|'+t.answer));
@@ -205,7 +205,7 @@ task.push=function(t){const k=(t.prompt||'')+'|'+(t.sent||'')+'|'+t.answer;if(_h
 ['Er *kann gut *schwimmen.',2,'Das Prädikat: «kann … schwimmen».']
 ].forEach(m=>{
   const raw=m[0].split(' '),targets=[];raw.forEach((w,i)=>{if(w[0]==='*')targets.push(i);});
-  task.push({typ:'markieren',stufe:m[1],lv:m[1]===3?2:1,cats:['sg2'],tokens:raw.map(w=>w.replace(/^\*/,'')),targets,instr:'Tippe alle Teile des Prädikats an.',why:m[2]});
+  task.push({typ:'markieren',stufe:m[1],lv:m[1]===3?2:1,cats:['sg2'],tokens:raw.map(w=>w.replace(/^\*/,'')),targets,instr:'Wähle alle Teile des Prädikats.',why:m[2]});
 });
 [
 ['Wie nennt man die Rohform eines Verbs noch?',['Infinitiv','Partizip','Personalform','Imperativ'],'Infinitiv','Rohform und Infinitiv sind dasselbe: «lachen».','sg1',1],
@@ -229,7 +229,7 @@ GT.chapter({id:'verbale',teil:'satz',nr:3,title:'Verbale Wortkette',big:'Er hat 
   wortkette:{icon:'⛓️',label:'Verbale Wortkette bilden',short:'Wortkette bilden',instr:'Schreibe die verbale Wortkette.',winstr:'Schreibe die verbale Wortkette.',hint:'Subjekt weglassen, Verb in den Infinitiv, ans Ende stellen, Vorsilbe anhängen.',ref:'wortkette'},
   fach:{icon:'⌨️',label:'Fachbegriffe schreiben',short:'Den Fachbegriff selber schreiben',instr:'Schreibe den Fachbegriff. Ein kleiner Tippfehler ist nicht schlimm.',hint:'Schau im Merkblatt nach.',ref:'teile'},
   wissen:{label:'Wissen',short:'Verbale Teile und Wortkette',instr:'Wähle die richtige Antwort.',hint:'Schau in der Theorie nach.',ref:'teile'},
-  markieren:{label:'Prädikat markieren',short:'Alle Verbteile finden',instr:'Tippe alle Teile des Prädikats an.',hint:'Suche alle Verbformen im Satz.',ref:'teile'}},
+  markieren:{label:'Prädikat markieren',short:'Alle Verbteile finden',instr:'Wähle alle Teile des Prädikats.',hint:'Suche alle Verbformen im Satz.',ref:'teile'}},
  sections:SECS,tasks:task,exercises:EX,merk});
 GT.chapters['verbale'].glossar=true;
 })();

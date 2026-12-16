@@ -790,7 +790,7 @@ function annoHtml(text, marks) {
   return out + E(text.slice(pos));
 }
 
-const BOX_START = 'Tippe auf eine markierte Stelle. Hier steht dann der Kommentar. Mit den Knöpfen oben blendest du Bereiche aus. Gestrichelt = unsicher: Wenn du es schon richtig hattest, ignoriere es.';
+const BOX_START = 'Wähle eine markierte Stelle. Hier steht dann der Kommentar. Mit den Knöpfen oben blendest du Bereiche aus. Gestrichelt = unsicher: Wenn du es schon richtig hattest, ignoriere es.';
 function boxHtml() {
   const i = st.sel, m = st.marks && st.marks[i];
   if (m == null || !m) return { cls: 'sc-anno-box', html: E(BOX_START) };
@@ -965,7 +965,7 @@ function resultHtml() {
         '<span><button type="button" class="btn sm" data-a="theorie" data-t="' + keyOf(u.id) + '" data-v="' + u.id + '">Theorie</button> <button type="button" class="btn sm primary" data-a="config" data-t="' + keyOf(u.id) + '" data-v="' + u.id + '">Üben →</button></span></div>').join(''));
     }
   }
-  if (fb.teilFehler && fb.teilFehler.length) h += '<div class="card sc-ai"><b>Nicht alles konnte geprüft werden:</b> ' + fb.teilFehler.map(E).join(', ') + '. Tippe nochmals auf «Nochmals prüfen».</div>';
+  if (fb.teilFehler && fb.teilFehler.length) h += '<div class="card sc-ai"><b>Nicht alles konnte geprüft werden:</b> ' + fb.teilFehler.map(E).join(', ') + '. Wähle nochmals «Nochmals prüfen».</div>';
   if (st.fromPhoto) h += '<div class="card sc-ai">Dieser Text stammt aus einem Foto. Lesefehler bei der Abschrift sind möglich.</div>';
   h += '<div class="card sc-ai">' + E(KI_HINWEIS) + '</div>';
   if (st.fbReal && st.testmode && st.diagData) h += '<div class="sc-row"><button type="button" class="btn" data-a="sc-diag">Diagnose kopieren</button><span class="muted" id="sc-diag-msg"></span></div>';
@@ -998,7 +998,7 @@ function screen() {
     '<ul class="sc-crit">' + s.merkmale.map(m => '<li>' + E(m) + '</li>').join('') + '</ul>' +
     '<label class="sc-l">Feedback</label>' + chips([{ v: 'kurz', l: 'Kurz' }, { v: 'ausfuehrlich', l: 'Ausführlich' }], v => mo === v, 'sc-modus') +
     '<label class="sc-l">Worauf soll ich achten?</label>' + chips(fokusItems, fokusOn, 'sc-fokus') +
-    '<div class="muted" style="margin-top:.4rem">' + (st.fokus.length ? 'Nur die gewählten Bereiche werden geprüft.' : 'Allgemein: Feedback zu allen Bereichen. Tippe einen Bereich an, um selbst auszuwählen.') + '</div></div>';
+    '<div class="muted" style="margin-top:.4rem">' + (st.fokus.length ? 'Nur die gewählten Bereiche werden geprüft.' : 'Allgemein: Feedback zu allen Bereichen. Wähle einen Bereich, um selbst auszuwählen.') + '</div></div>';
 
   h += '<div class="card"><h3 style="margin-top:0">2. Dein Text</h3>' +
     '<div class="sc-photo"><button type="button" class="btn sm" data-a="sc-photo">📷 Handschrift fotografieren / Bild wählen</button>' +
@@ -1019,7 +1019,7 @@ function screen() {
 
   h += resultHtml();
 
-  if (!LIVE) h += '<details class="card" id="sc-testd"' + (st.testOpen ? ' open' : '') + '><summary style="cursor:pointer;font-weight:700">Test mit echter KI (nur Vorschau)</summary>' +
+  if (!LIVE) h += '<details class="card" id="sc-testd"' + (st.testOpen ? ' open' : '') + '><summary style="cursor:pointer;font-weight:700">Test mit dem echten Marty (nur Vorschau)</summary>' +
     (typeof st.remaining === 'number' && !st.key ? '<p class="muted">Noch ' + st.remaining + ' Texte heute.</p>' : '') +
     '<p class="muted">Stand des Schreibcoach-Codes: 20261204p (kleine Buttons rechts, Pop-up mit Satz)</p>' +
     '<p class="muted">Ohne Key läuft die Anfrage über den Worker (Limit pro Gerät und Tag). Mit deinem Mistral-Key geht sie direkt von diesem Gerät an Mistral. Der Key bleibt nur in diesem Browser.</p>' +
