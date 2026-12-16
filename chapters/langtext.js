@@ -96,30 +96,31 @@ const brParse=(txt,keys)=>{
   while((m=re.exec(txt))){const pl=txt.slice(last,m.index).trim();if(pl)parts.push({t:pl,f:null});parts.push({t:m[1]+m[3],f:m[2]});last=re.lastIndex;}
   const tail=txt.slice(last).trim();if(tail)parts.push({t:tail,f:null});return parts;
 };
-/* Satzglieder im langen Text: jedes Satzglied anmalen. Adverbiale = einzelnes Wort ohne Präposition, Präpositionalgefüge = beginnt mit Präposition.
+/* Satzglieder im langen Text: jedes Satzglied anmalen. Präpositionalgefüge = vom Verb verlangte Präposition, sonst Adverbiale.
    Prädikat: alle verbalen Teile (auch getrennt). Attribute gehören zum Satzglied. Keine Nebensätze. */
 (function(){
   const c=GT.chapters.satzglieder;if(!c)return;
   const BK=['sj','pr','ak','da','ge','pg','ad'],BN={sj:'Subjekt',pr:'Prädikat',ak:'Akkusativobjekt',da:'Dativobjekt',ge:'Genitivobjekt',pg:'Präpositionalgefüge',ad:'Adverbiale'};
   const ST=[
-[1,"[Der Hund|sj] [bellt|pr] [laut|ad]. [Die Katze|sj] [jagt|pr] [eine Maus|ak]. [Am Abend|pg] [schlafen|pr] [beide|sj] [im Korb|pg]."],
+[1,"[Der Hund|sj] [bellt|pr] [laut|ad]. [Die Katze|sj] [jagt|pr] [eine Maus|ak]. [Am Abend|ad] [schlafen|pr] [beide|sj] [im Korb|ad]."],
 [1,"[Mia|sj] [schenkt|pr] [ihrem Bruder|da] [ein Buch|ak]. [Er|sj] [liest|pr] [es|ak] [sofort|ad]. [Heute|ad] [gefällt|pr] [ihm|da] [die Geschichte|sj]."],
-[1,"[Der Lehrer|sj] [erklärt|pr] [den Schülern|da] [die Aufgabe|ak]. [Die Schüler|sj] [hören|pr] [aufmerksam|ad] [zu|pr]. [Dann|ad] [rechnen|pr] [sie|sj] [die Lösung|ak]."],
-[1,"[Mein Vater|sj] [kocht|pr] [heute|ad] [eine Suppe|ak]. [Wir|sj] [helfen|pr] [ihm|da]. [Alle|sj] [essen|pr] [mit Appetit|pg]."],
-[1,"[Anna|sj] [kauft|pr] [im Laden|pg] [frisches Brot|ak]. [Die Verkäuferin|sj] [gibt|pr] [ihr|da] [einen Apfel|ak]. [Anna|sj] [lächelt|pr] [freundlich|ad]."],
-[1,"[Der Zug|sj] [fährt|pr] [pünktlich|ad] [ab|pr]. [Die Reisenden|sj] [sitzen|pr] [im Wagen|pg]. [Ein Kind|sj] [zeigt|pr] [seiner Mutter|da] [die Berge|ak]."],
-[2,"[Gestern|ad] [besuchte|pr] [unsere Klasse|sj] [den Zoo|ak]. [Wir|sj] [sahen|pr] [im Käfig|pg] [einen Löwen|ak]. [Der Wärter|sj] [erzählte|pr] [uns|da] [viele Geschichten|ak]."],
-[2,"[Meine Schwester|sj] [spielt|pr] [seit drei Jahren|pg] [Klavier|ak]. [Sie|sj] [übt|pr] [täglich|ad]. [Ihr Lehrer|sj] [lobt|pr] [sie|ak] [oft|ad]."],
-[2,"[Der Bäcker|sj] [steht|pr] [früh|ad] [auf|pr]. [Er|sj] [knetet|pr] [den Teig|ak] [mit starken Händen|pg]. [Die Kunden|sj] [warten|pr] [vor dem Laden|pg]."],
-[2,"[Die Kinder|sj] [spielen|pr] [im Hof|pg] [Fussball|ak]. [Plötzlich|ad] [fliegt|pr] [der Ball|sj] [über den Zaun|pg]. [Ein Nachbar|sj] [bringt|pr] [ihnen|da] [den Ball|ak] [zurück|pr]."],
+[1,"[Der Lehrer|sj] [erklärt|pr] [den Schülern|da] [die Aufgabe|ak]. [Die Schüler|sj] [hören|pr] [aufmerksam|ad] [zu|pr]. [Dann|ad] [berechnen|pr] [sie|sj] [die Lösung|ak]."],
+[1,"[Mein Vater|sj] [kocht|pr] [heute|ad] [eine Suppe|ak]. [Wir|sj] [helfen|pr] [ihm|da]. [Alle|sj] [essen|pr] [mit Appetit|ad]."],
+[1,"[Anna|sj] [kauft|pr] [im Laden|ad] [frisches Brot|ak]. [Die Verkäuferin|sj] [gibt|pr] [ihr|da] [einen Apfel|ak]. [Anna|sj] [lächelt|pr] [freundlich|ad]."],
+[1,"[Der Zug|sj] [fährt|pr] [pünktlich|ad] [ab|pr]. [Die Reisenden|sj] [sitzen|pr] [im Wagen|ad]. [Ein Kind|sj] [zeigt|pr] [seiner Mutter|da] [die Berge|ak]."],
+[2,"[Gestern|ad] [besuchte|pr] [unsere Klasse|sj] [den Zoo|ak]. [Wir|sj] [sahen|pr] [im Käfig|ad] [einen Löwen|ak]. [Der Wärter|sj] [erzählte|pr] [uns|da] [viele Geschichten|ak]."],
+[2,"[Meine Schwester|sj] [spielt|pr] [seit drei Jahren|ad] [Klavier|ak]. [Sie|sj] [übt|pr] [täglich|ad]. [Ihr Lehrer|sj] [lobt|pr] [sie|ak] [oft|ad]."],
+[2,"[Der Bäcker|sj] [steht|pr] [früh|ad] [auf|pr]. [Er|sj] [knetet|pr] [den Teig|ak] [mit starken Händen|ad]. [Die Kunden|sj] [warten|pr] [vor dem Laden|ad]."],
+[2,"[Die Kinder|sj] [spielen|pr] [im Hof|ad] [Fussball|ak]. [Plötzlich|ad] [fliegt|pr] [der Ball|sj] [über den Zaun|ad]. [Ein Nachbar|sj] [bringt|pr] [ihnen|da] [den Ball|ak] [zurück|pr]."],
 [2,"[Lena|sj] [schreibt|pr] [ihrer Freundin|da] [einen Brief|ak]. [Darin|ad] [erzählt|pr] [sie|sj] [von den Ferien|pg]. [Die Freundin|sj] [antwortet|pr] [ihr|da] [schnell|ad]."],
-[3,"[Der Förster|sj] [hat|pr] [gestern|ad] [im Wald|pg] [einen Fuchs|ak] [gesehen|pr]. [Das Tier|sj] [ist|pr] [schnell|ad] [davongelaufen|pr]. [Am Sonntag|pg] [gedenkt|pr] [die Gemeinde|sj] [der Verstorbenen|ge]."],
+[3,"[Der Förster|sj] [hat|pr] [gestern|ad] [im Wald|ad] [einen Fuchs|ak] [gesehen|pr]. [Das Tier|sj] [ist|pr] [schnell|ad] [davongelaufen|pr]. [Am Sonntag|ad] [gedenkt|pr] [die Gemeinde|sj] [der Verstorbenen|ge]."],
 [3,"[Ich|sj] [habe|pr] [meiner Oma|da] [ein Foto|ak] [geschickt|pr]. [Sie|sj] [hat|pr] [mir|da] [sofort|ad] [geantwortet|pr]. [Meine Oma|sj] [wird|pr] [bald|ad] [einen Besuch|ak] [machen|pr]."],
-[3,"[Der Trainer|sj] [hat|pr] [den Spielern|da] [die Taktik|ak] [erklärt|pr]. [Die Mannschaft|sj] [kann|pr] [jetzt|ad] [besser|ad] [spielen|pr]. [Nach dem Spiel|pg] [feiern|pr] [alle|sj] [im Klubhaus|pg]."],
-[3,"[Die Lehrerin|sj] [hat|pr] [der Klasse|da] [eine Geschichte|ak] [vorgelesen|pr]. [Danach|ad] [haben|pr] [die Kinder|sj] [über den Schluss|pg] [diskutiert|pr]. [Niemand|sj] [wollte|pr] [nach Hause|pg] [gehen|pr]."],
-[3,"[Wegen des Regens|pg] [muss|pr] [die Klasse|sj] [im Schulhaus|pg] [bleiben|pr]. [Der Hauswart|sj] [hat|pr] [den Kindern|da] [Tee|ak] [gebracht|pr]. [Alle|sj] [danken|pr] [ihm|da] [herzlich|ad]."]
+[3,"[Der Trainer|sj] [hat|pr] [den Spielern|da] [die Taktik|ak] [erklärt|pr]. [Die Mannschaft|sj] [kann|pr] [jetzt|ad] [besser|ad] [spielen|pr]. [Nach dem Spiel|ad] [feiern|pr] [alle|sj] [im Klubhaus|ad]."],
+[3,"[Die Lehrerin|sj] [hat|pr] [der Klasse|da] [eine Geschichte|ak] [vorgelesen|pr]. [Danach|ad] [haben|pr] [die Kinder|sj] [über den Schluss|pg] [diskutiert|pr]. [Niemand|sj] [wollte|pr] [nach Hause|ad] [gehen|pr]."],
+[3,"[Wegen des Regens|ad] [muss|pr] [die Klasse|sj] [im Schulhaus|ad] [bleiben|pr]. [Der Hauswart|sj] [hat|pr] [den Kindern|da] [Tee|ak] [gebracht|pr]. [Alle|sj] [danken|pr] [ihm|da] [herzlich|ad]."],
+[2,"[Die Klasse|sj] [wartet|pr] [vor der Schule|ad] [auf den Bus|pg]. [Mia|sj] [denkt|pr] [an die Ferien|pg]. [Ihr Freund|sj] [hilft|pr] [ihr|da] [am Samstag|ad]."]
   ];
-  c.TYPES.anmalenlang={icon:'📄',label:'Satzglieder im langen Text',short:'Alle Satzglieder in einem längeren Text bestimmen',instr:'Wähle ein Satzglied und tippe alle passenden Wortgruppen im Text an.',hint:'Finde zuerst das Prädikat (alle verbalen Teile). Frage dann: Wer oder was? Wen oder was? Wem? Wessen? Adverbiale sind einzelne Wörter, Präpositionalgefüge beginnen mit einer Präposition.',ref:(c.TYPES.glied||c.TYPES.markieren||{}).ref};
+  c.TYPES.anmalenlang={icon:'📄',label:'Satzglieder im langen Text',short:'Alle Satzglieder in einem längeren Text bestimmen',instr:'Wähle ein Satzglied und tippe alle passenden Wortgruppen im Text an.',hint:'Finde zuerst das Prädikat (alle verbalen Teile). Frage dann: Wer oder was? Wen oder was? Wem? Wessen? Verlangt das Verb die Präposition? Dann Präpositionalgefüge, sonst Adverbiale.',ref:(c.TYPES.glied||c.TYPES.markieren||{}).ref};
   ST.forEach(a=>{
     const parts=brParse(a[1],BK),cats=['sg2'];
     c.TASKS.push({id:nextId(c),typ:'anmalenlang',stufe:a[0],lv:a[0]===3?2:1,cats,parts,sent:'',lang:true,brushKeys:BK,brushNames:BN,why:parts.filter(p=>p.f).map(p=>p.t.replace(/[.,!?;:]$/,'')+' → '+BN[p.f]).join(' · ')});

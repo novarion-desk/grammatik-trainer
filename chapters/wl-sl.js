@@ -23,7 +23,6 @@ const A=[
 ['Wie viele Satzglieder hat: «Es regnet.»?',['2','1','3','4'],'2','Es · regnet.','sg2',1],
 ['Wie viele <b>Wörter</b> hat: «Der kleine Hund bellt laut.»?',['5','3','4','6'],'5','Der · kleine · Hund · bellt · laut.','sg2',1],
 ['Was ist ein <b>Satzglied</b>?',['ein Wort oder eine Wortgruppe, die man im Satz zusammen verschiebt','ein einzelnes Wort','ein Satzzeichen','ein Buchstabe'],'ein Wort oder eine Wortgruppe, die man im Satz zusammen verschiebt','Mit der Verschiebeprobe findest du die Satzglieder.','sg2',2],
-['Was braucht ein vollständiger Satz?',['Wortgruppe mit Verb in der Personalform und Subjekt','Wortgruppe ohne Verb','ein einzelnes Wort','eine Überschrift'],'Wortgruppe mit Verb in der Personalform und Subjekt','Ein vollständiger Satz hat ein Prädikat und ein Subjekt.','sg3',2],
 ['Welche Wortgruppe ist ein <b>vollständiger Satz</b>?',['Anna lacht.','Der grosse Hund','Auf dem Tisch','Gestern Abend'],'Anna lacht.','Subjekt «Anna» und Prädikat «lacht».','sg3',1],
 ['Welche Wortgruppe ist ein <b>vollständiger Satz</b>?',['Wir spielen Fussball.','Der alte Mann','Im Park','Mit dem Bus'],'Wir spielen Fussball.','Hier gibt es Subjekt und Prädikat.','sg3',1],
 ['Welche Wortgruppe ist <b>kein</b> Satz?',['Im grossen Garten','Es regnet.','Komm her!','Hilfe!'],'Im grossen Garten','Es fehlt das Verb in der Personalform.','sg3',2],
@@ -94,55 +93,28 @@ A3.forEach(a=>task.push({typ:'wissen',stufe:a[5],lv:a[5]===3?2:1,cats:[a[4]],pro
 ].forEach(r=>task.push({typ:r[0],stufe:r[1],lv:1,cats:[r[2]],input:true,prompt:r[3],sent:r[4],answer:r[5],accept:r[6]||[],strict:!!r[7],why:'<b>'+r[5]+'</b> '+r[8]}));
 
 const SECS=[
-{id:'unterschied',title:'Unterschied: Wortlehre und Satzlehre',short:'Unterschied',min:10,note:'Einstieg in die Satzlehre: Zwei Blickwinkel auf denselben Satz. Wortlehre (Morphologie) fragt nach dem einzelnen Wort und seiner Form. Satzlehre (Syntax) fragt nach dem Bau des Satzes und den Satzgliedern.',
- html:()=>'<div class="grid2"><div class="card"><h3>Wortlehre (Morphologie)</h3><p>Wir untersuchen <b>einzelne Wörter</b> und ihre Form: Was für ein Wort ist das?</p><p>Der kleine Hund bellt laut.</p><p class="muted">Wortart, Geschlecht, Fall, Zahl, Zeitform, Steigerung.</p></div>'+
- '<div class="card"><h3>Satzlehre (Syntax)</h3><p>Wir untersuchen den <b>Bau des Satzes</b>: Welche Aufgabe haben die Wortgruppen?</p><p>[Der kleine Hund] [bellt] [laut].</p><p class="muted">Satzglieder, Satzarten, Haupt- und Nebensatz.</p></div></div>'+
- T(['Frage','Gehört zur …'],[['Welche Wortart ist «schnell»?','Wortlehre'],['Welches Geschlecht hat «das Handy»?','Wortlehre'],['In welcher Zeitform steht «sie lachte»?','Wortlehre'],['Welches Satzglied ist «dem Lehrer»?','Satzlehre'],['Wie viele Satzglieder hat der Satz?','Satzlehre'],['Ist es ein Haupt- oder ein Nebensatz?','Satzlehre']])+
- '<div class="callout">Ein Satzglied kann aus <b>mehreren Wörtern</b> bestehen: «Der kleine Hund» ist <b>ein</b> Satzglied (aber drei Wörter).</div>'},
-{id:'satz',title:'Was ist ein Satz?',short:'Satz',min:12,note:'Ein Satz teilt etwas Vollständiges mit. Vier Merkmale: Personalform, Subjekt (wer oder was handelt), sinnvolle Aussage, Grossbuchstabe und Satzzeichen. Das Verb ist das Herz des Satzes: Ohne Personalform gibt es keinen Satz. Ausnahmen sind Ausrufe («Hilfe!») und Wörter wie «Danke!». Gemeinsam mit Beispielen an der Tafel sammeln: Satz oder Nicht-Satz?',
- html:()=>'<div style="display:flex;gap:.8rem;align-items:center;padding:.8rem 1rem;border-radius:12px;background:#fef3c7;border:2px solid #d97706;color:#78350f"><span style="font-size:2.2rem">💬</span><div><b style="font-size:1.15rem">Ein Satz teilt etwas Vollständiges mit.</b><br>Man kann ihn verstehen, ohne etwas zu ergänzen.</div></div>'+
- '<h3 style="margin:1rem 0 .4rem">Vier Merkmale</h3><div class="grid2">'+[
-  ['f-verb','❤️','1 · Eine Personalform','Das Verb ist das <b>Herz</b> des Satzes. Es sagt, was geschieht. Die Personalform richtet sich nach der Person: ich lache, du lachst, wir lachen.'],
-  ['f-nomen','👤','2 · Wer oder was?','Im Satz steht, <b>wer oder was</b> etwas tut: «<b>Anna</b> lacht.» Dieser Teil heisst Subjekt. Bei Aufforderungen wie «Komm her!» ist er mitgedacht (du).'],
-  ['f-adj','✅','3 · Ein vollständiger Sinn','Der Satz ist eine <b>Aussage</b>, eine <b>Frage</b> oder eine <b>Aufforderung</b>. Man braucht keine weiteren Wörter, um ihn zu verstehen.'],
-  ['f-part','🔠','4 · Gross und Satzzeichen','Das erste Wort schreibt man <b>gross</b>. Am Schluss steht ein <b>Punkt</b>, ein <b>Fragezeichen</b> oder ein <b>Ausrufezeichen</b>.']
- ].map(x=>'<div class="card f-'+x[0].slice(2)+'" style="border-left:6px solid var(--c);background:var(--b);color:var(--t)"><h3 style="margin:0 0 .3rem;color:var(--t)">'+x[1]+' '+x[2]+'</h3><p style="margin:0">'+x[3]+'</p></div>').join('')+'</div>'+
- '<h3 style="margin:1rem 0 .4rem">Satz oder kein Satz?</h3>'+
+{id:'unterschied',title:'Wortlehre und Satzlehre',short:'Unterschied',min:8,note:'Zwei Blickwinkel auf denselben Satz: Die Wortlehre schaut das einzelne Wort an, die Satzlehre den Bau des Satzes.',
+ html:()=>'<div class="grid2"><div class="card"><h3>Wortlehre</h3><p>Wir untersuchen <b>einzelne Wörter</b>: Was für ein Wort ist das? In welcher Form steht es?</p><p class="muted">Wortart, Geschlecht, Fall, Zahl, Zeitform</p></div>'+
+ '<div class="card"><h3>Satzlehre</h3><p>Wir untersuchen den <b>Bau des Satzes</b>: Welche Wörter gehören zusammen? Welche Aufgabe haben sie?</p><p class="muted">Satzglieder, Satzarten, Haupt- und Nebensatz</p></div></div>'+
+ '<h3 style="margin:1rem 0 .4rem">Derselbe Satz, zwei Blicke</h3>'+
+ T(['Blick','Der kleine Hund jagt die Katze.'],[['Wortlehre','Artikel · Adjektiv · Nomen · Verb · Artikel · Nomen'],['Satzlehre','<b>Subjekt:</b> der kleine Hund · <b>Prädikat:</b> jagt · <b>Objekt:</b> die Katze']]),
+ uebung:{types:'wissen',cats:'ue1',title:'Wortlehre oder Satzlehre?'}},
+{id:'satz',title:'Was ist ein Satz?',short:'Satz',min:10,note:'Gemeinsam Beispiele sammeln: Satz oder kein Satz? Immer zuerst nach der Personalform suchen.',
+ html:()=>'<div class="callout">💬 <b>Ein Satz teilt etwas Vollständiges mit.</b></div>'+
+ '<h3 style="margin:1rem 0 .4rem">Daran erkennst du ihn</h3><ul><li>Er hat eine <b>Personalform</b> (ein Verb, das sich nach der Person richtet).</li><li>Meistens steht im Satz, <b>wer oder was</b> etwas tut.</li></ul>'+
  T(['Wortgruppe','Satz?','Warum?'],[
-  ['Anna <b>lacht</b>.','✅ ja','Personalform «lacht» und wer lacht: Anna.'],
-  ['Wir <b>spielen</b> Fussball.','✅ ja','Personalform «spielen», Subjekt «wir».'],
-  ['<b>Spielst</b> du heute Fussball?','✅ ja','Auch eine Frage ist ein Satz.'],
-  ['<b>Komm</b> her!','✅ ja','Aufforderung: Personalform «komm», gemeint ist «du».'],
-  ['Im grossen Garten','❌ nein','Es fehlt das Verb in der Personalform.'],
-  ['Der alte Mann im Park','❌ nein','Es fehlt das Verb: Was tut der Mann?'],
-  ['Gestern Abend gelacht','❌ nein','«gelacht» ist keine Personalform: Es fehlt «hat» und wer gelacht hat.'],
-  ['Hilfe!','⚠️ Ausnahme','Ausruf mit einem Wort. Er teilt etwas mit, ist aber kein vollständiger Satz.']])+
- '<div class="callout">🔎 <b>Merke:</b> Fehlt die Personalform, ist es kein Satz. Das Verb ist das Wichtigste.</div>'},
-{id:'verb',title:'Das Verb im Satz',short:'Verb',min:12,note:'Das Verb genauer anschauen: Infinitiv (Grundform) und Personalform (richtet sich nach der Person). Personenprobe: Setze eine andere Person ein, das Wort, das sich verändert, ist die Personalform. Bei zusammengesetzten Formen (hat gelacht) ist nur der erste Teil die Personalform. Hier noch keine Satzglieder benennen.',
- html:()=>'<div style="display:flex;gap:.8rem;align-items:center;padding:.8rem 1rem;border-radius:12px;background:var(--b);border:2px solid var(--c);color:var(--t)" class="f-verb"><span style="font-size:2.2rem">⚙️</span><div><b style="font-size:1.15rem">Das Verb ist das Herz des Satzes.</b><br>Es sagt, was geschieht: eine Tätigkeit, ein Vorgang oder ein Zustand.</div></div>'+
- '<div class="grid3" style="margin-top:.8rem">'+[
-  ['🏃','Tätigkeit','laufen, schreiben, lachen, spielen'],['🌧️','Vorgang','regnen, wachsen, schmelzen'],['🛋️','Zustand','sein, bleiben, liegen, wohnen']
- ].map(x=>'<div class="card f-verb" style="text-align:center;background:var(--b);color:var(--t)"><div style="font-size:1.8rem">'+x[0]+'</div><b>'+x[1]+'</b><p class="muted" style="margin:.2rem 0 0">'+x[2]+'</p></div>').join('')+'</div>'+
- '<h3 style="margin:1rem 0 .4rem">Infinitiv und Personalform</h3>'+
- '<div class="grid2"><div class="card"><h3>📖 Infinitiv (Grundform)</h3><p>So steht das Verb im Wörterbuch. Es ändert sich nie.</p><p><span class="tag f-part">lachen</span> <span class="tag f-part">spielen</span> <span class="tag f-part">lesen</span></p></div>'+
- '<div class="card"><h3>🎯 Personalform</h3><p>Sie <b>richtet sich nach der Person</b> (und der Zahl) und ändert sich.</p><p><span class="tag f-verb">lache</span> <span class="tag f-verb">lachst</span> <span class="tag f-verb">lacht</span></p></div></div>'+
- T(['Person','Infinitiv: lachen','Personalform'],[['ich','lachen','ich <b>lache</b>'],['du','lachen','du <b>lachst</b>'],['er / sie / es','lachen','sie <b>lacht</b>'],['wir','lachen','wir <b>lachen</b>'],['ihr','lachen','ihr <b>lacht</b>'],['sie (Mehrzahl)','lachen','sie <b>lachen</b>']])+
- '<h3 style="margin:1rem 0 .4rem">So findest du die Personalform</h3>'+
- '<ol class="steps"><li><b>Personenprobe:</b> Setze eine andere Person ein. «Die Kinder lachen.» → «Ich lache.» Das Wort, das sich ändert, ist die Personalform.</li><li><b>Zeitprobe:</b> Setze eine andere Zeit ein. «Anna lacht.» → «Anna lachte.» Auch hier ändert sich die Personalform.</li><li>Merke: Ein Verb in der Grundform («lachen») oder als Partizip («gelacht») ist <b>keine</b> Personalform.</li></ol>'+
- '<h3 style="margin:1rem 0 .4rem">Wenn das Verb aus mehreren Teilen besteht</h3>'+
- T(['Satz','Personalform','weiterer Verbteil'],[['Anna <b>lacht</b> laut.','lacht','–'],['Anna <b>hat</b> laut <b>gelacht</b>.','hat','gelacht (Partizip)'],['Anna <b>will</b> heute <b>lachen</b>.','will','lachen (Infinitiv)'],['Der Bus <b>fährt</b> früher <b>ab</b>.','fährt','ab (Verbzusatz)']])+
- '<div class="callout">🔎 <b>Merke:</b> Ein Satz hat mindestens eine <b>Personalform</b>. Weitere Verbteile stehen oft am Schluss. Alle gehören zum selben Verb.</div>'},
-{id:'glieder',title:'Die Satzglieder im Überblick',short:'Satzglieder',min:10,note:'Hier nur ein Überblick. Details folgen in den Kapiteln «Die Verschiebeprobe» und «Die Satzglieder benennen». Farbcode (blau, rot, grün, orange, violett, türkis) wird dort eingeführt.',
- html:()=>T(['Satzglied','Frage','Beispiel'],[['Subjekt','Wer oder was?','<b>Der Hund</b> bellt.'],['Prädikat','Was geschieht?','Der Hund <b>bellt</b>.'],['Akkusativobjekt','Wen oder was?','Anna liest <b>ein Buch</b>.'],['Dativobjekt','Wem?','Er hilft <b>dem Freund</b>.'],['Präpositionalgefüge','beginnt mit einer Präposition','Sie spielen <b>im Garten</b>.'],['Adverbiale','einzelnes Wort: Wann? Wo?','Er kommt <b>heute</b>.']])},
-{id:'stolper',title:'Stolpersteine',short:'Stolpersteine',min:6,note:'Verwechslung Wortart/Satzglied häufig. Zwei Fragen stellen: Was für ein Wort? Welche Aufgabe im Satz?',
- html:()=>'<div class="grid3">'+[
-  ['1 · Wortart ≠ Satzglied','Hund ist ein Nomen (Wortart) und kann Subjekt sein (Satzglied).','Zwei verschiedene Fragen.'],
-  ['2 · Mehrere Wörter, ein Glied','«Der kleine Hund» ist ein Satzglied.','Beim Verschieben bleibt es zusammen.'],
-  ['3 · Prädikat nicht immer ein Wort','«Er hat gestern gelacht.» Prädikat: hat … gelacht.','Zwei Teile des Verbs.'],
-  ['4 · Kein Satz ohne Verb','«Im Garten» ist kein Satz.','Es fehlt ein Prädikat.'],
-  ['5 · Satzzeichen','Aussage: Punkt · Frage: ? · Aufforderung: !','Der Satz endet immer mit einem Satzzeichen.'],
-  ['6 · Gross am Satzanfang','«Der Hund bellt.»','Das erste Wort eines Satzes schreibt man gross.']
- ].map(x=>'<div class="card stone"><b>'+x[0]+'</b><p style="margin:.2rem 0">'+x[1]+'</p><p class="muted" style="margin:.2rem 0 0;font-size:.9rem">'+x[2]+'</p></div>').join('')+'</div>'+tryW('wissen,wort')}
+  ['Anna <b>lacht</b>.','✅ ja','Personalform «lacht»'],
+  ['<b>Spielst</b> du heute?','✅ ja','Auch eine Frage ist ein Satz.'],
+  ['<b>Komm</b> her!','✅ ja','Aufforderung: «du» ist mitgemeint.'],
+  ['Im grossen Garten','❌ nein','Es fehlt die Personalform.'],
+  ['Gestern Abend gelacht','❌ nein','«gelacht» ist keine Personalform.']]),
+ uebung:{types:'wissen',cats:'ue2',title:'Satz oder kein Satz?'}},
+{id:'verb',title:'Die Personalform',short:'Personalform',min:10,note:'Personenprobe vormachen: eine andere Person einsetzen. Das Wort, das sich ändert, ist die Personalform.',
+ html:()=>'<div class="grid2"><div class="card"><h3>📖 Infinitiv</h3><p>Die Grundform, so steht das Verb im Wörterbuch.</p><p><span class="tag f-part">lachen</span> <span class="tag f-part">spielen</span></p></div>'+
+ '<div class="card"><h3>🎯 Personalform</h3><p>Die Personalform ist angepasst an <b>Person, Zeit und Modus</b>.</p><p><span class="tag f-verb">du lachst</span> <span class="tag f-verb">wir lachen</span> <span class="tag f-verb">sie lachte</span> <span class="tag f-verb">lach!</span></p></div></div>'+
+ '<h3 style="margin:1rem 0 .4rem">So findest du sie</h3><ol class="steps"><li><b>Personenprobe:</b> «Die Kinder <b>lachen</b>.» → «Ich <b>lache</b>.»</li><li><b>Zeitprobe:</b> «Anna <b>lacht</b>.» → «Anna <b>lachte</b>.»</li></ol><p>Das Wort, das sich ändert, ist die Personalform.</p>'+
+ '<div class="callout">🔎 In «Anna <b>hat</b> gelacht» ist nur <b>hat</b> die Personalform.</div>',
+ uebung:{types:'wissen',cats:'ue3',title:'Personalform finden'}}
 ];
 const EX=[
  ['Gehört die Frage «Welche Wortart ist das Wort?» zur Wortlehre oder zur Satzlehre?','Zur Wortlehre (Morphologie).',1],
@@ -155,20 +127,16 @@ const EX=[
  ['Finde die Personalform und den weiteren Verbteil: «Anna hat gestern gelacht.»','Personalform: hat · weiterer Teil: gelacht',2],
  ['Schreibe selber drei Sätze: eine Aussage, eine Frage, eine Aufforderung. Markiere die Personalform.','Beispiel: Tim spielt Fussball. · Spielt Tim Fussball? · Spiel Fussball!',2]
 ];
-const merk=()=>'<h3>🔤 Wortlehre und Satzlehre</h3>'+T(['Bereich','Fachwort','Frage','Beispiel'],[['Wortlehre','Morphologie','Was für ein Wort ist das? Welche Form hat es?','Wortart, Geschlecht, Fall, Zahl, Zeitform, Steigerung'],['Satzlehre','Syntax','Wie ist der Satz gebaut?','Satzglieder, Satzarten, Haupt- und Nebensatz']])+
- '<h3>💬 Was ist ein Satz?</h3><ul><li>Ein Satz hat eine <b>Personalform</b> (das Verb, das sich nach der Person richtet).</li><li>Es steht darin, <b>wer oder was</b> etwas tut (Subjekt).</li><li>Er ist eine <b>Aussage</b>, <b>Frage</b> oder <b>Aufforderung</b> mit vollständigem Sinn.</li><li>Das erste Wort schreibt man <b>gross</b>, am Schluss steht ein <b>Satzzeichen</b>.</li><li>Fehlt die Personalform, ist es <b>kein Satz</b> («Im grossen Garten»).</li></ul>'+
- T(['Wortgruppe','Satz?','Grund'],[['Anna lacht.','ja','Personalform «lacht»'],['Spielst du Fussball?','ja','Frage mit Personalform'],['Komm her!','ja','Aufforderung'],['Der alte Mann im Park','nein','Verb fehlt'],['Gestern Abend gelacht','nein','«gelacht» ist keine Personalform']])+
- '<h3>⚙️ Das Verb</h3>'+T(['Begriff','Bedeutung','Beispiel'],[['Infinitiv','Grundform, ändert sich nie','lachen, spielen'],['Personalform','richtet sich nach Person und Zahl','ich lache, du lachst, wir lachen'],['Partizip','Form für zusammengesetzte Zeiten','gelacht, gespielt'],['Verbzusatz','Teil, der am Schluss steht','Der Bus fährt früher <b>ab</b>.']])+
- '<h3>🔎 So findest du die Personalform</h3><ol><li>Personenprobe: Setze eine andere Person ein. Was sich ändert, ist die Personalform.</li><li>Zeitprobe: Setze eine andere Zeit ein. «lacht» wird «lachte».</li><li>Infinitiv und Partizip sind keine Personalformen.</li></ol>'+
- '<h3>⚠️ Satzglied und Wortart</h3><p>Die <b>Wortart</b> sagt, was für ein Wort es ist (Nomen, Verb …). Das <b>Satzglied</b> sagt, welche Aufgabe eine Wortgruppe im Satz hat. Ein Satzglied kann aus mehreren Wörtern bestehen: «Der kleine Hund» ist <b>ein</b> Satzglied.</p>';
-const UEM={'unterschied':{types:'wort',cats:'sg2'},'satz':{types:'wort',cats:'sg2'}};SECS.forEach(s=>{if(UEM[s.id]&&!s.uebung)s.uebung=Object.assign({},UEM[s.id]);});
+const merk=()=>'<h3>🔤 Wortlehre und Satzlehre</h3>'+T(['Bereich','Frage'],[['Wortlehre','Was für ein Wort ist das? In welcher Form steht es?'],['Satzlehre','Wie ist der Satz gebaut?']])+
+ '<h3>💬 Der Satz</h3><ul><li>Ein Satz hat eine <b>Personalform</b>.</li><li>Meistens steht darin, <b>wer oder was</b> etwas tut.</li></ul>'+
+ '<h3>🎯 Die Personalform</h3><ul><li><b>Infinitiv:</b> Grundform (lachen)</li><li><b>Personalform:</b> angepasst an Person, Zeit und Modus (du lachst, wir lachen, sie lachte, lach!)</li><li><b>Proben:</b> Person oder Zeit ändern. Was sich ändert, ist die Personalform.</li></ul>';
 /* ---- Erweiterung 23.11.2026 ---- */
 (function(){
 const _p0=task.push.bind(task),_have=new Set(task.map(t=>(t.prompt||'')+'|'+(t.sent||'')+'|'+t.answer));
 task.push=function(t){const k=(t.prompt||'')+'|'+(t.sent||'')+'|'+t.answer;if(_have.has(k))return task.length;_have.add(k);return _p0(t);};
 const WS=['Wortlehre','Satzlehre','beides','keines'];
 [['Adverb','Wortlehre','Das Adverb ist eine Wortart (Partikel).'],['Artikel','Wortlehre','Der Artikel ist eine Wortart.'],['Präposition','Wortlehre','Die Präposition ist eine Wortart (Partikel).'],['Konjunktion','Wortlehre','Die Konjunktion ist eine Wortart (Partikel).'],
-['Satzglied','Satzlehre','Satzglieder sind Teile eines Satzes.'],['Adverbiale','Satzlehre','Die Adverbiale ist ein Satzglied.'],['Hauptsatz','Satzlehre','Der Hauptsatz ist ein Teilsatz.'],['Akkusativobjekt','Satzlehre','Das Akkusativobjekt ist ein Satzglied.'],['Dativobjekt','Satzlehre','Das Dativobjekt ist ein Satzglied.'],['Satzart','Satzlehre','Aussage, Frage und Aufforderung sind Satzarten.']
+['Satzglied','Satzlehre','Satzglieder sind Teile eines Satzes.'],['Adverbiale','Satzlehre','Das Adverbiale ist ein Satzglied.'],['Hauptsatz','Satzlehre','Der Hauptsatz ist ein Teilsatz.'],['Akkusativobjekt','Satzlehre','Das Akkusativobjekt ist ein Satzglied.'],['Dativobjekt','Satzlehre','Das Dativobjekt ist ein Satzglied.'],['Satzart','Satzlehre','Aussage, Frage und Aufforderung sind Satzarten.']
 ].forEach(a=>task.push({typ:'wissen',stufe:1,lv:1,cats:['sg1'],prompt:'Wo gehört «'+a[0]+'» hin?',opts:WS,answer:a[1],why:'<b>'+a[1]+'.</b> '+a[2]}));
 const A4=[
 ['Wie viele Satzglieder hat: «Die Katze schläft auf dem Sofa.»?',['3','4','5','2'],'3','Die Katze · schläft · auf dem Sofa.','sg2',1],
@@ -188,8 +156,6 @@ const A4=[
 ['Welche Wortgruppe ist ein <b>vollständiger Satz</b>?',['Es schneit.','Der Schnee','Im Winter','Kalt und weiss'],'Es schneit.','Subjekt «Es» und Prädikat «schneit».','sg3',1],
 ['Welche Wortgruppe ist <b>kein</b> Satz?',['Auf dem Pausenplatz','Wir spielen.','Hör zu!','Es regnet.'],'Auf dem Pausenplatz','Es fehlt die Personalform des Verbs.','sg3',2],
 ['Welches Satzzeichen steht am Ende einer Frage?',['Fragezeichen','Punkt','Komma','Doppelpunkt'],'Fragezeichen','Fragesätze enden mit einem Fragezeichen.','sg3',1],
-['Woran erkennst du einen Satz?',['Er hat eine Personalform und ein Subjekt.','Er hat mindestens fünf Wörter.','Er beginnt mit einem Nomen.','Er endet mit einem Komma.'],'Er hat eine Personalform und ein Subjekt.','Die Länge entscheidet nicht: «Es regnet.» ist ein Satz.','sg3',2],
-['Wie viele Satzglieder hat der kürzeste vollständige Satz mindestens?',['2','1','3','4'],'2','Subjekt und Prädikat, z. B. «Es regnet.»','sg3',2],
 ['Welches Wort ist ein <b>Satzglied</b>, aber keine Wortart?',['Subjekt','Verb','Nomen','Adjektiv'],'Subjekt','Subjekt ist ein Satzglied. Verb, Nomen und Adjektiv sind Wortarten.','sg2',2],
 ['Welches Wort ist eine <b>Wortart</b>, aber kein Satzglied?',['Adjektiv','Subjekt','Prädikat','Objekt'],'Adjektiv','Adjektiv ist eine Wortart. Subjekt, Prädikat und Objekt sind Satzglieder.','sg2',2]
 ];
@@ -211,17 +177,24 @@ A4.forEach(a=>task.push({typ:'wissen',stufe:a[5],lv:a[5]===3?2:1,cats:[a[4]],pro
 ['fach',1,'sg4','Wie heisst die Wortart von «Haus»?','Es ist ein …','Nomen',['Das Nomen','Substantiv'],true,'Nomen = Namenwort.']
 ].forEach(r=>task.push({typ:r[0],stufe:r[1],lv:1,cats:[r[2]],input:true,prompt:r[3],sent:r[4],answer:r[5],accept:r[6],strict:!!r[7],why:'<b>'+r[5]+'.</b> '+r[8]}));
 task.push=_p0;
+task.forEach(t=>{const q=t.prompt||'';
+ if(t.typ!=='wissen')return;
+ if(q.startsWith('Zu welchem Bereich'))t.cats.push('ue1');
+ if(/vollständiger Satz|<b>kein<\/b> Satz|keine Personalform|kein Satz<\/b>/.test(q))t.cats.push('ue2');
+ if(q.includes('die <b>Personalform</b>?')||q.includes('ist die Personalform')||q.includes('erkennst du die <b>Personalform</b>'))t.cats.push('ue3');});
 })();
 
 GT.chapter({id:'wl-sl',teil:'satz',nr:1,title:'Wortlehre und Satzlehre',big:'Wörter und Sätze untersuchen',desc:'Wortart oder Satzglied: was ist der Unterschied?',
  ex:'«[Der kleine Hund] ['+mk('verb','bellt')+'] [laut].»',
- goals:['Ich erkläre, was die Wortlehre (Morphologie) und die Satzlehre (Syntax) untersuchen, und ordne Fragen dem richtigen Bereich zu.','Ich erkläre, was ein Satz ist: Er hat eine Personalform, sagt, wer oder was etwas tut, und endet mit einem Satzzeichen.','Ich erkenne die Personalform eines Verbs und unterscheide sie vom Infinitiv.','Ich entscheide, ob eine Wortgruppe ein Satz ist, und begründe es.'],
+ goals:['Ich kann erklären, was Wortlehre und Satzlehre untersuchen.','Ich kann entscheiden, ob etwas ein Satz ist, und es begründen.','Ich kann die Personalform finden.'],
+ noExSlide:true,checkCats:'ue1,ue2,ue3',
  liveCats:['sg1','sg3','sg4'],
  cats:C,catTitle:'Welche Themen?',catWord:'Thema',
  types:{
-  zaehlen:{icon:'🔢',label:'Satzglieder zählen',short:'Wie viele Satzglieder hat der Satz?',instr:'Schreibe die Zahl.',hint:'Mache die Verschiebeprobe: Was lässt sich zusammen verschieben?',ref:'glieder'},
+  zaehlen:{icon:'🔢',label:'Satzglieder zählen',short:'Wie viele Satzglieder hat der Satz?',instr:'Schreibe die Zahl.',hint:'Mache die Verschiebeprobe: Was lässt sich zusammen verschieben?',ref:'unterschied'},
 wissen:{label:'Wissen',short:'Wortlehre oder Satzlehre',instr:'Wähle die richtige Antwort.',hint:'Wortart = Was ist das Wort? Satzglied = Welche Aufgabe hat es?',ref:'unterschied'},
   fach:{icon:'⌨️',label:'Fachbegriffe schreiben',short:'Den Fachbegriff selber schreiben',instr:'Schreibe den Fachbegriff. Ein kleiner Tippfehler ist nicht schlimm.',hint:'Wortlehre = Morphologie, Satzlehre = Syntax.',ref:'unterschied'},
   wort:{label:'Wortart bestimmen',short:'Einzelne Wörter bestimmen',instr:'Tippe das richtige Wort an.',hint:'Wortarten: Nomen, Verb, Adjektiv, Pronomen, Partikel.',ref:'unterschied'}},
  sections:SECS,tasks:task,exercises:EX,merk});
+GT.chapters['wl-sl'].glossar=true; /* kein Glossar in diesem Kapitel */
 })();

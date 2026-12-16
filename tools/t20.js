@@ -14,7 +14,7 @@ for(const id of Object.keys(GT.chapters)){
   if(t.opts&&!t.opts.includes(t.answer)){bad++;console.log(' answer not in opts',t.id,t.answer)}
   if(t.opts&&new Set(t.opts).size!==t.opts.length){bad++;console.log(' dup opts',t.id)}
   if(t.cuts&&(!t.cuts.length||t.cuts.some(i=>i>=t.tokens.length-1))){bad++;console.log(' bad cuts',t.id)}
-  if(t.tokens&&!t.cuts&&(!t.targets.length||t.targets.some(i=>i>=t.tokens.length))){bad++;console.log(' bad targets',t.id)}
+  if(t.tokens&&!t.cuts&&t.typ!=='trennbest'&&(!t.targets.length||t.targets.some(i=>i>=t.tokens.length))){bad++;console.log(' bad targets',t.id)}
   if(!t.opts&&!t.tokens&&!t.parts&&!t.input){bad++;console.log(' no answer form',t.id)}
   const k=t.typ+(t.instr||"")+(t.gl||"")+"|"+(t.sent||'')+(t.prompt||'')+(t.tokens||[]).join(' ')+(t.parts?JSON.stringify(t.parts):'')+t.answer+JSON.stringify([t.targets||0,t.cuts||0,t.opts?[...t.opts].sort():0]);if(seen.has(k)){bad++;console.log(' dup',t.id,k.slice(0,60))}seen.add(k);});
  const cnt={};C.TASKS.forEach(t=>{const k=t.typ+'/'+t.stufe;cnt[k]=(cnt[k]||0)+1});
@@ -30,7 +30,8 @@ for(const id of Object.keys(GT.chapters)){
   cl('config',id);
   for(let r=0;r<2;r++){cl('start');let n=0;
    while(q('#checkBtn')){const R=T.S.R,t=R.tasks[R.i];
-    if(t.cuts){(r===0?t.cuts:[]).forEach(i=>click(q('.gap[data-i="'+i+'"]')));if(r===1)click(q('.gap[data-i="0"]'));}
+    if(t.typ==='trennbest'){t.tokens.forEach((x,i)=>{R.paint[i]=t.roles[i]});(t.bounds||[]).forEach(i=>{const g=q('.gap[data-i="'+i+'"]');if(g&&!g.disabled)click(g)});q('#checkBtn').disabled=false;}
+    else if(t.cuts){(r===0?t.cuts:[]).forEach(i=>click(q('.gap[data-i="'+i+'"]')));if(r===1)click(q('.gap[data-i="0"]'));}
     else if(t.tokens){t.targets.forEach(i=>click(q('.tok[data-i="'+i+'"]')));}
     else if(t.parts){t.parts.forEach((p,i)=>{if(p.f){click([...d.querySelectorAll('[data-a="brush"]')].find(x=>x.dataset.k===p.f));click(q('[data-a="paint"][data-i="'+i+'"]'))}})}
     else if(q('#wfield')){const f=q('#wfield');f.value=r===0?t.answer:'xx';f.dispatchEvent(new w.Event('input',{bubbles:true}));}

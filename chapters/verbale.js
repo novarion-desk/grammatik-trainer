@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 const GT=window.GT,mk=GT.mk,tryW=GT.tryW,T=GT.table;
-const C={sg1:'Rohform (Infinitiv)',sg2:'Verbale Teile im Satz',sg3:'Prädikat und Satzklammer',sg4:'Verbale Wortkette',sg5:'Verbale Teile benennen',sg6:'Fachbegriffe'};
+const C={sg1:'Infinitiv',sg2:'Verbale Teile im Satz',sg3:'Stellung',sg4:'Verbale Wortkette',sg5:'Verbale Teile benennen',sg6:'Fachbegriffe'};
 const task=[];
 
 /* Rohform bilden */
@@ -149,53 +149,29 @@ const INP=[["praedikat", 1, "sg2", "Schreibe das ganze Prädikat (alle Verbteile
 INP.forEach(r=>task.push({typ:r[0],stufe:r[1],lv:r[1]===3?2:1,cats:[r[2]],input:true,prompt:r[3],sent:r[4],answer:r[5],accept:r[6]||[],strict:!!r[7],why:'<b>'+r[5]+'</b> '+r[8]}));
 
 const SECS=[
-{id:'rohform',title:'Rohform (Infinitiv)',short:'Rohform',min:8,note:'Rohform = Infinitiv = Grundform des Verbs. Bildung: Stamm + -en. Achtung: Die «Rohform eines Satzes» heisst verbale Wortkette (siehe eigene Folie).',
- html:()=>'<p class="lead">Die <b>Rohform</b> (Infinitiv) ist die Grundform des Verbs. So steht es im Wörterbuch.</p>'+[['Sie lacht.','lachen'],['Er spielte.','spielen'],['Wir sind gegangen.','gehen'],['Er steht früh auf.','aufstehen'],['Du liest.','lesen']].map(a=>GT.ui.chips([[a[0],'f-nomen'],'→',[a[1],'f-verb']])).join('')+
- '<div class="callout">Die Rohform endet fast immer auf <b>-en</b> (oder -n). Bei trennbaren Verben schreibt man sie <b>zusammen</b>: aufstehen.</div>'},
-{id:'begriffe',title:'Die verbalen Teile und ihre Namen',short:'Verbale Teile benennen',min:8,note:'Vier Namen für die Verbteile. Personalform = konjugiertes Verb = finites Verb. Die Personalform hat im Hauptsatz einen festen Platz (zweite Stelle).',
- html:()=>T(['Verbaler Teil','Auch genannt','Beispiel'],[['Personalform','konjugiertes Verb, finites Verb','Wir <b>haben</b> gespielt.'],['Infinitiv','Rohform, Grundform','Sie will <b>kommen</b>.'],['Partizip','Mittelwort','Wir haben <b>gespielt</b>.'],['Verbzusatz','abgetrennte Vorsilbe','Er steht früh <b>auf</b>.']])+
- '<div class="callout">Verbale Teile haben einen <b>festen Platz</b>: Die Personalform steht an zweiter Stelle, die übrigen Teile stehen am Schluss.</div>'},
-{id:'teile',title:'Verbale Teile im Satz',short:'Verbale Teile',min:10,note:'Das Prädikat kann aus einem, zwei oder drei Teilen bestehen. Alle Teile gehören zum Prädikat und zusammen.',
- html:()=>'<p class="lead">Das Prädikat besteht aus <b>einem oder mehreren verbalen Teilen</b>.</p>'+
- T(['Fall','Beispiel','Teile'],[['Einfaches Verb','Anna <b>lacht</b>.','1'],['Hilfsverb + Partizip II','Anna <b>hat</b> gestern <b>gelacht</b>.','2'],['Trennbares Verb','Er <b>steht</b> früh <b>auf</b>.','2'],['Modalverb + Rohform','Sie <b>will</b> heute <b>kommen</b>.','2'],['werden + Rohform','Es <b>wird</b> regnen.','2'],['Hilfsverb + Rohform + Rohform','Sie <b>hat</b> <b>kommen</b> <b>wollen</b>.','3']])+
- '<div class="callout"><b>Achtung:</b> Zwischen den Teilen können andere Satzglieder stehen: «Er <b>hat</b> gestern im Park Fussball <b>gespielt</b>.»</div>'},
-{id:'wortkette',title:'Die Rohform des Satzes (verbale Wortkette)',short:'Rohform des Satzes',min:12,note:'Rohform eines Satzes (Satzrohform): die noch nicht ausformulierte Grundstruktur. Alle Satzglieder stehen lose beieinander, das Verb steht in der Grundform am Ende. Zeitform, Person und Satzart sind noch nicht festgelegt. Lässt man das Subjekt weg, entsteht die verbale Wortkette (Anleitungen, Hinweise). Nutzen: verbale Teile bestimmen, Grundform herleiten, zeigen, dass die Personalform die Wortstellung steuert.',
- html:()=>'<p class="lead">Die <b>Rohform eines Satzes</b> ist die Grundstruktur: Alle Satzglieder stehen lose beieinander, das Verb steht in der <b>Grundform am Ende</b>. Zeitform, Person und Satzart sind noch nicht festgelegt.</p>'+
- '<div class="card"><p><b>Rohform:</b> mein Bruder – gestern – ein neues Fahrrad – kaufen</p></div>'+
- T(['Satzart','Satz'],[['Aussagesatz (Präteritum)','Mein Bruder <b>kaufte</b> gestern ein neues Fahrrad.'],['Aussagesatz (umgestellt)','Gestern <b>kauft</b> mein Bruder ein neues Fahrrad.'],['Fragesatz','<b>Kaufte</b> mein Bruder gestern ein neues Fahrrad?'],['Nebensatz','…, weil mein Bruder gestern ein neues Fahrrad <b>kaufte</b>.']])+
- '<div class="callout">Erst durch das <b>Konjugieren</b> (Personalform bilden) und das <b>Verschieben</b> an die richtige Stelle entsteht ein vollständiger Satz. Die Position der Personalform steuert die Wortstellung: 1., 2. oder letzte Stelle.</div>'+
- '<h3>Die verbale Wortkette</h3><p>Lässt du das <b>Subjekt</b> weg und setzt das Verb in den <b>Infinitiv</b>, erhältst du die <b>verbale Wortkette</b> (auch hier: Rohform des Satzes). Man braucht sie für <b>Anleitungen und Hinweise</b>.</p>'+
- T(['Satz','Verbale Wortkette'],[['Der Hausmeister rollte den Teppich aus.','Den Teppich ausrollen.'],['Wir räumen den Klassenraum auf.','Den Klassenraum aufräumen.'],['Der Zug wird in Zürich kontrolliert.','In Zürich kontrolliert werden.']])},
-{id:'klammer',title:'Die Satzklammer',short:'Satzklammer',lv:2,min:8,note:'Ab Niveau B. Die Satzklammer ist ein Bild: Der erste Teil des Prädikats steht an Position 2, der zweite am Ende. Dazwischen das Mittelfeld.',
- html:()=>'<p class="lead">Die Teile des Prädikats bilden eine <b>Klammer</b> um den Rest des Satzes.</p>'+
- '<div class="card"><p style="font-size:1.1rem">Er <b>hat</b> gestern im Park mit seinem Freund Fussball <b>gespielt</b>.</p><p class="muted">Erster Teil an Position 2 · Mittelfeld · zweiter Teil am Satzende</p></div>'+
- T(['Satzart','Wo steht das Verb?'],[['Aussagesatz','Personalform an zweiter Stelle, weitere Teile am Ende'],['Ja-/Nein-Frage','Personalform am Satzanfang'],['Nebensatz (weil, dass …)','Alle Verbteile am Satzende']])},
-{id:'fachbegriffe',title:'Die Fachbegriffe im Überblick',short:'Fachbegriffe',min:6,note:'Diese Begriffe kommen in der Prüfung als Eintippaufgaben vor. Ein kleiner Tippfehler zählt nicht als falsch, wird aber erwähnt.',
- html:()=>T(['Begriff','Bedeutung'],[['Personalform','konjugiertes (finites) Verb'],['Infinitiv','Grundform, Rohform des Verbs'],['Partizip','Verbform wie gespielt, gesehen'],['Verbzusatz','abgetrennte Vorsilbe (fortfahren: fort)'],['Rohform des Satzes','Satz mit allen Satzgliedern und dem Verb in der Grundform am Ende; ohne Subjekt: verbale Wortkette']])},
-{id:'stolper',title:'Stolpersteine',short:'Stolpersteine',min:7,note:'Typische Fehler: Teile vergessen, Verbpartikel nicht erkennen.',
- html:()=>'<div class="grid3">'+[
-  ['1 · Ein Teil vergessen','«Er <b>hat</b> gestern <b>gelacht</b>.»','Beide Teile unterstreichen.'],
-  ['2 · Abgetrennte Vorsilbe','«Er <b>steht</b> früh <b>auf</b>.»','Die Rohform ist «aufstehen».'],
-  ['3 · Modalverb + Rohform','«Sie <b>will</b> heute <b>kommen</b>.»','Beide Teile gehören zum Prädikat.'],
-  ['4 · Rohform ≠ Personalform','«lachen» ↔ «lacht»','Die Personalform hat eine Endung für die Person.'],
-  ['5 · Verbteil im Nebensatz','«…, weil er müde <b>ist</b>.»','Im Nebensatz steht das Verb am Ende.'],
-  ['6 · Rohform von sein','«ich bin, du bist → sein»','Unregelmässige Verben fallen auf.']
- ].map(x=>'<div class="card stone"><b>'+x[0]+'</b><p style="margin:.2rem 0">'+x[1]+'</p><p class="muted" style="margin:.2rem 0 0;font-size:.9rem">'+x[2]+'</p></div>').join('')+'</div>'+tryW('rohform,zaehlen')}
+{id:'rohform',title:'Der Infinitiv',short:'Infinitiv',min:8,note:'Infinitiv = Grundform, wie im Wörterbuch. Trennbare Verben schreibt man zusammen.',
+ html:()=>'<p class="lead">Der <b>Infinitiv</b> ist die Grundform des Verbs. So steht es im Wörterbuch.</p>'+[['Sie lacht.','lachen'],['Er spielte.','spielen'],['Wir sind gegangen.','gehen'],['Er steht früh auf.','aufstehen']].map(a=>GT.ui.chips([[a[0],'f-nomen'],'→',[a[1],'f-verb']])).join('')+
+ '<div class="callout">Der Infinitiv endet auf <b>-en</b> oder <b>-n</b>. Trennbare Verben schreibt man <b>zusammen</b>: aufstehen.</div>'},
+{id:'teile',title:'Verbale Teile im Satz',short:'Verbale Teile',min:10,note:'Alle Teile des Verbs gehören zusammen. Zuerst die Personalform suchen, dann am Satzende nachschauen.',
+ html:()=>'<p class="lead">Ein Verb kann im Satz aus <b>mehreren Teilen</b> bestehen.</p>'+
+ T(['Verbaler Teil','Was ist das?','Beispiel'],[['Personalform','richtet sich nach der Person','Wir <b>haben</b> gespielt.'],['Infinitiv','Grundform','Sie will <b>kommen</b>.'],['Partizip','zum Beispiel gespielt, gesehen','Wir haben <b>gespielt</b>.'],['Verbzusatz','abgetrennter Teil des Verbs','Er steht früh <b>auf</b>.']])+
+ '<div class="callout">Die <b>Personalform</b> steht im Aussagesatz an <b>zweiter Stelle</b>, die anderen Teile stehen am Schluss: «Er <b>hat</b> gestern im Park Fussball <b>gespielt</b>.»</div>'},
+{id:'wortkette',title:'Die verbale Wortkette',short:'Wortkette',min:10,note:'Vormachen: alle verbalen Teile suchen, Subjekt (wer etwas tut) streichen, Verb im Infinitiv ans Ende. Vergleich: eine Liste mit Aufgaben (den Hund füttern).',
+ html:()=>'<div class="callout info"><b>Was ist das?</b> Die verbale Wortkette sagt kurz, was passiert: ohne Subjekt (wer etwas tut), mit dem Verb im Infinitiv am Schluss.</div><div class="callout tip">💡 <b>Wozu?</b> Du siehst, was zum Verb gehört: <i>dem Kind ein Buch schenken</i> (wem? was?). Diese Teile bestimmst du später als Satzglieder.</div>'+
+ '<ol class="steps"><li>Suche alle <b>verbalen Teile</b>.</li><li>Streiche das <b>Subjekt</b> (wer oder was?).</li><li>Setze das Verb im <b>Infinitiv</b> ans Ende.</li></ol>'+
+ T(['Satz','Verbale Wortkette'],[['Die Grossmutter schenkt dem Kind ein Buch.','dem Kind ein Buch <b>schenken</b>'],['Tim räumt sein Zimmer auf.','sein Zimmer <b>aufräumen</b>'],['Am Morgen füttert Mia den Hund.','am Morgen den Hund <b>füttern</b>']])+
+ '<div class="callout">Die Wortkette hat <b>keine Person</b> und <b>keine Zeit</b>. Sie zeigt, was zum Verb gehört.</div>'}
 ];
 const EX=[
- ['Bilde die verbale Wortkette (Rohform ohne Subjekt): «Wir räumen den Klassenraum auf.»','Den Klassenraum aufräumen.',1],
+ ['Schreibe den Infinitiv: sie lacht, wir gingen, er hat gelesen, du fährst.','lachen · gehen · lesen · fahren',1],
  ['Nenne die verbalen Teile: «Er hat gestern gelacht.»','Personalform: hat · Partizip: gelacht',1],
- ['Schreibe die Rohform: sie lacht, wir gingen, er hat gelesen, du fährst.','lachen · gehen · lesen · fahren',1],
- ['Unterstreiche alle Teile des Prädikats: «Er hat gestern lange geschlafen.»','hat · geschlafen',1],
- ['Unterstreiche das Prädikat: «Sie steht jeden Morgen um sechs Uhr auf.»','steht · auf',1],
- ['Unterstreiche das Prädikat: «Wir wollen morgen ins Kino gehen.»','wollen · gehen',1],
- ['Wie viele Teile hat das Prädikat? «Sie hat gestern kommen wollen.»','3 Teile',2],
- ['Bilde einen Satz mit dem Verb «aufstehen» im Präsens.','Beispiel: Ich stehe um sieben Uhr auf.',2],
- ['Wo steht die Personalform? «Gestern hat mein Bruder lange geschlafen.»','An zweiter Stelle: hat. Der weitere Verbteil «geschlafen» steht am Schluss.',2]
+ ['Unterstreiche alle verbalen Teile: «Sie steht jeden Morgen um sechs Uhr auf.»','steht · auf',1],
+ ['Bilde die verbale Wortkette: «Wir räumen den Klassenraum auf.»','den Klassenraum aufräumen',1],
+ ['Bilde die verbale Wortkette: «Der Vater kocht am Abend eine Suppe.»','am Abend eine Suppe kochen',1]
 ];
-const merk=()=>T(['Thema','Merksatz'],[['Rohform','Grundform des Verbs: lachen, gehen, aufstehen. Endet meist auf -en.'],['Rohform des Satzes','Alle Satzglieder lose, Verb in der Grundform am Ende. Ohne Subjekt: verbale Wortkette (Den Teppich ausrollen).'],['Verbale Teile','Personalform, Infinitiv, Partizip, Verbzusatz. Sie haben einen festen Platz.'],['Prädikat','Sagt, was geschieht. Besteht aus einem oder mehreren verbalen Teilen.'],['Mehrere Teile','haben/sein + Partizip II · Modalverb + Rohform · trennbares Verb · werden + Rohform'],['Satzklammer','Die Teile des Prädikats umschliessen den Rest des Satzes.'],['Stellung','Aussagesatz: Verb an Position 2 · Nebensatz: Verb am Ende']]);
-const UEM={'rohform':{types:'rohform',cats:'sg1'},'teile':{types:'zaehlen',cats:'sg2'}};SECS.forEach(s=>{if(UEM[s.id]&&!s.uebung)s.uebung=Object.assign({},UEM[s.id]);});
-if(GT.wg)GT.wg.tasks(task,{n:320,kinds:{basic:6,konj:1},opt:{pron:.3,adj:.2,det:{def:.5,indef:.3,poss:.2}},classes:[{gl:'Verbale Teile',cats:['sg2'],lv:1}],perClass:34});
+const merk=()=>T(['Begriff','Merksatz'],[['Infinitiv','Grundform des Verbs: lachen, gehen, aufstehen'],['Verbale Teile','Personalform, Infinitiv, Partizip, Verbzusatz'],['Stellung','Aussagesatz: Personalform an zweiter Stelle, andere Teile am Schluss'],['Verbale Wortkette','Subjekt (wer etwas tut) streichen, Verb im Infinitiv ans Ende: dem Kind ein Buch schenken']]);
+const UEM={'rohform':{types:'rohform',cats:'sg1',title:'Infinitiv bilden'},'teile':{types:'markieren,zaehlen',cats:'sg2',title:'Verbale Teile finden'},'wortkette':{types:'wortkette',cats:'sg4',title:'Wortkette bilden'}};SECS.forEach(s=>{if(UEM[s.id]&&!s.uebung)s.uebung=Object.assign({},UEM[s.id]);});
+[[1,'Der Hund *bellt.'],[1,'Anna *liest ein Buch.'],[1,'Wir *spielen im Park Fussball.'],[1,'Der Bus *kommt heute pünktlich.'],[1,'Meine Schwester *singt gern.'],[1,'Am Abend *kocht mein Vater.'],[1,'Die Kinder *warten auf den Zug.'],[1,'*Kommst du morgen?'],[2,'Er *hat den Schlüssel *gesucht.'],[2,'Wir *haben gestern lange *geschlafen.'],[2,'Lena *ist mit dem Velo *gekommen.'],[2,'Die Klasse *wird bald *verreisen.'],[2,'Tim *muss noch *lernen.'],[2,'Ich *will heute früh *schlafen.'],[2,'Du *darfst mit uns *essen.'],[2,'Sie *kann sehr gut *zeichnen.'],[2,'Der Zug *fährt um acht Uhr *ab.'],[2,'Mia *räumt ihr Zimmer *auf.'],[2,'Wir *laden unsere Freunde *ein.'],[2,'Der Film *fängt gleich *an.'],[2,'*Hast du die Aufgabe *verstanden?'],[2,'Nach der Pause *schreiben wir einen Test.'],[3,'Wir *müssen morgen früh *aufstehen.'],[3,'Er *hat seine Mutter *angerufen.'],[3,'Sie *hat gestern nicht *kommen *wollen.'],[3,'Das Velo *ist gestern *repariert *worden.'],[3,'Du *hättest früher *fragen *sollen.'],[3,'Er *wird wohl *eingeschlafen *sein.'],[3,'Die Schüler *haben das Zimmer *aufgeräumt.'],[3,'Ich *möchte dich gern *besuchen.']].forEach(m=>{const raw=m[1].split(' '),targets=[];raw.forEach((w,i)=>{if(w[0]==='*')targets.push(i);});task.push({typ:'markieren',stufe:m[0],lv:1,cats:['sg2'],gl:'Verbale Teile',tokens:raw.map(w=>w.replace(/^\*/,'')),targets,instr:'Tippe alle verbalen Teile an.',why:'Verbale Teile: '+targets.map(i=>raw[i].slice(1).replace(/[.?!]$/,'')).join(' · ')+'.'});});
 /* ---- Erweiterung 23.11.2026 ---- */
 (function(){
 const _p0=task.push.bind(task),_have=new Set(task.map(t=>(t.prompt||'')+'|'+(t.sent||'')+'|'+t.answer));
@@ -242,17 +218,18 @@ task.push=function(t){const k=(t.prompt||'')+'|'+(t.sent||'')+'|'+t.answer;if(_h
 task.push=_p0;
 })();
 
-GT.chapter({id:'verbale',teil:'satz',nr:4,title:'Verbale Teile und Rohform des Satzes',big:'Er hat gestern gelacht',desc:'Verbale Teile benennen, Rohform des Satzes und verbale Wortkette bilden',
+GT.chapter({id:'verbale',teil:'satz',nr:3,title:'Verbale Wortkette',big:'Er hat gestern gelacht',desc:'Infinitiv, verbale Teile und verbale Wortkette',
  ex:'«Er '+mk('verb','hat')+' gestern '+mk('verb','gelacht')+'.»',
- goals:['Ich bilde die Rohform eines Verbs.','Ich nenne die verbalen Teile: Personalform, Infinitiv, Partizip, Verbzusatz.','Ich finde alle verbalen Teile im Satz.','Ich weiss, was die Rohform eines Satzes ist, und kann sie bilden (auch als verbale Wortkette).','Ich erkenne die Satzklammer.'],
+ goals:['Ich kann zu einem Verb den Infinitiv bilden.','Ich kann alle verbalen Teile im Satz finden.','Ich kann die verbale Wortkette bilden.'],
+ noExSlide:true,
   write:['rohform'], cats:C,catTitle:'Welche Themen?',catWord:'Thema',
  types:{rohform:{winstr:'Schreibe die Rohform.',label:'Rohform bilden',short:'Infinitiv',instr:'Wähle die richtige Rohform.',hint:'Die Rohform endet auf -en. Bei trennbaren Verben zusammenschreiben.',ref:'rohform'},
   zaehlen:{label:'Verbale Teile zählen',short:'Wie viele Teile hat das Prädikat?',instr:'Wähle die richtige Zahl.',hint:'Suche Hilfsverb, Modalverb, Partizip, Rohform und abgetrennte Vorsilbe.',ref:'teile'},
   praedikat:{icon:'✏️',label:'Prädikat schreiben',short:'Alle Verbteile im Satz notieren',instr:'Schreibe alle Verbteile in der Reihenfolge des Satzes.',hint:'Suche Hilfsverb, Modalverb, Partizip, Infinitiv und abgetrennte Vorsilbe.',ref:'teile'},
-  rohsatz:{icon:'🧩',label:'Aus der Rohform einen Satz bilden',short:'Personalform bilden und verschieben',instr:'Bilde den Satz.',hint:'Verb konjugieren und an die richtige Stelle setzen.',ref:'wortkette'},
-  wortkette:{icon:'⛓️',label:'Verbale Wortkette bilden',short:'Rohform des Satzes',instr:'Schreibe die verbale Wortkette.',winstr:'Schreibe die verbale Wortkette.',hint:'Subjekt weglassen, Verb in den Infinitiv, ans Ende stellen, Vorsilbe anhängen.',ref:'wortkette'},
-  fach:{icon:'⌨️',label:'Fachbegriffe schreiben',short:'Den Fachbegriff selber schreiben',instr:'Schreibe den Fachbegriff. Ein kleiner Tippfehler ist nicht schlimm.',hint:'Schau im Überblick der Fachbegriffe nach.',ref:'fachbegriffe'},
-  wissen:{label:'Wissen',short:'Verbale Teile, Wortkette und Satzklammer',instr:'Wähle die richtige Antwort.',hint:'Schau in der Theorie nach.',ref:'klammer'},
+  wortkette:{icon:'⛓️',label:'Verbale Wortkette bilden',short:'Wortkette bilden',instr:'Schreibe die verbale Wortkette.',winstr:'Schreibe die verbale Wortkette.',hint:'Subjekt weglassen, Verb in den Infinitiv, ans Ende stellen, Vorsilbe anhängen.',ref:'wortkette'},
+  fach:{icon:'⌨️',label:'Fachbegriffe schreiben',short:'Den Fachbegriff selber schreiben',instr:'Schreibe den Fachbegriff. Ein kleiner Tippfehler ist nicht schlimm.',hint:'Schau im Merkblatt nach.',ref:'teile'},
+  wissen:{label:'Wissen',short:'Verbale Teile und Wortkette',instr:'Wähle die richtige Antwort.',hint:'Schau in der Theorie nach.',ref:'teile'},
   markieren:{label:'Prädikat markieren',short:'Alle Verbteile finden',instr:'Tippe alle Teile des Prädikats an.',hint:'Suche alle Verbformen im Satz.',ref:'teile'}},
  sections:SECS,tasks:task,exercises:EX,merk});
+GT.chapters['verbale'].glossar=true;
 })();

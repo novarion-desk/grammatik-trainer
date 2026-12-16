@@ -86,7 +86,7 @@ partikel:[
 ['Subjekt','Satzgegenstand','Fragen: Wer oder was?']],
 verbale:[
 ['Verbale Teile','','Alle Teile des Prädikats: Personalform, Infinitiv, Partizip, Verbzusatz.'],
-['Rohform','','Der Satz mit allen verbalen Teilen, ohne die anderen Wörter.'],
+['Verbale Wortkette','','Ohne Subjekt, das Verb im Infinitiv am Ende: den Hund füttern.'],
 ['Personalform','konjugierte Form','Das Verb, angepasst an Person, Zeit und Modus: ich lese, wir lasen.'],
 ['Infinitiv','Grundform','lesen, laufen.'],
 ['Partizip','Mittelwort','gelesen, gelaufen (Partizip II) oder lesend (Partizip I).'],
@@ -105,8 +105,8 @@ satzglieder:[
 ['Akkusativobjekt (AO)','','Wen oder was? (Akkusativ)'],
 ['Dativobjekt (DO)','','Wem? (Dativ)'],
 ['Genitivobjekt (GO)','','Wessen? (Genitiv)',3],
-['Präpositionalgefüge','','Präposition mit Nomen: auf den Bus, mit dem Zug.'],
-['Adverbiale','adverbiale Bestimmung','Gibt Ort, Zeit, Art oder Grund an: heute, im Park.'],
+['Präpositionalgefüge','','Das Verb verlangt eine bestimmte Präposition: warten auf den Bus.'],
+['Adverbiale','adverbiale Bestimmung','Sagt wann, wo, wie oder warum: heute, im Park.'],
 ['Attribut','Beifügung','Gehört zu einem Nomen und ist kein eigenes Satzglied: das <b>rote</b> Auto.',2],
 ['Gleichsetzungsnominativ','','Wird mit «sein» oder «werden» gleichgesetzt: Anna ist <b>Lehrerin</b>.',3]],
 satzarten:[

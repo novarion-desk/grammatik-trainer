@@ -397,7 +397,7 @@ ol.ex{padding-left:1.4rem}ol.ex li{margin:0 0 1rem;padding-left:.3rem;font-size:
 .ho-grid{display:grid;gap:5mm;grid-template-columns:1fr 1fr}.ho-grid.c1{grid-template-columns:1fr}.ho-grid.hpg:not(:last-child){break-after:page;page-break-after:always}
 .ho-cell{height:var(--hh,58mm);min-height:0}.ho-cell.nr{display:grid;grid-template-columns:58% 1fr;gap:3mm;border:none;background:none}
 .ho-cell.nr>.ho-sl{border:1px solid #94a3b8;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;background:#fff;min-height:0}
-.ho-b{zoom:1;padding:0;flex:1;min-height:0;overflow:hidden;position:relative}.ho-in{width:1000px;transform-origin:0 0;padding:3mm}
+.ho-b{zoom:1;padding:0;flex:1;min-height:0;overflow:hidden;position:relative}.ho-in{width:660px;transform-origin:0 0;padding:3mm}
 .ho-nt{background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(8mm - 1px),#94a3b8 calc(8mm - 1px),#94a3b8 8mm);margin-top:2mm}
 .ho-end{break-inside:avoid;height:125mm;margin-top:4mm;border:1px solid #94a3b8;border-radius:6px;padding:2mm 3mm}.ho-end h3{margin:0 0 1mm;font-size:11pt}.ho-end .ho-nt{height:calc(100% - 9mm)}
 @media (max-width:700px){.ddm{left:0;right:auto;max-width:calc(100vw - 2rem)}.ddm .btn{white-space:normal;text-align:left}}
@@ -463,7 +463,7 @@ body.pm #merk{position:static!important;margin:0!important}}
 'use strict';
 const GT=window.GT={chapters:{},
  WORT:[['Wortarten','wortarten','Nomen, Verb, Adjektiv, Pronomen und Partikel erkennen'],['Nomen','nomen','Wörter für Lebewesen, Dinge und Gedanken'],['Die 4 Fälle','faelle','Nominativ, Genitiv, Dativ und Akkusativ bestimmen'],['Verb','verb','Formen, Zeitformen und Modi'],['Adjektiv','adjektiv','Eigenschaften beschreiben und steigern'],['Pronomen','pronomen','Stellvertreter und Begleiter, auch Artikel'],['Partikel','partikel','Adverb, Konjunktion und Präposition']],
- SATZ:[['#','Teil 1 · Satzglieder und Satzarten'],['Wortlehre und Satzlehre','wl-sl','Wörter und Sätze untersuchen'],['Die Verschiebeprobe','verschiebe','Satzglieder finden und abtrennen'],['Die Satzglieder benennen','satzglieder','Prädikat, Subjekt, Objekte, Adverbiale, Attribut'],['Verbale Teile und Rohform des Satzes','verbale','Verbale Teile, Rohform, verbale Wortkette'],['Satzarten und Satzbau','satzarten','Satzarten, einfacher und zusammengesetzter Satz'],['Das Feldermodell und die Satzklammer','feld','Vorfeld, Satzklammer, Mittelfeld, Nachfeld'],['#','Teil 2 · Zusammengesetzte Sätze'],['Hauptsatz, Nebensatz und Satzgefüge','hs-ns','Satzverbindung, Satzgefüge, Einleitewörter'],['Zusammengezogener Satz','zgs','Gemeinsames Satzglied nur einmal nennen'],['#','Teil 3 · Nebensätze und Komma'],['Arten der Nebensätze','nsarten','Formale Arten, Relativsatz, Bedeutung'],['Kommasetzung','komma','Kommaregeln anwenden'],['#','Teil 4 · Rede wiedergeben'],['Direkte und indirekte Rede','rede','Zeichensetzung, Konjunktiv I, Umformen']],
+ SATZ:[['#','Teil 1 · Satzglieder und Satzarten'],['Wortlehre und Satzlehre','wl-sl','Wörter und Sätze untersuchen'],['Die Verschiebeprobe','verschiebe','Satzglieder finden und abtrennen'],['Verbale Wortkette','verbale','Infinitiv, verbale Teile, verbale Wortkette'],['Die Satzglieder benennen','satzglieder','Prädikat, Subjekt, Objekte, Adverbiale, Attribut'],['Satzarten und Satzbau','satzarten','Satzarten, einfacher und zusammengesetzter Satz'],['Das Feldermodell und die Satzklammer','feld','Vorfeld, Satzklammer, Mittelfeld, Nachfeld'],['#','Teil 2 · Zusammengesetzte Sätze'],['Hauptsatz, Nebensatz und Satzgefüge','hs-ns','Satzverbindung, Satzgefüge, Einleitewörter'],['Zusammengezogener Satz','zgs','Gemeinsames Satzglied nur einmal nennen'],['#','Teil 3 · Nebensätze und Komma'],['Arten der Nebensätze','nsarten','Formale Arten, Relativsatz, Bedeutung'],['Kommasetzung','komma','Kommaregeln anwenden'],['#','Teil 4 · Rede wiedergeben'],['Direkte und indirekte Rede','rede','Zeichensetzung, Konjunktiv I, Umformen']],
  register(c){c.catWord=c.catWord||'Fall';this.chapters[c.id]=c;if(c.TYPES)Object.keys(c.TYPES).forEach(k=>{if(!c.TYPES[k].icon&&ICONS[k])c.TYPES[k].icon=ICONS[k];});if(GT.autoW)GT.autoW(c);},
  mk:(k,t)=>'<mark class="w f-'+k+'">'+t+'</mark>',
  cap:s=>s.charAt(0).toUpperCase()+s.slice(1),
@@ -1510,7 +1510,7 @@ document.getElementById('ref').addEventListener('click',e=>{if(e.target.id==='re
 /* ================= Lehrerteil ================= */
 const SCV=[1,1.25,1.5],SCN=['Normal','Gross','Beamer'];
 const stripH=h=>h.replace(/^\s*<h[23][^>]*>.*?<\/h[23]>/s,'');
-const slidesVis=()=>C().SLIDES.filter(s=>!(s.lv&&lv()<s.lv));
+const slidesVis=()=>C().SLIDES.filter(s=>!(s.lv&&lv()<s.lv)&&!s.printOnly);
 function presOn(){
   if(!teacherAccess())return;
   S.t.pres=true;S.t.fs=false;
@@ -1586,12 +1586,12 @@ function teachInner(mode){
   const c=C();
   if(mode==='m')return ['Merkblatt',c.merk()];
   if(mode==='ho')return ['Handout',hoHtml()];
-  return [mode==='u'?'Übungsblatt':'Übersicht für das Heft',slidesVis().filter(s=>(s.p||'').includes(mode)).map(s=>'<section class="ps"><h2 style="font-size:1.15rem">'+s.title+'</h2>'+(s.print?s.print():stripH(s.html()))+'</section>').join('')];
+  return [mode==='u'?'Übungsblatt':'Übersicht für das Heft',C().SLIDES.filter(s=>!(s.lv&&lv()<s.lv)&&(s.p||'').includes(mode)).map(s=>'<section class="ps"><h2 style="font-size:1.15rem">'+s.title+'</h2>'+(s.print?s.print():stripH(s.html()))+'</section>').join('')];
 }
 const HO={n:'4',notes:'none'};
 function hoHtml(){
   const right=HO.notes==='right',n=+HO.n,V=slidesVis().filter(s=>(s.p||'')!=='');
-  const hh={1:'250mm',2:'123mm',3:'80mm',4:right?'60mm':'123mm',6:'80mm',8:'60mm'}[n]||'60mm';
+  const hh={1:'250mm',2:right?'112mm':'123mm',3:'80mm',4:right?'60mm':'123mm',6:'80mm',8:'60mm'}[n]||'60mm';
   const cell=(s,i)=>{const inner='<div class="ho-t">'+(i+1)+' · '+s.title+'</div><div class="ho-b"><div class="ho-in">'+stripH(s.print?s.print():s.html())+'</div></div>';
     return right?'<div class="ho-cell nr" style="--hh:'+hh+'"><div class="ho-sl">'+inner+'</div><div class="ho-nt"></div></div>':'<div class="ho-cell" style="--hh:'+hh+';border:1px solid #94a3b8;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;background:#fff">'+inner+'</div>';};
   const cols1=right||n<=2||n===3,per=n,pages=[];
@@ -1601,7 +1601,7 @@ function hoHtml(){
 function hoFit(){
   const m=document.getElementById('merk'),old=m.style.cssText;
   m.style.cssText='display:block;position:absolute;left:-10000px;top:0;width:210mm;padding:0 1.8cm;box-sizing:border-box';
-  m.querySelectorAll('.ho-b').forEach(b=>{const x=b.firstElementChild;x.style.transform='none';const z=Math.min(1,b.clientWidth/1000,b.clientHeight/Math.max(1,x.offsetHeight));x.style.transform='scale('+Math.max(.12,z).toFixed(3)+')'});
+  m.querySelectorAll('.ho-b').forEach(b=>{const x=b.firstElementChild;x.style.transform='none';const z=Math.min(1,b.clientWidth/x.offsetWidth,b.clientHeight/Math.max(1,x.offsetHeight));x.style.transform='scale('+Math.max(.12,z).toFixed(3)+')'});
   m.style.cssText=old;
 }
 function openHo(){
@@ -1733,7 +1733,7 @@ GT.chapter=function(d){
     if(tp){if(!TY.markieren||!TASKS.some(t=>t.typ==='markieren'&&t.gl===tp.own&&t.lv<=lv()))return '';
       return '<div class="card uebox noprint nopill" style="margin-top:1rem"><h3 style="margin-top:0">Probier es aus</h3><div class="uechips"><button class="btn sm on" data-a="uetype" data-t="markieren" data-ans="'+tp.own+'">👆 '+tp.own+' im Satz antippen</button>'+(tp.all.length>1?'<button class="btn sm" data-a="uepaint">🎨 Alle bisherigen anmalen</button>':'')+'</div>'+GT.tryW('markieren','',tp.own)+(tp.all.length>1?'<div class="try sgp" data-w="sgpaint" data-known="'+tp.all.join(',')+'" hidden></div>':'')+'</div>';}
     let cats=u.cats||'',types=u.types?String(u.types).split(','):null,ans=u.ans||'',tapc=[];
-    const m=SECX[s.id];if(m!==undefined){const a=m.split('|');cats=a[0]||'';types=a[1]?a[1].split(','):null;if(a[2])tapc=a[2].split(';');}
+    const m=d.noExSlide?undefined:SECX[s.id];if(m!==undefined){const a=m.split('|');cats=a[0]||'';types=a[1]?a[1].split(','):null;if(a[2])tapc=a[2].split(';');}
     if(!cats&&!types&&!s.uebung&&!tapc.length)return '';
     const cf=cats?String(cats).split(','):null,af=ans?ans.split('|'):null;
     tapc=tapc.filter(c=>TY.markieren&&TASKS.some(t=>t.typ==='markieren'&&t.gl===c&&t.lv<=lv()));
@@ -1777,9 +1777,9 @@ GT.chapter=function(d){
        (tys.length>1?'<div class="uechips"><button class="btn sm on" data-a="uetype" data-t="'+tys.join(',')+'" data-ans="'+A0+'">Alle Aufgaben</button>'+tys.map(k=>'<button class="btn sm" data-a="uetype" data-t="'+k+'" data-ans="'+A0+'">'+(TY[k].icon||'')+' '+TY[k].label+'</button>').join('')+'</div>':''));
      return [base,{id:s.id+'-ue',title:'Übung: '+(u.title||s.short||s.title),min:u.min||5,lv:u.lv||s.lv,p:'',note:u.note||'Gemeinsam vorne lösen: Klasse antworten lassen, Antwort begründen, dann «Nächste Aufgabe». Oben kann man den Aufgabentyp wählen.',
        html:()=>'<div class="noprint uebox"><div class="callout info" style="margin:0 0 .8rem">👩‍🏫 <b>Gemeinsam üben:</b> Eine Aufgabe nach der anderen. Antwort begründen lassen, dann «Nächste Aufgabe».</div>'+chips+(tp?GT.tryW('markieren','',tp.own)+(tp.all.length>1?'<div class="try sgp" data-w="sgpaint" data-known="'+tp.all.join(',')+'" hidden></div>':''):GT.tryW(tys.join(','),u.cats,u.ans))+'</div>'}];})))
-   .concat(ex.length?[{id:'uebungen',title:'Gemeinsame Übungen',min:12,p:'u',note:'Einzel- oder Partnerarbeit, danach Lösung einblenden. Jede Antwort begründen lassen. Dieselbe Folie gibt es als Übungsblatt zum Drucken.',html:exLive}]:[])
+   .concat(ex.length?[{id:'uebungen',printOnly:d.noExSlide,title:'Gemeinsame Übungen',min:12,p:'u',note:'Einzel- oder Partnerarbeit, danach Lösung einblenden. Jede Antwort begründen lassen. Dieselbe Folie gibt es als Übungsblatt zum Drucken.',html:exLive}]:[])
    .concat([{id:'merkblatt',title:'Merkblatt',min:4,p:'hm',note:'Als Merkblatt drucken (Menü «Merkblatt drucken») oder abschreiben lassen.',html:()=>d.merk()},
-            {id:'check',title:'Abschluss-Check',min:5,p:'',note:'Als Exit-Ticket einzeln lösen lassen. Das Ergebnis zeigt, wo noch Lücken sind.',html:()=>'<p class="lead">'+(d.tryTypes?'Trenne die Satzglieder.':'Tippe jeweils die richtige Antwort.')+'</p>'+[1,2,3,4].map(()=>GT.tryW(tryAll)).join('')}]);
+            {id:'check',title:'Abschluss-Check',min:5,p:'',note:'Als Exit-Ticket einzeln lösen lassen. Das Ergebnis zeigt, wo noch Lücken sind.',html:()=>'<p class="lead">'+(d.tryTypes?'Trenne die Satzglieder.':'Tippe jeweils die richtige Antwort.')+'</p>'+[1,2,3,4].map(()=>GT.tryW(tryAll,d.checkCats)).join('')}]);
   const allT=Object.keys(d.types);
   const PRESETS=[['Alles gemischt','Alle Aufgabentypen',allT]].concat(allT.slice(0,3).map(k=>[d.types[k].label,d.types[k].short||'Nur dieser Typ',[k]]));
   if(d.css){const st=document.createElement('style');st.textContent=d.css;document.head.appendChild(st);}
@@ -1869,6 +1869,7 @@ GT.__test={askKI,KI_ON,S,poolFor,render,visibleTasks,slidesVis,C,altFor,pickMode
 <script src="chapters/niveau-a.js"></script>
 <script src="chapters/glossar.js"></script>
 <script src="chapters/langtext.js"></script>
+<script src="chapters/satzlehre-bereinigen.js"></script>
 <script src="werkstatt.js"></script>
 <script>if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&!/[?&]demo/.test(location.search)){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 GT.start();</script>

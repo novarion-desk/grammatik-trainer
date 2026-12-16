@@ -16,7 +16,7 @@ window.WS_INTRO={
  "pronomen": "Pronomen stehen für ein Nomen oder begleiten es. Auch die Artikel gehören dazu.",
  "partikel": "Partikel verändern ihre Form nicht. Dazu gehören Präpositionen, Konjunktionen, Adverbien und Interjektionen.",
  "wl-sl": "Die Wortlehre fragt: Was für ein Wort ist das? Die Satzlehre fragt: Welche Aufgabe hat es im Satz?",
- "verbale": "Alle Teile des Verbs im Satz gehören zusammen. In der Rohform stehen sie am Schluss, zum Beispiel «am Morgen früh aufstehen».",
+ "verbale": "Alle Teile des Verbs im Satz gehören zusammen. In der verbalen Wortkette stehen sie am Schluss, zum Beispiel «am Morgen früh aufstehen».",
  "verschiebe": "Was beim Umstellen zusammenbleibt, ist ein Satzglied.",
  "satzglieder": "Ein Satz besteht aus Bausteinen: Prädikat, Subjekt, Objekte und weitere Angaben. Mit Fragen findest du heraus, welcher Baustein welcher ist.",
  "satzarten": "Wir unterscheiden Aussage-, Frage-, Aufforderungs- und Ausrufesätze. Sätze können einfach oder zusammengesetzt sein.",

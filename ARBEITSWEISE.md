@@ -16,7 +16,7 @@ Gemeinsame Regeln für alle Apps stehen in `TEACHING-COCKPIT.md` im Website-Repo
 Reihenfolge in `GT.WORT` und `GT.SATZ` (oben in `index.html`), Skripte unten in `index.html` eingebunden.
 
 Wortlehre: Wortarten, Nomen, Fälle (`faelle.js`), Verb, Adjektiv, Pronomen, Partikel.
-Satzlehre: `wl-sl`, `verschiebe`, `satzglieder`, `verbale`, `satzarten`, `feld`, `hs-ns`, `zgs`, `nsarten`, `komma`, `rede`.
+Satzlehre: `wl-sl`, `verschiebe`, `verbale`, `satzglieder`, `satzarten`, `feld`, `hs-ns`, `zgs`, `nsarten`, `komma`, `rede`.
 
 Einzelne Kapitel erzeugen Aufgaben zufällig. Die Anzahl schwankt darum leicht; Dubletten entfernt der Filter am Ende von `chapters/langtext.js`.
 
@@ -61,6 +61,12 @@ Widgets: `GT.tryW(typen, kategorien)` (Probier-es-aus), Trennen und Verschieben 
 - Alle 18 Kapitel sind in der App. Adjektiv, Verb, Pronomen, Partikel: noch nicht an den Unterlagen geprüft.
 - Ideen: Verbenfächer, Aktiv/Passiv, Konjunktiv I/II, Zusammensetzungen.
 - Offene Punkte: Tests auf iPad und Handy, Lehrer-Login prüfen, KI-Übungsblatt testen, kleine Testgruppe, Einstellungen im Konto speichern, Knopf «Aufgabe melden», Verschieben auch im Übungsmodus, alte Inhalte in `komma.js` und im Teil «Wortstellung» von `hs-ns.js` noch ungeprüft.
+
+## Satzlehre Kapitel 1–4 (16.12.2026)
+
+- Reihenfolge: `wl-sl`, `verschiebe`, `verbale`, `satzglieder`. «Verbale Teile» führt die verbale Wortkette ein; «Rohform» heisst dort «Infinitiv».
+- `chapters/satzlehre-bereinigen.js` (nach den Kapiteln geladen) filtert und korrigiert Aufgaben nachträglich. Neue Aufgaben in diesen Kapiteln dort mitprüfen.
+- Glossar in diesen vier Kapiteln ausgeschaltet; keine «Zusatz»-Sterne.
 
 ## Glossar und lange Texte
 
