@@ -847,7 +847,9 @@ function checkRound(){
     document.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;if(R.order[i]===String(t.answer))b.classList.add('right');else if(i===R.choice)b.classList.add('wrong');});
     document.querySelectorAll('.sbox .hl').forEach(h=>{if(t.cats.length===1)h.classList.add('f-'+t.cats[0]);});
   }
-  R.answered=true;R.hist.push({t,ok,mine,right,conf,typo});saveP(ok,t);if(!t.sgm)noteError(t,ok);
+  R.answered=true;R.hist.push({t,ok,mine,right,conf,typo});
+  const h=R.hist[R.hist.length-1];if(!ok&&!t.sgm){const x=loadE()[errKey(S.ch,t)];h.prevE=x?JSON.parse(JSON.stringify(x)):null;}
+  saveP(ok,t);if(!t.sgm)noteError(t,ok);
   document.getElementById('fb').innerHTML='<div class="fb '+(ok?'ok':'err')+'"><b>'+(ok?'✓ Richtig!':'✗ Nicht ganz richtig.')+'</b> '+(typo?'<span class="typo">Achte auf die Schreibweise: «'+esc(mine)+'» schreibt man «'+esc(plain(t.answer))+'». Das zählt trotzdem als richtig.</span> ':'')+(t.sgm==='trennen'?'Die Satzglieder: '+esc(right):t.why)+xnote+fbX(t,ok,mine,right)+'</div>';
   document.getElementById('checkBtn').hidden=true;document.getElementById('nextBtn').hidden=false;revealNext(document.getElementById('nextBtn'));
   {const kb=document.getElementById('kiBtn');if(kb){kb.hidden=false;kb.disabled=false;}}
@@ -874,7 +876,7 @@ function screenSummary(){
    (cl?'<div class="callout info"><b>Typische Verwechslungen</b><ul style="margin:.3rem 0 0;padding-left:1.2rem">'+cl+'</ul></div>':'')+
    '<div class="actions" style="justify-content:flex-start;margin:1.2rem 0">'+(wrong.length?'<button class="btn primary" data-a="retry">Fehler gezielt wiederholen ('+wrong.length+')</button>':'')+
    '<button class="btn" data-a="again">Neue Runde</button><button class="btn" data-a="ref" data-v="'+worst+'">Zur passenden Theorie</button><button class="btn" data-a="home">Zur Übersicht</button></div>'+
-   '<h3>Alle Fragen</h3>'+H.map((h,i)=>'<div class="rev '+(h.ok?'ok':'err')+'"><b>'+(i+1)+'. '+TY()[h.t.typ].label+'</b> '+(h.ok?(h.typo?'· richtig (Schreibweise beachten)':'· richtig'):'· falsch')+'<div class="muted" style="margin:.2rem 0">'+qText(h.t)+'</div><div>Deine Antwort: '+h.mine+'</div>'+(h.ok?'':'<div style="color:var(--ok)"><b>Richtig:</b> '+h.right+'</div>')+'</div>').join('')+'</div>';
+   '<h3>Alle Fragen</h3>'+H.map((h,i)=>'<div class="rev '+(h.ok?'ok':'err')+'"><b>'+(i+1)+'. '+TY()[h.t.typ].label+'</b> '+(h.ok?(h.marty?'· richtig (von Marty anerkannt)':h.typo?'· richtig (Schreibweise beachten)':'· richtig'):'· falsch')+'<div class="muted" style="margin:.2rem 0">'+qText(h.t)+'</div><div>Deine Antwort: '+h.mine+'</div>'+(h.ok?'':'<div style="color:var(--ok)"><b>Richtig:</b> '+h.right+'</div>')+'</div>').join('')+'</div>';
 }
 let _rk='',_ry=0;
 /* «Frag Marty» (KI-Erklärung): für alle sichtbar, ausser im Prüfungsmodus; mit «#ki-aus» im Link auf dem Gerät abschaltbar */
@@ -889,6 +891,16 @@ let kiBusy=false;
  const go=()=>new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.classList&&n.classList.contains('ki'))sc(n);}))).observe(document.body,{childList:true,subtree:true});
  if(document.body)go();else document.addEventListener('DOMContentLoaded',go);})();
 
+/* getippte oder aus Wortkarten gebaute Antwort: Sagt Marty «richtig», zählt sie */
+const martyTyped=t=>t._m==='k'||isW(t);
+function martyAccept(h){
+  const R=S.R;if(!R||h.ok||R.hist[R.hist.length-1]!==h)return;
+  const t=h.t;h.ok=true;h.marty=true;
+  try{const P=loadP(),c=P[S.ch];if(c){c.r++;if(t.cats&&t.cats.length===1&&c.s&&c.s[t.cats[0]])c.s[t.cats[0]].r++;localStorage.setItem(PK,JSON.stringify(P));}}catch(e){}
+  if(!t.sgm){const E=loadE(),k=errKey(S.ch,t);if(h.prevE)E[k]=h.prevE;else delete E[k];saveE(E);noteError(t,true);}
+  const f=document.querySelector('#fb .fb');if(f){f.classList.remove('err');f.classList.add('ok');const b=f.querySelector('b');if(b)b.textContent='✓ Von Marty anerkannt, zählt als richtig.';}
+  document.querySelectorAll('#wfield,#build').forEach(x=>{x.classList.remove('wrong');x.classList.add('right');});
+}
 async function askKI(cx){
   let R,box,btn,h;
   if(cx){box=cx.box;btn=cx.btn;h={t:cx.t,ok:cx.ok,right:cx.right,mine:cx.mine};if(!box||kiBusy)return;}
@@ -897,13 +909,14 @@ async function askKI(cx){
   h=R.hist[R.hist.length-1];}
   const t=h.t,st=v=>String(v==null?'':v).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
   const task=[st(t.instr||''),st(t.prompt||''),st(t.sent||''),t.tokens?st(t.tokens.join(' ')):'',t.opts?'Auswahl: '+t.opts.map(st).join(' / '):''].filter(Boolean).join(' – ');
+  const judge=!cx&&!h.ok&&martyTyped(t);
   kiBusy=true;if(btn)btn.disabled=true;
   box.innerHTML='<div class="ki wait">Marty überlegt …</div>';
   try{
-    const r=await fetch(KI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({app:'grammatik',mode:'explain',device:kiDevice(),topic:st(C().title)+' – '+st((TY()[t.typ]||{}).label),task,right:st(h.right),mine:h.ok?'':st(h.mine)})});
+    const r=await fetch(KI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({app:'grammatik',mode:'explain',judge,device:kiDevice(),topic:st(C().title)+' – '+st((TY()[t.typ]||{}).label),task,right:st(h.right),mine:h.ok?'':st(h.mine)})});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.answer){box.innerHTML='<div class="ki err">'+esc(j.error||'Marty ist gerade nicht erreichbar.')+'</div>';if(btn)btn.disabled=(r.status===429);}
-    else{box.innerHTML='<div class="ki"><b>💡 Marty erklärt</b><div class="kit">'+esc(GT.wahl(String(j.answer)).replace(/\*\*|__|^#+\s*/gm,''))+'</div><div class="kin">Marty ist eine KI und kann sich irren. Gib nie Namen oder persönliche Daten ein.'+(typeof j.remaining==='number'?' Noch '+j.remaining+' Fragen heute.':'')+'</div></div>';if(btn)btn.disabled=true;}
+    else{box.innerHTML='<div class="ki"><b>💡 Marty erklärt</b><div class="kit">'+esc(GT.wahl(String(j.answer)).replace(/\*\*|__|^#+\s*/gm,''))+'</div><div class="kin">Marty ist eine KI und kann sich irren. Gib nie Namen oder persönliche Daten ein.'+(typeof j.remaining==='number'?' Noch '+j.remaining+' Fragen heute.':'')+'</div></div>';if(btn)btn.disabled=true;if(judge&&j.verdict==='right')martyAccept(h);}
   }catch(e){box.innerHTML='<div class="ki err">Keine Verbindung. Versuche es später.</div>';if(btn)btn.disabled=false;}
   kiBusy=false;
 }
@@ -1882,7 +1895,7 @@ GT.__test={askKI,KI_ON,S,poolFor,render,visibleTasks,slidesVis,C,altFor,pickMode
 GT.start();</script>
 <script>
 /* Feedback: öffnet das anonyme Tally-Formular (App, Version und Gerät werden mitgegeben, keine Personendaten) */
-function openAppFeedback(info){var q=new URLSearchParams({app:'grammatik-trainer',version:'2026-12-10'+(typeof info==='string'?' | '+info:''),geraet:(navigator.userAgent||'').slice(0,120)});window.open('https://tally.so/r/GeR9re?'+q.toString(),'_blank','noopener');}
+function openAppFeedback(info){var q=new URLSearchParams({app:'grammatik-trainer',version:'2026-12-16'+(typeof info==='string'?' | '+info:''),geraet:(navigator.userAgent||'').slice(0,120)});window.open('https://tally.so/r/GeR9re?'+q.toString(),'_blank','noopener');}
 </script>
 <script id="update-notice">
 /* Update-Hinweis: meldet unten eine Leiste, sobald die Seite auf dem Server neuer ist. Lädt nie von selbst neu. */
